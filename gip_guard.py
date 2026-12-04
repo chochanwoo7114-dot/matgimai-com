@@ -11,11 +11,11 @@ import json, os, re, subprocess, sys
 from html.parser import HTMLParser
 
 OK_PHONE = {"02-783-3114"}
-OK_EMAIL = {"chochanwoo7114@gmail.com", "news@dailypress.co.kr", "news@globalinvestpartner.com"}
+OK_EMAIL = {"chochanwoo7114@gmail.com", "news@dailypress.co.kr", "news@globalinvestpartner.com", "desk@thedailymoney.com"}
 PLACEHOLDER = re.compile(r"lorem ipsum|TODO|TBD|FIXME|XXX|\{\{.*?\}\}|undefined|NaN원|\[object Object\]|예시 텍스트|여기에 입력", re.I)
 FAKE = re.compile(r"(만족도\s*\d{2,3}\s*%|업계\s*1위|국내\s*최초|누적\s*(회원|고객)\s*[\d,]+\s*(명|만)|★{4,5}\s*\S+\s*(님|고객))")
 INVEST = re.compile(r"(투자|수익률|종목|매수|매도|주식|코인|비트코인)")
-DISCLAIM = re.compile(r"투자\s*권유(가)?\s*아님|투자\s*권유가\s*아닙니다|투자 권유를 목적으로 하지")
+DISCLAIM = re.compile(r"투자\s*권유(가)?\s*아님|투자\s*권유가\s*아닙니다|투자 권유를 목적으로 하지|(매수|매도|투자)[^.。]{0,15}권유하지\s*않")
 PHONE = re.compile(r"\b0\d{1,2}-\d{3,4}-\d{4}\b")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 MAGIC = {".jpg": b"\xff\xd8", ".jpeg": b"\xff\xd8", ".png": b"\x89PNG", ".pdf": b"%PDF", ".gif": b"GIF8", ".webp": b"RIFF"}
