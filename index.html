@@ -291,14 +291,12 @@ a{color:#1F4ED8}a:hover{color:#163BA6}
 <div style="max-width:1200px;margin:0 auto;padding:72px 24px">
 <h2 style="font-size:38px;margin:0 0 28px;font-weight:900;letter-spacing:-1px">한눈에 비교</h2>
 <div style="overflow-x:auto;border:1px solid #E3E7EE;border-radius:16px">
-<table style="width:100%;min-width:760px;border-collapse:collapse;font-size:15px">
-<thead><tr style="background:#F1F4F9;text-align:left"><th style="padding:14px 16px">할 수 있는 일</th><th style="padding:14px 16px">대화형 AI</th><th style="padding:14px 16px">전화 비서 앱</th><th style="padding:14px 16px">AI 브라우저</th><th style="padding:14px 16px;color:{{accent}}">맡김</th></tr></thead>
-<tbody>
+<div role="table" aria-label="서비스 비교">
+<div role="row" style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.2fr;min-width:760px;font-size:15px;background:#F1F4F9;font-weight:700"><div role="columnheader" style="padding:14px 16px">할 수 있는 일</div><div role="columnheader" style="padding:14px 16px">대화형 AI</div><div role="columnheader" style="padding:14px 16px">전화 비서 앱</div><div role="columnheader" style="padding:14px 16px">AI 브라우저</div><div role="columnheader" style="padding:14px 16px;color:{{accent}}">맡김</div></div>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
-<tr style="border-top:1px solid #E3E7EE"><td style="padding:14px 16px;font-weight:700">{{r.k}}</td><td style="padding:14px 16px;color:#556275">{{r.a}}</td><td style="padding:14px 16px;color:#556275">{{r.b}}</td><td style="padding:14px 16px;color:#556275">{{r.c}}</td><td style="padding:14px 16px;font-weight:700;color:#0E1726">{{r.d}}</td></tr>
+<div role="row" style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.2fr;min-width:760px;font-size:15px;border-top:1px solid #E3E7EE"><div role="cell" style="padding:14px 16px;font-weight:700">{{r.k}}</div><div role="cell" style="padding:14px 16px;color:#556275">{{r.a}}</div><div role="cell" style="padding:14px 16px;color:#556275">{{r.b}}</div><div role="cell" style="padding:14px 16px;color:#556275">{{r.c}}</div><div role="cell" style="padding:14px 16px;font-weight:700;color:#0E1726">{{r.d}}</div></div>
 </sc-for>
-</tbody>
-</table>
+</div>
 </div>
 <div style="font-size:13px;color:#556275;margin-top:10px">일반적인 서비스 유형을 비교한 것으로, 특정 제품에 대한 평가가 아닙니다. 맡김 기능은 출시 단계에 따라 순차 제공됩니다.</div>
 </div>
