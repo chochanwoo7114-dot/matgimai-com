@@ -76,6 +76,7 @@ def site(root):
             if re.match(r"^(https?:|mailto:|tel:|data:|javascript:|//)", v):
                 if v.startswith("mailto:") and v[7:].split("?")[0].lower() not in OK_EMAIL: warn(f"{f}: mailto 주소 확인 {v[:60]}")
                 continue
+            if "{{" in v: continue  # 템플릿 값(실행 시 채워짐)
             if v.startswith("#"):
                 if len(v) > 1 and v[1:] not in h.ids: warn(f"{f}: 페이지 안에 없는 앵커 {v}")
                 continue
