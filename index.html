@@ -30,7 +30,7 @@ a{color:#1F4ED8}a:hover{color:#163BA6}
 <div style="font-weight:900;font-size:22px">맡김AI</div><div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#556275;letter-spacing:1px">MATGIM AI</div>
 </div>
 <nav aria-label="주요 메뉴" style="display:flex;flex-wrap:wrap;gap:20px;font-size:15px;font-weight:500">
-<a href="#features" style="color:#0E1726;text-decoration:none">기능</a><a href="#new10" style="color:#0E1726;text-decoration:none">새 무기 10</a><a href="#sme" style="color:#0E1726;text-decoration:none">중소기업</a><a href="#ceo" style="color:#0E1726;text-decoration:none">CEO</a><a href="#refer" style="color:#0E1726;text-decoration:none">추천 혜택</a><a href="#korea" style="color:#0E1726;text-decoration:none">한국형</a><a href="#safety" style="color:#0E1726;text-decoration:none">안전</a><a href="#plans" style="color:#0E1726;text-decoration:none">요금</a>
+<a href="#features" style="color:#0E1726;text-decoration:none">기능</a><a href="#new10" style="color:#0E1726;text-decoration:none">새 무기 10</a><a href="#sme" style="color:#0E1726;text-decoration:none">중소기업</a><a href="#ceo" style="color:#0E1726;text-decoration:none">CEO</a><a href="#refer" style="color:#0E1726;text-decoration:none">추천 혜택</a><a href="#faq" style="color:#0E1726;text-decoration:none">FAQ</a><a href="#korea" style="color:#0E1726;text-decoration:none">한국형</a><a href="#safety" style="color:#0E1726;text-decoration:none">안전</a><a href="#plans" style="color:#0E1726;text-decoration:none">요금</a>
 </nav>
 <a href="#join" style="background:{{accent}};color:#FFFFFF;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;font-size:15px">베타 사전 신청</a>
 </div>
@@ -44,6 +44,22 @@ a{color:#1F4ED8}a:hover{color:#163BA6}
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <a href="#join" style="background:{{accent}};color:#FFFFFF;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:14px;font-size:17px">사전 신청하고 먼저 써 보기</a>
 <a href="#how" style="background:#FFFFFF;color:#0E1726;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:14px;font-size:17px;border:1px solid #CBD3DF">어떻게 일하나요</a>
+</div>
+<div style="font-size:14px;color:#556275;margin-top:12px">카드 등록 없이 14일 무료 · 2분이면 시작 · 언제든 해지</div>
+<div style="margin-top:22px;background:#FFFFFF;border:1px solid #CBD3DF;border-radius:16px;padding:14px">
+<label for="mg-task" style="font-size:14px;font-weight:700;color:#3A4658">맡길 일을 적어 보세요</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+<input id="mg-task" type="text" placeholder="예: 거래처 미수금 독촉하고 내일 KTX 예약해 줘" style="flex:1 1 260px;min-width:0;padding:13px 14px;border:1px solid #CBD3DF;border-radius:12px;font-size:15px;font-family:inherit">
+<button type="button" onClick="{{planIt}}" style="background:#0E1726;color:#FFFFFF;border:0;padding:13px 18px;border-radius:12px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer">계획 미리 보기</button>
+</div>
+<sc-if value="{{hasPlan}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{plan}}" as="st" hint-placeholder-count="4">
+<div style="display:flex;gap:10px;align-items:center;font-size:15px"><span style="flex:0 0 auto;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;background:{{st.bg}};color:{{st.fg}}">{{st.tag}}</span><span>{{st.t}}</span></div>
+</sc-for>
+<div style="font-size:12px;color:#556275">예시 계획입니다. 실제 서비스에서는 연결한 계정과 승인 규칙에 따라 달라집니다.</div>
+</div>
+</sc-if>
 </div>
 </div>
 <div style="flex:1 1 400px;min-width:0;background:#FFFFFF;border:1px solid #E3E7EE;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px">
@@ -65,6 +81,19 @@ a{color:#1F4ED8}a:hover{color:#163BA6}
 <span style="background:#FFFFFF;border:1px solid #E3E7EE;padding:10px 14px;border-radius:999px;font-size:15px">"경쟁사 가격 매일 아침 표로 정리해 줘"</span>
 <span style="background:#FFFFFF;border:1px solid #E3E7EE;padding:10px 14px;border-radius:999px;font-size:15px">"통신사 고객센터에 해지 위약금 물어봐 줘"</span>
 <span style="background:#FFFFFF;border:1px solid #E3E7EE;padding:10px 14px;border-radius:999px;font-size:15px">"팀 점심 6명 배달 최저가로 골라 줘"</span>
+</div>
+</section>
+
+<section aria-label="연결할 서비스" style="max-width:1200px;margin:0 auto;padding:0 24px 40px">
+<div style="font-size:14px;font-weight:700;color:#556275;margin-bottom:10px">이미 쓰는 서비스에 연결해 일합니다 <span style="font-weight:500">(단계적 제공 예정)</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{apps}}" as="a" hint-placeholder-count="14"><span style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:500">{{a}}</span></sc-for>
+</div>
+</section>
+<section aria-label="만든 사람들" style="background:#0E1726;color:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 460px;min-width:0;font-size:16px;line-height:1.7"><b>만든 사람들</b> — 1997년부터 경제 매체 데일리머니를 발행해 온 국회일보사·GIP가 만듭니다. 중소기업 업무 자동화 서비스 비즈오토와 함께 운영합니다.</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px"><span style="border:1px solid #2B3850;border-radius:10px;padding:8px 12px">결제·제출 승인제</span><span style="border:1px solid #2B3850;border-radius:10px;padding:8px 12px">AI 학습 사용 기본 꺼짐</span><span style="border:1px solid #2B3850;border-radius:10px;padding:8px 12px">접근 기록 공개</span></div>
 </div>
 </section>
 
@@ -288,14 +317,33 @@ a{color:#1F4ED8}a:hover{color:#163BA6}
 
 <section id="plans" style="max-width:1200px;margin:0 auto;padding:72px 24px">
 <h2 style="font-size:38px;margin:0 0 12px;font-weight:900;letter-spacing:-1px">요금제</h2>
-<p style="font-size:17px;color:#3A4658;margin:0 0 32px">모든 가격은 부가세 포함, 월 기준입니다. 연간 결제 시 20% 할인되며 언제든 해지할 수 있습니다.</p>
+<p style="font-size:17px;color:#3A4658;margin:0 0 20px">모든 가격은 부가세 포함입니다. 언제든 해지할 수 있습니다.</p>
+<div role="group" aria-label="결제 주기" style="display:inline-flex;background:#E8ECF2;border-radius:12px;padding:4px;margin-bottom:24px">
+<sc-if value="{{monthly}}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="true" style="border:0;background:#FFFFFF;border-radius:10px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:15px;cursor:pointer">월간 결제</button><button type="button" aria-pressed="false" onClick="{{setAnnual}}" style="border:0;background:transparent;border-radius:10px;padding:10px 16px;font-weight:500;font-family:inherit;font-size:15px;cursor:pointer">연간 결제 · 20% 할인</button></sc-if>
+<sc-if value="{{annual}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="false" onClick="{{setMonthly}}" style="border:0;background:transparent;border-radius:10px;padding:10px 16px;font-weight:500;font-family:inherit;font-size:15px;cursor:pointer">월간 결제</button><button type="button" aria-pressed="true" style="border:0;background:#FFFFFF;border-radius:10px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:15px;cursor:pointer">연간 결제 · 20% 할인</button></sc-if>
+</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
-<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:20px;padding:26px"><div style="font-weight:900;font-size:22px">무료</div><div style="font-size:32px;font-weight:900;margin:10px 0 2px">0원</div><div style="color:#556275;font-size:14px;margin-bottom:16px">평생 무료</div><div style="font-size:15px;line-height:1.9;color:#3A4658">매일 정해진 작업량<br>검색·비교·요약<br>문의 전화 대행 하루 1건<br>일정 정리</div></div>
-<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:20px;padding:26px"><div style="font-weight:900;font-size:22px">플러스</div><div style="font-size:32px;font-weight:900;margin:10px 0 2px">19,900원</div><div style="color:#556275;font-size:14px;margin-bottom:16px">연간 결제 시 월 15,920원</div><div style="font-size:15px;line-height:1.9;color:#3A4658">넉넉한 작업량<br>폰 + PC 이중 에이전트<br>반복 루틴 자동화<br>내 AI 구독 연결</div></div>
-<div style="background:#FFFFFF;border:2px solid {{accent}};border-radius:20px;padding:26px"><div style="font-weight:900;font-size:22px">사장님</div><div style="font-size:32px;font-weight:900;margin:10px 0 2px">49,000원</div><div style="color:#556275;font-size:14px;margin-bottom:16px">1사업장 · 직원 3명 포함 · 연간 월 39,200원</div><div style="font-size:15px;line-height:1.9;color:#3A4658">중소기업 서비스 10가지<br>고객 전화 접수 데스크<br>야간 당직 · 리뷰 답글<br>비즈오토 업무 자동화 연동</div></div>
-<div style="background:#0E1726;color:#FFFFFF;border-radius:20px;padding:26px"><div style="font-weight:900;font-size:22px">CEO 프리미엄</div><div style="font-size:32px;font-weight:900;margin:10px 0 2px">99,000원</div><div style="color:#AFC0DA;font-size:14px;margin-bottom:16px">사장님 요금제 포함 · 연간 월 79,200원</div><div style="font-size:15px;line-height:1.9;color:#DCE3EE">CEO 전용 서비스 10가지<br>아침 브리핑 · 결재 센터<br>경영 숫자 대시보드<br>승계·M&amp;A 준비</div></div>
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="4">
+<div style="background:{{p.bg}};color:{{p.fg}};border:{{p.border}};border-radius:20px;padding:26px">
+<div style="font-weight:900;font-size:22px">{{p.name}}</div>
+<div style="font-size:32px;font-weight:900;margin:10px 0 2px">{{p.price}}</div>
+<div style="font-size:14px;margin-bottom:16px;opacity:.75">{{p.note}}</div>
+<div style="font-size:15px;line-height:1.9;white-space:pre-line;opacity:.9">{{p.items}}</div>
+</div>
+</sc-for>
 </div>
 <div style="font-size:13px;color:#556275;margin-top:12px">직원 추가 1명당 월 9,900원. 전화 대행·통화 시간은 요금제별 월 사용량 안에서 제공되며 초과분은 미리 알려 드립니다.</div>
+</section>
+
+<section id="faq" style="background:#FFFFFF;border-top:1px solid #E3E7EE">
+<div style="max-width:880px;margin:0 auto;padding:72px 24px">
+<h2 style="font-size:38px;margin:0 0 24px;font-weight:900;letter-spacing:-1px">자주 묻는 질문</h2>
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="8">
+<div style="border-bottom:1px solid #E3E7EE">
+<button type="button" aria-expanded="{{q.open}}" onClick="{{q.toggle}}" style="width:100%;text-align:left;background:transparent;border:0;padding:18px 0;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:12px;color:#0E1726"><span>{{q.q}}</span><span aria-hidden="true">{{q.sign}}</span></button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><div style="padding:0 0 18px;font-size:15px;line-height:1.75;color:#3A4658">{{q.a}}</div></sc-if>
+</div>
+</sc-for>
 </div>
 </section>
 
@@ -338,9 +386,35 @@ const refs = (this.state && this.state.refs != null) ? this.state.refs : 3;
 const tiers = [[30,'파트너 CEO'],[10,'골드'],[3,'실버'],[1,'브론즈'],[0,'아직 없음']];
 const refTier = tiers.find(t => refs >= t[0])[1];
 const nxt = [1,3,10,30].find(n => n > refs);
+const annual = !!(this.state && this.state.annual);
+const faqOpen = (this.state && this.state.faq != null) ? this.state.faq : 0;
+const APPS = ["카카오톡", "문자·전화", "Gmail", "네이버 메일", "구글 캘린더", "네이버 캘린더", "슬랙", "노션", "구글 드라이브", "엑셀·구글 시트", "코레일·SRT 조회", "정부24 안내", "배달·쇼핑 비교", "비즈오토"];
+const PM = [["무료", "0원", "평생 무료", "매일 정해진 작업량\n검색·비교·요약\n문의 전화 대행 하루 1건\n일정 정리", "#FFFFFF", "#0E1726", "1px solid #E3E7EE"], ["플러스", "19,900원", "월 요금", "넉넉한 작업량\n폰 + PC 이중 에이전트\n반복 루틴 자동화\n내 AI 구독 연결", "#FFFFFF", "#0E1726", "1px solid #E3E7EE"], ["사장님", "49,000원", "1사업장 · 직원 3명 포함", "중소기업 서비스 10가지\n고객 전화 접수 데스크\n야간 당직 · 리뷰 답글\n비즈오토 업무 자동화 연동", "#FFFFFF", "#0E1726", "2px solid #1F4ED8"], ["CEO 프리미엄", "99,000원", "사장님 요금제 포함", "CEO 전용 서비스 10가지\n아침 브리핑 · 결재 센터\n경영 숫자 대시보드\n승계·M&A 준비", "#0E1726", "#FFFFFF", "1px solid #0E1726"]];
+const PA = ["0원", "15,920원", "39,200원", "79,200원"];
+const FQ = [["맡김AI는 무엇을 대신해 주나요?", "전화 문의·예약, 로그인한 웹사이트 작업, 일정·메일 정리, 견적·미수금 같은 반복 업무를 대신 처리합니다. 결제·제출·본인인증은 언제나 사용자가 직접 승인합니다."], ["AI가 전화하면 상대방이 알 수 있나요?", "네. 통화 시작 때 AI 비서임을 밝히고, 녹음은 상대방 동의를 받습니다."], ["비밀번호나 카드 정보는 안전한가요?", "로그인은 별도 보안 창으로 받아 대화에 남지 않고, 비서도 비밀번호를 볼 수 없습니다. 접근 기록은 모두 공개되며 연결은 한 번에 끊을 수 있습니다."], ["내 데이터로 AI를 학습시키나요?", "기본값은 학습 사용 안 함입니다. 업무 대화와 데이터는 광고에도 쓰지 않습니다."], ["직원도 함께 쓸 수 있나요?", "사장님 요금제에 직원 3명이 포함되며, 1명당 월 9,900원으로 추가할 수 있습니다. 권한은 사장님이 나눠 줍니다."], ["무료 체험은 어떻게 되나요?", "카드 등록 없이 14일 무료이고, 첫 미션 7가지를 마치면 30일로 늘어납니다. 자동 결제되지 않습니다."], ["언제 쓸 수 있나요?", "지금은 베타 사전 신청을 받고 있습니다. 신청 순서대로 초대장을 보내 드립니다."], ["비즈오토와는 어떤 관계인가요?", "같은 GIP 계열 서비스입니다. 비즈오토의 업무 자동화를 사장님 요금제에서 바로 연결해 쓸 수 있습니다."]];
+const plan = (this.state && this.state.plan) || [];
 const refCash = (refs * 30000).toLocaleString('ko-KR');
 const refMonths = refs + (refs >= 3 ? 3 : 0) + (refs >= 10 ? 6 : 0);
 const R = {
+apps: APPS, monthly: !annual, annual,
+setAnnual: () => this.setState({ annual: true }), setMonthly: () => this.setState({ annual: false }),
+plans: PM.map((p, i) => ({ name: p[0], price: annual ? PA[i] : p[1], note: annual ? (i === 0 ? '평생 무료' : '연간 결제 시 월 요금') : p[2], items: p[3], bg: p[4], fg: p[5], border: p[6] })),
+faqs: FQ.map((f, i) => ({ q: f[0], a: f[1], open: i === faqOpen, sign: i === faqOpen ? '−' : '+', toggle: () => this.setState({ faq: i === faqOpen ? -1 : i }) })),
+plan, hasPlan: plan.length > 0,
+planIt: () => {
+const t = ((document.getElementById('mg-task') || {}).value || '').trim();
+const G = ['#E7F6EC', '#11663A', '초록 · 바로'], Y = ['#FFF2DF', '#8A4B00', '노랑 · 확인 후'], R = ['#FDE8E8', '#9F1D1D', '빨강 · 본인 승인'];
+const st = (c, x) => ({ bg: c[0], fg: c[1], tag: c[2], t: x });
+const out = [st(G, '요청을 단계로 나누고 필요한 계정·자료 확인')];
+if (/전화|문의|병원|예약|식당/.test(t)) out.push(st(Y, '상대에게 AI 비서임을 밝히고 전화로 예약·문의'));
+if (/미수|독촉|입금|청구|견적/.test(t)) out.push(st(Y, '거래처별 금액 정리 후 정중한 문자·메일 초안 → 승인 후 발송'));
+if (/KTX|SRT|기차|항공|표|티켓/i.test(t)) { out.push(st(G, '조건에 맞는 좌석 조회·비교')); out.push(st(R, '결제는 사장님이 직접 승인')); }
+if (/정부24|서류|등본|발급|신청/.test(t)) out.push(st(R, '본인인증·제출은 사장님이 직접'));
+if (/메일|일정|회의|브리핑/.test(t)) out.push(st(G, '메일·일정 정리 후 요약 보고'));
+if (out.length === 1) out.push(st(Y, '필요한 단계를 보여 드리고 확인받은 뒤 진행'));
+out.push(st(G, '작업 영수증(기록·요약·결과 파일) 전달'));
+this.setState({ plan: out });
+},
 refs, refTier, refMonths, refCash, refNext: nxt ? ('다음 등급까지 ' + (nxt - refs) + '명') : '최고 등급입니다',
 refUp: () => this.setState({ refs: Math.min(50, refs + 1) }),
 refDown: () => this.setState({ refs: Math.max(0, refs - 1) }),
