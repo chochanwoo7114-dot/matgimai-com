@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맡김AI (Matgim AI) — 말 한마디면, 일이 끝나 있습니다 | 한국형 AI 비서</title>
+<meta name="description" content="전화·예약·웹 작업·일정까지 대신 처리하는 한국형 AI 비서. 중소기업과 CEO를 위한 서비스, 결제·제출은 반드시 사용자 승인.">
+<meta property="og:title" content="맡김AI — 말 한마디면, 일이 끝나 있습니다">
+<meta property="og:description" content="전화·예약·웹 작업·일정까지 대신 처리하는 한국형 AI 비서">
+<meta property="og:url" content="https://matgimai.com/">
+<link rel="canonical" href="https://matgimai.com/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F7F9}
+a{color:#1F4ED8}a:hover{color:#163BA6}
+</style>
+
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+<div style="font-family:'Noto Sans KR',sans-serif;color:#0E1726;background:#F6F7F9;width:100%">
+
+<header style="background:#FFFFFF;border-bottom:1px solid #E3E7EE">
+<div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:36px;height:36px;border-radius:10px;background:#0E1726;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></div>
+<div style="font-weight:900;font-size:22px">맡김AI</div><div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:#556275;letter-spacing:1px">MATGIM AI</div>
+</div>
+<nav aria-label="주요 메뉴" style="display:flex;flex-wrap:wrap;gap:20px;font-size:15px;font-weight:500">
+<a href="#features" style="color:#0E1726;text-decoration:none">기능</a><a href="#new10" style="color:#0E1726;text-decoration:none">새 무기 10</a><a href="#sme" style="color:#0E1726;text-decoration:none">중소기업</a><a href="#ceo" style="color:#0E1726;text-decoration:none">CEO</a><a href="#refer" style="color:#0E1726;text-decoration:none">추천 혜택</a><a href="#korea" style="color:#0E1726;text-decoration:none">한국형</a><a href="#safety" style="color:#0E1726;text-decoration:none">안전</a><a href="#plans" style="color:#0E1726;text-decoration:none">요금</a>
+</nav>
+<a href="#join" style="background:{{accent}};color:#FFFFFF;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;font-size:15px">베타 사전 신청</a>
+</div>
+</header>
+
+<section style="max-width:1200px;margin:0 auto;padding:72px 24px 56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 520px;min-width:0">
+<div style="display:inline-block;background:#E8EEFF;color:#1F3FA8;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px">출시 준비 중 · 베타 사전 신청 접수</div>
+<h1 style="font-size:56px;line-height:1.15;margin:20px 0 16px;font-weight:900;letter-spacing:-1.5px">말 한마디면,<br>일이 끝나 있습니다</h1>
+<p style="font-size:19px;line-height:1.7;color:#3A4658;margin:0 0 28px">전화 걸기, 예약, 웹사이트 작업, 일정 정리까지. 휴대폰과 PC를 오가며 내 일을 대신 처리하는 한국형 AI 비서입니다. 결제·제출처럼 중요한 순간에는 반드시 나에게 먼저 묻습니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#join" style="background:{{accent}};color:#FFFFFF;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:14px;font-size:17px">사전 신청하고 먼저 써 보기</a>
+<a href="#how" style="background:#FFFFFF;color:#0E1726;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:14px;font-size:17px;border:1px solid #CBD3DF">어떻게 일하나요</a>
+</div>
+</div>
+<div style="flex:1 1 400px;min-width:0;background:#FFFFFF;border:1px solid #E3E7EE;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:13px;color:#556275;font-weight:700">오늘 맡긴 일</div>
+<div style="align-self:flex-end;background:#0E1726;color:#FFFFFF;padding:12px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:85%">내일 아침 부산 가는 KTX 창가 2장 찾아 줘. 그리고 치과 예약은 금요일 오후로 옮겨 줘.</div>
+<div style="background:#F1F4F9;padding:14px 16px;border-radius:16px 16px 16px 4px;font-size:15px;line-height:1.6;max-width:90%">KTX 07:30 서울→부산 창가 2석을 찾았어요. <b>결제는 대표님이 승인</b>하시면 진행할게요.<br>치과에는 제가 전화해 금요일 15시로 옮겼어요. 통화 요약을 남겨 둘게요.</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="background:#E7F6EC;color:#11663A;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px">완료 · 치과 예약 변경</span>
+<span style="background:#FFF2DF;color:#8A4B00;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px">승인 대기 · KTX 결제</span>
+</div>
+<div style="font-size:12px;color:#556275">화면은 서비스 예시입니다.</div>
+</div>
+</section>
+
+<section aria-label="이렇게 맡겨 보세요" style="max-width:1200px;margin:0 auto;padding:0 24px 56px">
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<span style="background:#FFFFFF;border:1px solid #E3E7EE;padding:10px 14px;border-radius:999px;font-size:15px">"정부24에서 주민등록등본 PDF 받아 둬"</span>
+<span style="background:#FFFFFF;border:1px solid #E3E7EE;padding:10px 14px;border-radius:999px;font-size:15px">"엄마 병원 예약 다음 주 화요일로"</span>
+<span style="background:#FFFFFF;border:1px solid #E3E7EE;padding:10px 14px;border-radius:999px;font-size:15px">"경쟁사 가격 매일 아침 표로 정리해 줘"</span>
+<span style="background:#FFFFFF;border:1px solid #E3E7EE;padding:10px 14px;border-radius:999px;font-size:15px">"통신사 고객센터에 해지 위약금 물어봐 줘"</span>
+<span style="background:#FFFFFF;border:1px solid #E3E7EE;padding:10px 14px;border-radius:999px;font-size:15px">"팀 점심 6명 배달 최저가로 골라 줘"</span>
+</div>
+</section>
+
+<section id="features" style="background:#FFFFFF;border-top:1px solid #E3E7EE;border-bottom:1px solid #E3E7EE">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<div style="font-family:'Space Grotesk',sans-serif;color:{{accent}};font-weight:700;letter-spacing:1px;font-size:14px">BEST OF THE WORLD</div>
+<h2 style="font-size:38px;margin:10px 0 12px;font-weight:900;letter-spacing:-1px">세계 AI 비서들의 강점을 한곳에</h2>
+<p style="font-size:17px;color:#3A4658;margin:0 0 36px;line-height:1.7">전화 비서 앱, AI 브라우저, 업무 자동화 도구, 일정 비서가 각자 잘하던 일을 하나의 비서로 모았습니다.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<sc-for list="{{world}}" as="f" hint-placeholder-count="8">
+<div style="border:1px solid #E3E7EE;border-radius:18px;padding:22px;background:#F9FAFC">
+<div style="font-size:13px;font-weight:700;color:#556275">{{f.tag}}</div>
+<div style="font-size:19px;font-weight:700;margin:8px 0 8px">{{f.title}}</div>
+<div style="font-size:15px;line-height:1.65;color:#3A4658">{{f.body}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="korea" style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<div style="font-family:'Space Grotesk',sans-serif;color:#C2410C;font-weight:700;letter-spacing:1px;font-size:14px">ONLY MATGIM</div>
+<h2 style="font-size:38px;margin:10px 0 12px;font-weight:900;letter-spacing:-1px">그래서 더 강력해졌습니다</h2>
+<p style="font-size:17px;color:#3A4658;margin:0 0 36px;line-height:1.7">한 가지만 잘하는 비서가 아니라, 끝까지 해내는 비서를 만들기 위해 더한 9가지입니다.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+<sc-for list="{{plus}}" as="p" hint-placeholder-count="9">
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:18px;padding:24px;display:flex;gap:16px">
+<div style="flex:0 0 40px;height:40px;border-radius:12px;background:#0E1726;color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center">{{p.n}}</div>
+<div style="min-width:0"><div style="font-size:19px;font-weight:700;margin:0 0 6px">{{p.title}}</div><div style="font-size:15px;line-height:1.65;color:#3A4658">{{p.body}}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="new10" style="background:#0B1220;color:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<div style="font-family:'Space Grotesk',sans-serif;color:#FFB86B;font-weight:700;letter-spacing:1px;font-size:14px">WORLD FIRST 10 · 100 SKILLS</div>
+<h2 style="font-size:40px;margin:10px 0 12px;font-weight:900;letter-spacing:-1px">아직 아무도 시작하지 않은 10가지 무기</h2>
+<p style="font-size:17px;color:#C9D3E3;margin:0 0 32px;line-height:1.7">기능마다 10개의 스킬, 모두 100가지. 기능을 누르면 들어 있는 스킬이 보입니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:28px">
+<div role="tablist" aria-label="새 기능 10가지" style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{new10}}" as="f" hint-placeholder-count="10">
+<sc-if value="{{f.on}}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="true" onClick="{{f.choose}}" style="text-align:left;background:#FFFFFF;color:#0B1220;border:0;border-radius:14px;padding:14px 16px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;gap:12px;align-items:center"><span style="font-family:'Space Grotesk',sans-serif;color:{{accent}}">{{f.n}}</span>{{f.name}}</button></sc-if>
+<sc-if value="{{f.off}}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="false" onClick="{{f.choose}}" style="text-align:left;background:#141E33;color:#DCE3EE;border:1px solid #26324A;border-radius:14px;padding:14px 16px;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;display:flex;gap:12px;align-items:center"><span style="font-family:'Space Grotesk',sans-serif;color:#8FB0FF">{{f.n}}</span>{{f.name}}</button></sc-if>
+</sc-for>
+</div>
+<div role="tabpanel" style="flex:999 1 560px;min-width:0;background:#141E33;border:1px solid #26324A;border-radius:22px;padding:28px">
+<div style="font-family:'Space Grotesk',sans-serif;color:#FFB86B;font-weight:700;font-size:15px">{{cur.n}} · {{cur.en}}</div>
+<div style="font-size:30px;font-weight:900;margin:8px 0 10px">{{cur.name}}</div>
+<div style="font-size:16px;line-height:1.7;color:#C9D3E3;margin-bottom:22px">{{cur.desc}}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+<sc-for list="{{cur.skills}}" as="k" hint-placeholder-count="10">
+<div style="background:#0B1220;border:1px solid #26324A;border-radius:12px;padding:12px 14px;display:flex;gap:10px;font-size:15px;line-height:1.5"><span style="flex:0 0 26px;height:26px;border-radius:8px;background:#22304D;color:#8FB0FF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center">{{k.k}}</span><span>{{k.t}}</span></div>
+</sc-for>
+</div>
+<div style="font-size:13px;color:#8D9AB0;margin-top:18px">개발 로드맵 기능으로 출시 단계에 따라 순차 제공됩니다. 결제·제출·본인인증은 언제나 사용자가 직접 승인합니다.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sme" style="background:#EEF2F7">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<div style="font-family:'Space Grotesk',sans-serif;color:#C2410C;font-weight:700;letter-spacing:1px;font-size:14px">FOR SMALL BUSINESS · 100 SKILLS</div>
+<h2 style="font-size:38px;margin:10px 0 12px;font-weight:900;letter-spacing:-1px">중소기업 특화 서비스 10가지</h2>
+<p style="font-size:17px;color:#3A4658;margin:0 0 28px;line-height:1.7">직원 한 명을 더 둔 것처럼. 전화·견적·미수금·지원사업까지, 서비스마다 10개 스킬을 담았습니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div role="tablist" aria-label="중소기업 서비스 10가지" style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{sme}}" as="f" hint-placeholder-count="10">
+<sc-if value="{{f.on}}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="true" onClick="{{f.choose}}" style="text-align:left;background:#0E1726;color:#FFFFFF;border:0;border-radius:14px;padding:13px 16px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;gap:12px;align-items:center"><span style="font-family:'Space Grotesk',sans-serif;color:#FFB86B">{{f.n}}</span>{{f.name}}</button></sc-if>
+<sc-if value="{{f.off}}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="false" onClick="{{f.choose}}" style="text-align:left;background:#FFFFFF;color:#0E1726;border:1px solid #D5DCE6;border-radius:14px;padding:13px 16px;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;display:flex;gap:12px;align-items:center"><span style="font-family:'Space Grotesk',sans-serif;color:{{accent}}">{{f.n}}</span>{{f.name}}</button></sc-if>
+</sc-for>
+</div>
+<div role="tabpanel" style="flex:999 1 560px;min-width:0;background:#FFFFFF;border:1px solid #D5DCE6;border-radius:22px;padding:28px">
+<div style="font-family:'Space Grotesk',sans-serif;color:{{accent}};font-weight:700;font-size:15px">{{curA.n}} · {{curA.en}}</div>
+<div style="font-size:28px;font-weight:900;margin:8px 0 18px">{{curA.name}}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+<sc-for list="{{curA.skills}}" as="k" hint-placeholder-count="10">
+<div style="background:#F6F7F9;border:1px solid #E3E7EE;border-radius:12px;padding:12px 14px;display:flex;gap:10px;font-size:15px;line-height:1.5"><span style="flex:0 0 26px;height:26px;border-radius:8px;background:#E8EEFF;color:#1F3FA8;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center">{{k.k}}</span><span>{{k.t}}</span></div>
+</sc-for>
+</div>
+<div style="font-size:13px;color:#556275;margin-top:16px">개발 로드맵 서비스입니다. 송금·제출·서명·법률 판단은 사장님 승인과 전문가 검토를 거칩니다.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ceo" style="background:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<div style="font-family:'Space Grotesk',sans-serif;color:#C2410C;font-weight:700;letter-spacing:1px;font-size:14px">FOR CEO · 100 SKILLS</div>
+<h2 style="font-size:38px;margin:10px 0 12px;font-weight:900;letter-spacing:-1px">중소기업 CEO 전용 서비스 10가지</h2>
+<p style="font-size:17px;color:#3A4658;margin:0 0 28px;line-height:1.7">사장님은 결정만. 아침 브리핑부터 결재·자금·승계 준비까지, 서비스마다 10개 스킬을 담았습니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div role="tablist" aria-label="CEO 서비스 10가지" style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ceo}}" as="f" hint-placeholder-count="10">
+<sc-if value="{{f.on}}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="true" onClick="{{f.choose}}" style="text-align:left;background:#0E1726;color:#FFFFFF;border:0;border-radius:14px;padding:13px 16px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;gap:12px;align-items:center"><span style="font-family:'Space Grotesk',sans-serif;color:#FFB86B">{{f.n}}</span>{{f.name}}</button></sc-if>
+<sc-if value="{{f.off}}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="false" onClick="{{f.choose}}" style="text-align:left;background:#FFFFFF;color:#0E1726;border:1px solid #D5DCE6;border-radius:14px;padding:13px 16px;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;display:flex;gap:12px;align-items:center"><span style="font-family:'Space Grotesk',sans-serif;color:{{accent}}">{{f.n}}</span>{{f.name}}</button></sc-if>
+</sc-for>
+</div>
+<div role="tabpanel" style="flex:999 1 560px;min-width:0;background:#FFFFFF;border:1px solid #D5DCE6;border-radius:22px;padding:28px">
+<div style="font-family:'Space Grotesk',sans-serif;color:{{accent}};font-weight:700;font-size:15px">{{curB.n}} · {{curB.en}}</div>
+<div style="font-size:28px;font-weight:900;margin:8px 0 18px">{{curB.name}}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+<sc-for list="{{curB.skills}}" as="k" hint-placeholder-count="10">
+<div style="background:#F6F7F9;border:1px solid #E3E7EE;border-radius:12px;padding:12px 14px;display:flex;gap:10px;font-size:15px;line-height:1.5"><span style="flex:0 0 26px;height:26px;border-radius:8px;background:#E8EEFF;color:#1F3FA8;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center">{{k.k}}</span><span>{{k.t}}</span></div>
+</sc-for>
+</div>
+<div style="font-size:13px;color:#556275;margin-top:16px">개발 로드맵 서비스입니다. 송금·제출·서명·법률 판단은 사장님 승인과 전문가 검토를 거칩니다.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="how" style="background:#0E1726;color:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<h2 style="font-size:38px;margin:0 0 36px;font-weight:900;letter-spacing:-1px">맡기는 방법은 세 단계</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div style="border:1px solid #2B3850;border-radius:18px;padding:24px"><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:#8FB0FF">01</div><div style="font-size:20px;font-weight:700;margin:8px 0">말하거나 보내기</div><div style="font-size:15px;line-height:1.7;color:#C9D3E3">앱, 카카오톡, 문자, 이메일, PC 단축키 어디서든 한 줄이면 됩니다.</div></div>
+<div style="border:1px solid #2B3850;border-radius:18px;padding:24px"><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:#8FB0FF">02</div><div style="font-size:20px;font-weight:700;margin:8px 0">계획을 보고 승인하기</div><div style="font-size:15px;line-height:1.7;color:#C9D3E3">비서가 단계별 계획을 보여 줍니다. 돈·제출·삭제가 걸린 단계만 내가 누르면 됩니다.</div></div>
+<div style="border:1px solid #2B3850;border-radius:18px;padding:24px"><div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:#8FB0FF">03</div><div style="font-size:20px;font-weight:700;margin:8px 0">작업 영수증 받기</div><div style="font-size:15px;line-height:1.7;color:#C9D3E3">무엇을, 어디서, 어떻게 했는지 기록과 통화 요약, 결과 파일을 한 장으로 받습니다.</div></div>
+</div>
+</div>
+</section>
+
+<section id="safety" style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<h2 style="font-size:38px;margin:0 0 12px;font-weight:900;letter-spacing:-1px">안전은 신호등처럼 분명하게</h2>
+<p style="font-size:17px;color:#3A4658;margin:0 0 32px;line-height:1.7">AI가 할 수 있는 일과 내가 꼭 해야 하는 일을 세 가지 색으로 나눴습니다.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:28px">
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-top:6px solid #16A34A;border-radius:18px;padding:22px"><div style="font-weight:900;font-size:18px;color:#11663A">초록 · 바로 처리</div><div style="font-size:15px;line-height:1.7;color:#3A4658;margin-top:8px">검색, 비교, 요약, 일정 확인, 문의 전화처럼 되돌릴 수 있는 일</div></div>
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-top:6px solid #D97706;border-radius:18px;padding:22px"><div style="font-weight:900;font-size:18px;color:#8A4B00">노랑 · 확인 후 처리</div><div style="font-size:15px;line-height:1.7;color:#3A4658;margin-top:8px">예약, 약속 조율, 메시지 전송처럼 다른 사람과 얽히는 일</div></div>
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-top:6px solid #DC2626;border-radius:18px;padding:22px"><div style="font-weight:900;font-size:18px;color:#9F1D1D">빨강 · 본인만</div><div style="font-size:15px;line-height:1.7;color:#3A4658;margin-top:8px">결제, 본인인증, 서류 제출, 삭제는 내가 직접 승인해야만 진행</div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:14px;padding:18px;font-size:15px;line-height:1.65"><b>비밀번호 금고</b><br>비밀번호와 카드는 기기 안 금고에 암호화. AI 모델은 볼 수 없습니다.</div>
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:14px;padding:18px;font-size:15px;line-height:1.65"><b>AI임을 밝히는 통화</b><br>전화를 걸면 먼저 AI 비서임을 알리고, 녹음은 상대 동의를 받습니다.</div>
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:14px;padding:18px;font-size:15px;line-height:1.65"><b>접근 기록 공개</b><br>어떤 계정과 카드에 언제 접근했는지 모두 보여 주고, 연결은 한 번에 끊을 수 있습니다.</div>
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:14px;padding:18px;font-size:15px;line-height:1.65"><b>지시한 일만</b><br>시키지 않은 전화·구매·게시는 하지 않습니다. 기억은 내가 보고 지울 수 있습니다.</div>
+</div>
+</section>
+
+<section aria-label="비교" style="background:#FFFFFF;border-top:1px solid #E3E7EE;border-bottom:1px solid #E3E7EE">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<h2 style="font-size:38px;margin:0 0 28px;font-weight:900;letter-spacing:-1px">한눈에 비교</h2>
+<div style="overflow-x:auto;border:1px solid #E3E7EE;border-radius:16px">
+<table style="width:100%;min-width:760px;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#F1F4F9;text-align:left"><th style="padding:14px 16px">할 수 있는 일</th><th style="padding:14px 16px">대화형 AI</th><th style="padding:14px 16px">전화 비서 앱</th><th style="padding:14px 16px">AI 브라우저</th><th style="padding:14px 16px;color:{{accent}}">맡김</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<tr style="border-top:1px solid #E3E7EE"><td style="padding:14px 16px;font-weight:700">{{r.k}}</td><td style="padding:14px 16px;color:#556275">{{r.a}}</td><td style="padding:14px 16px;color:#556275">{{r.b}}</td><td style="padding:14px 16px;color:#556275">{{r.c}}</td><td style="padding:14px 16px;font-weight:700;color:#0E1726">{{r.d}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="font-size:13px;color:#556275;margin-top:10px">일반적인 서비스 유형을 비교한 것으로, 특정 제품에 대한 평가가 아닙니다. 맡김 기능은 출시 단계에 따라 순차 제공됩니다.</div>
+</div>
+</section>
+
+<section id="refer" style="background:#FFF7ED;border-top:1px solid #F5D9B8;border-bottom:1px solid #F5D9B8">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<div style="font-family:'Space Grotesk',sans-serif;color:#C2410C;font-weight:700;letter-spacing:1px;font-size:14px">CEO REFERRAL CLUB</div>
+<h2 style="font-size:38px;margin:10px 0 12px;font-weight:900;letter-spacing:-1px">써 보고 좋으면, 아는 사장님께 맡기세요</h2>
+<p style="font-size:17px;color:#3A4658;margin:0 0 32px;line-height:1.7">사장님이 추천한 CEO가 맡김을 쓰기 시작하면 두 분 모두 혜택을 받습니다. 추천은 사장님이 직접 링크를 보내는 방식이라, 맡김이 상대에게 먼저 연락하지 않습니다.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:28px">
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:18px;padding:22px"><div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:#C2410C">1</div><div style="font-size:18px;font-weight:700;margin:6px 0">CEO 무료 체험 14일</div><div style="font-size:15px;line-height:1.65;color:#3A4658">중소기업·CEO 서비스 전부를 14일간 무료로. 카드 등록 없이 시작합니다.</div></div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:18px;padding:22px"><div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:#C2410C">2</div><div style="font-size:18px;font-weight:700;margin:6px 0">7일 첫 미션</div><div style="font-size:15px;line-height:1.65;color:#3A4658">아침 브리핑 받기, 전화 1통 맡기기, 결재 1건 승인 등 7가지를 해 보면 체험이 30일로 늘어납니다.</div></div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:18px;padding:22px"><div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:#C2410C">3</div><div style="font-size:18px;font-weight:700;margin:6px 0">내 추천 링크 공유</div><div style="font-size:15px;line-height:1.65;color:#3A4658">카카오톡·문자로 아는 사장님께 직접 보냅니다. 받은 분은 체험 기간이 2배가 됩니다.</div></div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:18px;padding:22px"><div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:#C2410C">4</div><div style="font-size:18px;font-weight:700;margin:6px 0">둘 다 받는 혜택</div><div style="font-size:15px;line-height:1.65;color:#3A4658">추천받은 CEO가 유료로 전환하면 두 분 모두 1개월 무료, 추천한 분은 적립금 3만 원(플러스 전환 시 1만 원)을 받습니다.</div></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;margin-bottom:28px">
+<div style="flex:1 1 380px;min-width:0;background:#FFFFFF;border:1px solid #F5D9B8;border-radius:22px;padding:26px">
+<div style="font-size:20px;font-weight:900;margin-bottom:6px">추천 혜택 계산기</div>
+<div style="font-size:15px;color:#556275;margin-bottom:18px">유료로 전환한 추천 CEO 수를 골라 보세요.</div>
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+<button type="button" aria-label="추천 수 줄이기" onClick="{{refDown}}" style="width:48px;height:48px;border-radius:14px;border:1px solid #CBD3DF;background:#FFFFFF;font-size:24px;font-weight:700;cursor:pointer;font-family:inherit">−</button>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;min-width:80px;text-align:center">{{refs}}</div>
+<button type="button" aria-label="추천 수 늘리기" onClick="{{refUp}}" style="width:48px;height:48px;border-radius:14px;border:0;background:#C2410C;color:#FFFFFF;font-size:24px;font-weight:700;cursor:pointer;font-family:inherit">+</button>
+<div style="font-size:15px;color:#556275">명 추천 성공</div>
+</div>
+<div style="background:#FFF7ED;border-radius:14px;padding:16px;font-size:16px;line-height:1.8">
+<div>받는 무료 이용: <b>{{refMonths}}개월</b></div>
+<div>적립금: <b>{{refCash}}원</b> <span style="color:#556275;font-size:14px">(사장님·CEO 요금제 전환 기준)</span></div>
+<div>현재 등급: <b style="color:#C2410C">{{refTier}}</b></div>
+<div style="color:#556275;font-size:14px">{{refNext}}</div>
+</div>
+</div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:16px;padding:16px 18px"><b>브론즈 · 1명</b><br><span style="font-size:15px;color:#3A4658">1개월 무료 + 적립금, 추천 CEO도 1개월 무료</span></div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:16px;padding:16px 18px"><b>실버 · 3명</b><br><span style="font-size:15px;color:#3A4658">사장님 모드(야간 당직) 3개월 추가 무료</span></div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:16px;padding:16px 18px"><b>골드 · 10명</b><br><span style="font-size:15px;color:#3A4658">CEO 서비스 6개월 무료, 신기능 먼저 써 보기</span></div>
+<div style="background:#0E1726;color:#FFFFFF;border-radius:16px;padding:16px 18px"><b>파트너 CEO · 30명</b><br><span style="font-size:15px;color:#C9D3E3">공식 파트너 인증, 비즈오토 M&amp;A·업무 자동화 상담 우선, 데일리머니 편집국 인터뷰 후보 추천</span></div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:14px;padding:16px;font-size:15px;line-height:1.65"><b>적립금 쓰는 곳</b><br>추천 1건당 3만 원(사장님·CEO 전환), 1만 원(플러스 전환). 맡김 요금과 GIP 전자책·교육 상품 결제에만 쓰며 현금으로 바꿀 수 없습니다. 유효기간 1년.</div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:14px;padding:16px;font-size:15px;line-height:1.65"><b>한 단계 추천만</b><br>내가 직접 추천한 CEO만 인정합니다. 추천의 추천에는 보상이 없습니다.</div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:14px;padding:16px;font-size:15px;line-height:1.65"><b>진짜 사용만 인정</b><br>사업자 확인을 마치고 유료 전환한 경우만 인정합니다. 본인·중복 계정은 제외합니다.</div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:14px;padding:16px;font-size:15px;line-height:1.65"><b>인터뷰는 편집국 판단</b><br>30명 이상 추천한 파트너 CEO 가운데 기사로 다룰 분명한 이슈가 있을 때만 데일리머니 편집국이 독립적으로 취재합니다. 게재를 약속하지 않으며, 대가를 받지 않는 [광고 아님] 기사입니다.</div>
+<div style="background:#FFFFFF;border:1px solid #F5D9B8;border-radius:14px;padding:16px;font-size:15px;line-height:1.65"><b>상대 동의 우선</b><br>맡김은 추천받은 분의 동의 없이 전화·문자를 보내지 않습니다. 혜택 조건은 신청 화면에 미리 알립니다.</div>
+</div>
+</div>
+</section>
+
+<section id="plans" style="max-width:1200px;margin:0 auto;padding:72px 24px">
+<h2 style="font-size:38px;margin:0 0 12px;font-weight:900;letter-spacing:-1px">요금제</h2>
+<p style="font-size:17px;color:#3A4658;margin:0 0 32px">모든 가격은 부가세 포함, 월 기준입니다. 연간 결제 시 20% 할인되며 언제든 해지할 수 있습니다.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:20px;padding:26px"><div style="font-weight:900;font-size:22px">무료</div><div style="font-size:32px;font-weight:900;margin:10px 0 2px">0원</div><div style="color:#556275;font-size:14px;margin-bottom:16px">평생 무료</div><div style="font-size:15px;line-height:1.9;color:#3A4658">매일 정해진 작업량<br>검색·비교·요약<br>문의 전화 대행 하루 1건<br>일정 정리</div></div>
+<div style="background:#FFFFFF;border:1px solid #E3E7EE;border-radius:20px;padding:26px"><div style="font-weight:900;font-size:22px">플러스</div><div style="font-size:32px;font-weight:900;margin:10px 0 2px">19,900원</div><div style="color:#556275;font-size:14px;margin-bottom:16px">연간 결제 시 월 15,920원</div><div style="font-size:15px;line-height:1.9;color:#3A4658">넉넉한 작업량<br>폰 + PC 이중 에이전트<br>반복 루틴 자동화<br>내 AI 구독 연결</div></div>
+<div style="background:#FFFFFF;border:2px solid {{accent}};border-radius:20px;padding:26px"><div style="font-weight:900;font-size:22px">사장님</div><div style="font-size:32px;font-weight:900;margin:10px 0 2px">49,000원</div><div style="color:#556275;font-size:14px;margin-bottom:16px">1사업장 · 직원 3명 포함 · 연간 월 39,200원</div><div style="font-size:15px;line-height:1.9;color:#3A4658">중소기업 서비스 10가지<br>고객 전화 접수 데스크<br>야간 당직 · 리뷰 답글<br>비즈오토 업무 자동화 연동</div></div>
+<div style="background:#0E1726;color:#FFFFFF;border-radius:20px;padding:26px"><div style="font-weight:900;font-size:22px">CEO 프리미엄</div><div style="font-size:32px;font-weight:900;margin:10px 0 2px">99,000원</div><div style="color:#AFC0DA;font-size:14px;margin-bottom:16px">사장님 요금제 포함 · 연간 월 79,200원</div><div style="font-size:15px;line-height:1.9;color:#DCE3EE">CEO 전용 서비스 10가지<br>아침 브리핑 · 결재 센터<br>경영 숫자 대시보드<br>승계·M&amp;A 준비</div></div>
+</div>
+<div style="font-size:13px;color:#556275;margin-top:12px">직원 추가 1명당 월 9,900원. 전화 대행·통화 시간은 요금제별 월 사용량 안에서 제공되며 초과분은 미리 알려 드립니다.</div>
+</div>
+</section>
+
+<section id="join" style="background:{{accent}};color:#FFFFFF">
+<div style="max-width:880px;margin:0 auto;padding:72px 24px;text-align:center">
+<h2 style="font-size:40px;margin:0 0 12px;font-weight:900;letter-spacing:-1px">가장 먼저 맡겨 보세요</h2>
+<p style="font-size:17px;margin:0 0 28px;color:#E6ECFF">베타가 열리면 순서대로 초대장을 보내 드립니다.</p>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<label for="mg-email" style="position:absolute;left:-9999px">이메일</label>
+<input id="mg-email" type="email" placeholder="이메일 주소" style="flex:1 1 300px;min-width:0;padding:16px 18px;border-radius:14px;border:0;font-size:16px;font-family:inherit">
+<label for="mg-use" style="position:absolute;left:-9999px">주로 맡길 일</label>
+<select id="mg-use" style="flex:0 1 200px;padding:16px;border-radius:14px;border:0;font-size:16px;font-family:inherit"><option>생활·예약</option><option>업무·웹 작업</option><option>가게·사업</option><option>가족 돌봄</option></select>
+<button type="button" onClick="{{send}}" style="background:#0E1726;color:#FFFFFF;border:0;padding:16px 24px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer">사전 신청</button>
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FFFFFF;color:#0E1726;border-radius:16px;padding:20px;font-size:17px;font-weight:700">신청이 접수됐습니다. 베타가 열리면 초대장을 보내 드릴게요.</div>
+</sc-if>
+<div style="font-size:13px;color:#DCE4FF;margin-top:14px">입력한 이메일은 베타 안내에만 쓰고, 신청 취소 시 바로 지웁니다.</div>
+</div>
+</section>
+
+<footer style="max-width:1200px;margin:0 auto;padding:36px 24px 48px;font-size:14px;color:#556275;line-height:1.8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px">
+<div><b style="color:#0E1726">맡김AI (Matgim AI)</b> · matgimai.com · GIP(Global Invest Partner) 신규 스타트업 프로젝트<br>문의 02-783-3114 · chochanwoo7114@gmail.com</div>
+<div>© 2026 맡김. 화면과 기능은 개발 중이며 바뀔 수 있습니다.</div>
+</footer>
+</div>
+</template>
+
+<script>
+class DCLogic{constructor(){this.props={};this.state={};}setState(p){Object.assign(this.state,p);render();}}
+</script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const sent = !!(this.state && this.state.sent);
+const pick = (this.state && this.state.pick) || 0;
+const pa = (this.state && this.state.pa) || 0;
+const pb = (this.state && this.state.pb) || 0;
+const refs = (this.state && this.state.refs != null) ? this.state.refs : 3;
+const tiers = [[30,'파트너 CEO'],[10,'골드'],[3,'실버'],[1,'브론즈'],[0,'아직 없음']];
+const refTier = tiers.find(t => refs >= t[0])[1];
+const nxt = [1,3,10,30].find(n => n > refs);
+const refCash = (refs * 30000).toLocaleString('ko-KR');
+const refMonths = refs + (refs >= 3 ? 3 : 0) + (refs >= 10 ? 6 : 0);
+const R = {
+refs, refTier, refMonths, refCash, refNext: nxt ? ('다음 등급까지 ' + (nxt - refs) + '명') : '최고 등급입니다',
+refUp: () => this.setState({ refs: Math.min(50, refs + 1) }),
+refDown: () => this.setState({ refs: Math.max(0, refs - 1) }),
+accent: this.props.accent ?? '#1F4ED8',
+sent, notSent: !sent,
+send: () => this.setState({ sent: true }),
+new10: [{"n": "01", "name": "위임 패스", "en": "Proxy Pass", "desc": "범위·한도·기간을 정해 비서에게 주는 디지털 위임장. 상대방도 위임 범위를 확인할 수 있습니다.", "skills": [{"k": "1", "t": "업무별 위임 범위 설정(조회만·예약까지·결제 한도)"}, {"k": "2", "t": "금액 한도와 1회·하루 상한"}, {"k": "3", "t": "유효 기간과 자동 만료"}, {"k": "4", "t": "상대방 확인용 위임 확인 링크"}, {"k": "5", "t": "위임 내역 실시간 알림"}, {"k": "6", "t": "한 번 눌러 즉시 회수"}, {"k": "7", "t": "가족·직원에게 대리 위임 재설정"}, {"k": "8", "t": "위임별 작업 영수증 자동 첨부"}, {"k": "9", "t": "만료 전 갱신 알림"}, {"k": "10", "t": "위반 시도 자동 차단·기록"}]}, {"n": "02", "name": "가족 돌봄 레이더", "en": "Family Care", "desc": "부모님 휴대폰의 비서와 연결해 복약·병원·생활 일정을 함께 챙깁니다.", "skills": [{"k": "1", "t": "복약 시간 알림과 복용 확인"}, {"k": "2", "t": "병원 예약·변경 대리와 자녀 알림"}, {"k": "3", "t": "정기 검진·예방접종 일정 관리"}, {"k": "4", "t": "부모님 말투에 맞춘 쉬운 음성 안내"}, {"k": "5", "t": "이상 징후(연락 두절 등) 가족 알림"}, {"k": "6", "t": "택시·기차 대리 예약"}, {"k": "7", "t": "공과금·관리비 납부일 알림"}, {"k": "8", "t": "부모님 동의 범위 안에서만 공유"}, {"k": "9", "t": "가족 공동 일정판"}, {"k": "10", "t": "돌봄 기록 월간 리포트"}]}, {"n": "03", "name": "피싱 방패", "en": "Scam Shield", "desc": "모르는 번호의 의심 전화를 비서가 먼저 받아 확인하고, 위험하면 바로 끊고 알립니다.", "skills": [{"k": "1", "t": "모르는 번호 대리 수신"}, {"k": "2", "t": "기관 사칭 질문으로 진위 확인"}, {"k": "3", "t": "대표번호 역발신 검증"}, {"k": "4", "t": "송금·앱 설치 요구 즉시 경고"}, {"k": "5", "t": "가족에게 위험 통화 알림"}, {"k": "6", "t": "통화 요약과 증거 저장"}, {"k": "7", "t": "신고 서식 자동 작성"}, {"k": "8", "t": "문자 링크 사전 검사"}, {"k": "9", "t": "고령 가족 보호 모드"}, {"k": "10", "t": "월간 차단 리포트"}]}, {"n": "04", "name": "생활 만기 레이더", "en": "Renewal Radar", "desc": "여권·면허·보험·약정·구독의 만기를 찾아 미리 알리고 갱신 준비를 대신합니다.", "skills": [{"k": "1", "t": "메일·문자에서 만기일 자동 추출"}, {"k": "2", "t": "여권·운전면허 갱신 알림"}, {"k": "3", "t": "자동차 보험 비교 견적 수집"}, {"k": "4", "t": "통신 약정 만료 전 요금제 비교"}, {"k": "5", "t": "구독 자동 결제일 알림"}, {"k": "6", "t": "정기 검사·점검 일정"}, {"k": "7", "t": "갱신 서류 목록과 준비 상태"}, {"k": "8", "t": "기관 예약 대리"}, {"k": "9", "t": "만기 달력 한눈에 보기"}, {"k": "10", "t": "놓친 만기 위험 점수"}]}, {"n": "05", "name": "새는 돈 회수", "en": "Money Leak", "desc": "안 쓰는 구독과 비싼 요금을 찾아 해지하거나 인하를 대신 요청합니다.", "skills": [{"k": "1", "t": "카드 내역 속 정기 결제 탐지"}, {"k": "2", "t": "3개월 미사용 구독 표시"}, {"k": "3", "t": "해지 절차 대리(승인 후)"}, {"k": "4", "t": "통신·보험 요금 인하 문의 전화"}, {"k": "5", "t": "중복 결제·과다 청구 점검"}, {"k": "6", "t": "환불 요청서 초안"}, {"k": "7", "t": "포인트·마일리지 소멸 예고"}, {"k": "8", "t": "월별 절감액 리포트"}, {"k": "9", "t": "절감 목표 설정"}, {"k": "10", "t": "해지 후 재결제 감시"}]}, {"n": "06", "name": "빈자리 사냥꾼", "en": "Slot Hunter", "desc": "매진된 기차표·인기 식당·병원 예약의 취소분을 지켜보다가 승인 즉시 잡습니다.", "skills": [{"k": "1", "t": "원하는 조건 등록(시간·좌석·인원)"}, {"k": "2", "t": "취소분 실시간 감시"}, {"k": "3", "t": "조건 충족 시 즉시 알림"}, {"k": "4", "t": "사전 승인 시 자동 확보"}, {"k": "5", "t": "여러 후보 우선순위"}, {"k": "6", "t": "대기 순번 대리 확인"}, {"k": "7", "t": "병원 당일 취소 자리 찾기"}, {"k": "8", "t": "공연·전시 예매 대기"}, {"k": "9", "t": "확보 실패 시 대안 제시"}, {"k": "10", "t": "결제 마감 시간 경고"}]}, {"n": "07", "name": "민원·분쟁 도우미", "en": "Dispute Kit", "desc": "배송 사고·환불 거절 같은 분쟁에서 증거를 모으고 민원 서류를 준비합니다.", "skills": [{"k": "1", "t": "주문·대화 증거 자동 수집"}, {"k": "2", "t": "타임라인 정리"}, {"k": "3", "t": "판매자 문의 대리"}, {"k": "4", "t": "환불 요청 문안 작성"}, {"k": "5", "t": "내용증명 초안(전문가 검토 권고)"}, {"k": "6", "t": "소비자 상담 접수 준비"}, {"k": "7", "t": "처리 기한 추적"}, {"k": "8", "t": "답변 요약과 다음 단계 제안"}, {"k": "9", "t": "유사 사례 정리"}, {"k": "10", "t": "해결 결과 보관"}]}, {"n": "08", "name": "사장님 야간 당직", "en": "Night Shift", "desc": "가게가 문 닫은 뒤에도 전화·예약·문의·리뷰를 비서가 대신 받습니다.", "skills": [{"k": "1", "t": "영업시간 외 전화 응대"}, {"k": "2", "t": "예약 접수와 확정 문자"}, {"k": "3", "t": "자주 묻는 질문 자동 답변"}, {"k": "4", "t": "리뷰 답글 초안"}, {"k": "5", "t": "노쇼 방지 확인 연락"}, {"k": "6", "t": "재고·발주 알림"}, {"k": "7", "t": "아침 업무 브리핑"}, {"k": "8", "t": "급한 건 사장님 호출"}, {"k": "9", "t": "단골 기억과 맞춤 응대"}, {"k": "10", "t": "비즈오토 업무 자동화 연동"}]}, {"n": "09", "name": "비서 간 협상", "en": "Agent Deal", "desc": "내 비서가 상대의 비서와 직접 일정·견적·조건을 맞춘 뒤 결과만 보고합니다.", "skills": [{"k": "1", "t": "양쪽 빈 시간 자동 매칭"}, {"k": "2", "t": "견적 비교 요청 일괄 발송"}, {"k": "3", "t": "조건 범위 안에서만 조율"}, {"k": "4", "t": "합의안 요약 보고"}, {"k": "5", "t": "확정 전 최종 승인"}, {"k": "6", "t": "상대가 사람이어도 메일로 진행"}, {"k": "7", "t": "협상 기록 보관"}, {"k": "8", "t": "반복 거래 조건 기억"}, {"k": "9", "t": "다자 일정 조율"}, {"k": "10", "t": "합의 후 일정·서류 자동 정리"}]}, {"n": "10", "name": "생애 이벤트 패키지", "en": "Life Event", "desc": "이사·출산·결혼·창업처럼 할 일이 수십 가지인 순간을 한 번에 챙깁니다.", "skills": [{"k": "1", "t": "이벤트별 할 일 목록 자동 생성"}, {"k": "2", "t": "전입신고 등 행정 일정 안내"}, {"k": "3", "t": "주소 변경할 곳 일괄 정리"}, {"k": "4", "t": "이사 견적 비교 수집"}, {"k": "5", "t": "지원금·혜택 찾아 알림"}, {"k": "6", "t": "병원·관공서 예약 대리"}, {"k": "7", "t": "서류 준비 상태 추적"}, {"k": "8", "t": "가족과 역할 나누기"}, {"k": "9", "t": "마감 임박 경고"}, {"k": "10", "t": "완료 기록과 다음 단계 안내"}]}],
+sme: [{"n": "01", "name": "고객 전화 접수 데스크", "en": "Front Desk", "skills": [{"k": "1", "t": "24시간 전화 응대"}, {"k": "2", "t": "업종별 응대 대본"}, {"k": "3", "t": "예약·주문 접수"}, {"k": "4", "t": "문의 내용 자동 분류"}, {"k": "5", "t": "급한 건 담당자 연결"}, {"k": "6", "t": "통화 요약 메신저 전송"}, {"k": "7", "t": "AI 안내·녹음 고지"}, {"k": "8", "t": "영업시간 외 안내"}, {"k": "9", "t": "재통화 일정 잡기"}, {"k": "10", "t": "월간 문의 통계"}]}, {"n": "02", "name": "견적·주문 처리", "en": "Quote Desk", "skills": [{"k": "1", "t": "문의서에서 품목·수량 추출"}, {"k": "2", "t": "단가표로 견적서 초안"}, {"k": "3", "t": "견적 메일 발송(승인 후)"}, {"k": "4", "t": "견적 후 3·7일 후속 연락"}, {"k": "5", "t": "주문서 정리와 확인 문자"}, {"k": "6", "t": "납기 일정 등록"}, {"k": "7", "t": "재고 확인 요청"}, {"k": "8", "t": "거래처별 단가 이력"}, {"k": "9", "t": "수주 확률 메모"}, {"k": "10", "t": "월말 수주 현황표"}]}, {"n": "03", "name": "거래처 미수금 관리", "en": "Collections", "skills": [{"k": "1", "t": "세금계산서 발행 내역 정리"}, {"k": "2", "t": "입금 대조"}, {"k": "3", "t": "연체 거래처 목록"}, {"k": "4", "t": "정중한 독촉 문자·메일 초안"}, {"k": "5", "t": "통화 독촉(승인 후)"}, {"k": "6", "t": "분할 납부 합의 기록"}, {"k": "7", "t": "연체 일수별 경고"}, {"k": "8", "t": "내용증명 준비(전문가 검토)"}, {"k": "9", "t": "거래처 신용 메모"}, {"k": "10", "t": "현금 흐름 주간 보고"}]}, {"n": "04", "name": "정부지원사업 레이더", "en": "Grant Radar", "skills": [{"k": "1", "t": "우리 회사 조건으로 공고 필터"}, {"k": "2", "t": "마감 일정 알림"}, {"k": "3", "t": "자격 요건 체크리스트"}, {"k": "4", "t": "제출 서류 목록"}, {"k": "5", "t": "사업계획서 초안 틀"}, {"k": "6", "t": "증빙 서류 폴더 정리"}, {"k": "7", "t": "기관 문의 전화"}, {"k": "8", "t": "선정 결과 확인"}, {"k": "9", "t": "협약·정산 일정 관리"}, {"k": "10", "t": "지원금 사용 내역 정리"}]}, {"n": "05", "name": "인사·근태 도우미", "en": "HR Desk", "skills": [{"k": "1", "t": "채용 공고 초안"}, {"k": "2", "t": "지원자 일정 조율"}, {"k": "3", "t": "면접 질문 목록"}, {"k": "4", "t": "근로계약서 체크리스트"}, {"k": "5", "t": "출퇴근·휴가 집계"}, {"k": "6", "t": "4대보험 신고 일정 알림"}, {"k": "7", "t": "급여일 알림"}, {"k": "8", "t": "직원 문의 1차 응대"}, {"k": "9", "t": "교육 이수 기한 관리"}, {"k": "10", "t": "퇴사 처리 체크리스트"}]}, {"n": "06", "name": "세무·회계 비서", "en": "Tax Desk", "skills": [{"k": "1", "t": "영수증 사진 자동 분류"}, {"k": "2", "t": "카드 내역 계정 분류"}, {"k": "3", "t": "부가세 신고 일정"}, {"k": "4", "t": "세무사 전달 자료 묶음"}, {"k": "5", "t": "증빙 누락 알림"}, {"k": "6", "t": "경비 한도 경고"}, {"k": "7", "t": "세금 납부일 알림"}, {"k": "8", "t": "간단 손익 요약"}, {"k": "9", "t": "전년 대비 비교"}, {"k": "10", "t": "세무사 질문 목록 정리"}]}, {"n": "07", "name": "구매·발주 비서", "en": "Purchasing", "skills": [{"k": "1", "t": "재고 하한선 알림"}, {"k": "2", "t": "공급처 3곳 견적 비교"}, {"k": "3", "t": "발주서 초안"}, {"k": "4", "t": "발주 승인 요청"}, {"k": "5", "t": "입고 일정 추적"}, {"k": "6", "t": "단가 변동 기록"}, {"k": "7", "t": "대체 공급처 찾기"}, {"k": "8", "t": "납품 지연 문의 전화"}, {"k": "9", "t": "월간 구매 리포트"}, {"k": "10", "t": "원가 절감 제안"}]}, {"n": "08", "name": "온라인 평판 관리", "en": "Reputation", "skills": [{"k": "1", "t": "리뷰 수집(지도·쇼핑몰)"}, {"k": "2", "t": "리뷰 답글 초안"}, {"k": "3", "t": "악성 리뷰 대응 가이드"}, {"k": "4", "t": "별점 추이 보고"}, {"k": "5", "t": "불만 고객 연락(승인 후)"}, {"k": "6", "t": "자주 나온 불만 정리"}, {"k": "7", "t": "개선 과제 목록"}, {"k": "8", "t": "칭찬 리뷰 홍보 활용"}, {"k": "9", "t": "경쟁 매장 리뷰 비교"}, {"k": "10", "t": "위기 알림"}]}, {"n": "09", "name": "마케팅 실행 비서", "en": "Marketing", "skills": [{"k": "1", "t": "주간 홍보 일정표"}, {"k": "2", "t": "SNS 게시물 초안"}, {"k": "3", "t": "블로그 글 초안"}, {"k": "4", "t": "이벤트 문자 초안(수신 동의 고객만)"}, {"k": "5", "t": "단골 고객 명단 관리"}, {"k": "6", "t": "행사 반응 측정"}, {"k": "7", "t": "지역 행사·박람회 찾기"}, {"k": "8", "t": "광고비 사용 기록"}, {"k": "9", "t": "경쟁사 동향 요약"}, {"k": "10", "t": "월간 마케팅 성과표"}]}, {"n": "10", "name": "계약·문서 관리", "en": "Docs Vault", "skills": [{"k": "1", "t": "계약서 만기 알림"}, {"k": "2", "t": "갱신 조건 요약"}, {"k": "3", "t": "표준 계약서 서식 관리"}, {"k": "4", "t": "서명 진행 상황 추적"}, {"k": "5", "t": "인감·등기 서류 발급 안내"}, {"k": "6", "t": "문서 버전 관리"}, {"k": "7", "t": "검색 가능한 문서함"}, {"k": "8", "t": "중요 조항 하이라이트"}, {"k": "9", "t": "법률 검토 필요 표시"}, {"k": "10", "t": "보관 기한 관리"}]}],
+ceo: [{"n": "01", "name": "CEO 아침 브리핑", "en": "Morning Brief", "skills": [{"k": "1", "t": "오늘 일정 3줄 요약"}, {"k": "2", "t": "어제 매출·입금 현황"}, {"k": "3", "t": "급한 메일·문자 5개"}, {"k": "4", "t": "오늘 결정할 일"}, {"k": "5", "t": "업계 뉴스 요약"}, {"k": "6", "t": "날씨·이동 시간"}, {"k": "7", "t": "직원 보고 요약"}, {"k": "8", "t": "현금 잔액 알림"}, {"k": "9", "t": "리스크 경고"}, {"k": "10", "t": "하루 우선순위 제안"}]}, {"n": "02", "name": "일정·의전 비서", "en": "Executive Calendar", "skills": [{"k": "1", "t": "회의 시간 자동 조율"}, {"k": "2", "t": "이동 시간 반영"}, {"k": "3", "t": "식당 예약"}, {"k": "4", "t": "기차·항공 조회와 승인 후 예매"}, {"k": "5", "t": "선물 준비 알림"}, {"k": "6", "t": "경조사 일정 관리"}, {"k": "7", "t": "방문객 안내 문자"}, {"k": "8", "t": "회의 자료 미리 준비"}, {"k": "9", "t": "일정 충돌 해결"}, {"k": "10", "t": "주간 일정 리뷰"}]}, {"n": "03", "name": "결재·승인 센터", "en": "Approval Hub", "skills": [{"k": "1", "t": "결재 요청 한곳에 모으기"}, {"k": "2", "t": "금액·위험도 표시"}, {"k": "3", "t": "한 화면 요약"}, {"k": "4", "t": "휴대폰 한 번에 승인"}, {"k": "5", "t": "반려 사유 전달"}, {"k": "6", "t": "승인 이력 보관"}, {"k": "7", "t": "대리 결재 규칙"}, {"k": "8", "t": "기한 임박 알림"}, {"k": "9", "t": "반복 결재 자동화 제안"}, {"k": "10", "t": "월간 결재 통계"}]}, {"n": "04", "name": "경영 숫자 대시보드", "en": "CEO Numbers", "skills": [{"k": "1", "t": "매출·이익 추이"}, {"k": "2", "t": "현금 흐름 예측"}, {"k": "3", "t": "미수금·미지급금"}, {"k": "4", "t": "월 고정비 점검"}, {"k": "5", "t": "직원당 생산성"}, {"k": "6", "t": "거래처별 매출 비중"}, {"k": "7", "t": "목표 대비 실적"}, {"k": "8", "t": "이상 수치 경고"}, {"k": "9", "t": "질문하면 숫자로 답변"}, {"k": "10", "t": "월간 경영 리포트"}]}, {"n": "05", "name": "인맥·관계 관리", "en": "Relationship", "skills": [{"k": "1", "t": "명함 사진 자동 등록"}, {"k": "2", "t": "만난 날짜·대화 메모"}, {"k": "3", "t": "연락 주기 알림"}, {"k": "4", "t": "생일·기념일 알림"}, {"k": "5", "t": "소개 요청 정리"}, {"k": "6", "t": "행사 참석자 명단"}, {"k": "7", "t": "후속 연락 초안"}, {"k": "8", "t": "주요 고객 등급 관리"}, {"k": "9", "t": "관계 지도"}, {"k": "10", "t": "연말 감사 인사 초안"}]}, {"n": "06", "name": "회의 대리·기록", "en": "Meeting Proxy", "skills": [{"k": "1", "t": "회의 녹음·요약(참석자 동의)"}, {"k": "2", "t": "결정 사항 정리"}, {"k": "3", "t": "할 일 담당자 배정"}, {"k": "4", "t": "후속 메일 초안"}, {"k": "5", "t": "불참 회의 핵심 브리핑"}, {"k": "6", "t": "질문 미리 전달"}, {"k": "7", "t": "회의 시간 줄이기 제안"}, {"k": "8", "t": "지난 회의 검색"}, {"k": "9", "t": "약속 이행 추적"}, {"k": "10", "t": "주간 회의 통계"}]}, {"n": "07", "name": "CEO 리스크 레이더", "en": "Risk Radar", "skills": [{"k": "1", "t": "계약 만기·위약 조항 경고"}, {"k": "2", "t": "대출·보증 만기"}, {"k": "3", "t": "세금 신고 마감"}, {"k": "4", "t": "법규 변경 알림"}, {"k": "5", "t": "거래처 부도 신호"}, {"k": "6", "t": "핵심 인력 이탈 신호"}, {"k": "7", "t": "보험 공백 점검"}, {"k": "8", "t": "소송·분쟁 일정"}, {"k": "9", "t": "보안 사고 알림"}, {"k": "10", "t": "월간 위험 점수"}]}, {"n": "08", "name": "자금·금융 비서", "en": "Finance Desk", "skills": [{"k": "1", "t": "정책자금 금리 비교"}, {"k": "2", "t": "은행 상담 예약"}, {"k": "3", "t": "대출 서류 준비 목록"}, {"k": "4", "t": "만기 연장 일정"}, {"k": "5", "t": "보증 한도 확인"}, {"k": "6", "t": "카드·통장 정리"}, {"k": "7", "t": "환율 변동 알림"}, {"k": "8", "t": "투자 유치 자료 틀"}, {"k": "9", "t": "IR 일정 관리"}, {"k": "10", "t": "자금 계획표(투자 권유 아님)"}]}, {"n": "09", "name": "승계·M&A 준비", "en": "Succession", "skills": [{"k": "1", "t": "매각 준비도 진단"}, {"k": "2", "t": "가업승계 제도 안내"}, {"k": "3", "t": "세무·법무 전문가 연결"}, {"k": "4", "t": "핵심 자료 정리"}, {"k": "5", "t": "직원 승계 계획"}, {"k": "6", "t": "블라인드 소개서 초안"}, {"k": "7", "t": "비즈오토 M&A 센터 연동"}, {"k": "8", "t": "정부 컨설팅 지원 확인"}, {"k": "9", "t": "승계 일정표"}, {"k": "10", "t": "가족 회의 안건"}]}, {"n": "10", "name": "CEO 개인 비서", "en": "Personal", "skills": [{"k": "1", "t": "건강검진 예약"}, {"k": "2", "t": "운동·식사 알림"}, {"k": "3", "t": "가족 행사 챙기기"}, {"k": "4", "t": "차량 정비 알림"}, {"k": "5", "t": "공과금·카드 결제일"}, {"k": "6", "t": "여행 계획"}, {"k": "7", "t": "독서·강연 추천"}, {"k": "8", "t": "개인 서류 갱신"}, {"k": "9", "t": "휴가 중 업무 차단"}, {"k": "10", "t": "하루 마감 회고"}]}],
+world: [
+{ tag: '전화 비서 앱의 강점', title: '진짜 전화를 대신 걸기', body: '병원·식당·고객센터에 실제 번호로 전화해 예약하고 문의한 뒤 통화 요약을 남깁니다.' },
+{ tag: 'AI 브라우저의 강점', title: '내 로그인 그대로 웹 작업', body: '내가 로그인한 사이트를 직접 열고 클릭·입력·다운로드까지 끝냅니다.' },
+{ tag: '보안 금고의 강점', title: 'AI가 못 보는 비밀번호', body: '비밀번호·인증 키는 기기 안 금고에 두고 자동 입력만 합니다.' },
+{ tag: '메신저 비서의 강점', title: '메신저로 바로 맡기기', body: '새 앱을 열 필요 없이 문자·메신저·이메일로 일을 보냅니다.' },
+{ tag: '업무 자동화의 강점', title: '여러 앱을 잇는 반복 루틴', body: '메일 분류, 보고서, 가격 모니터링을 정해진 시간마다 자동 실행합니다.' },
+{ tag: '일정 비서의 강점', title: '시간을 알아서 배치', body: '할 일과 약속을 달력에 자동 배치하고 겹치면 다시 짭니다.' },
+{ tag: '회의 비서의 강점', title: '회의 기록과 후속 처리', body: '녹음·요약 뒤 할 일과 후속 메일 초안까지 만듭니다.' },
+{ tag: '에이전트 협업의 강점', title: '비서끼리 약속 조율', body: '상대의 AI 비서와 직접 시간을 맞춰 약속을 잡습니다.' }
+],
+plus: [
+{ n: '1', title: '폰 + PC 이중 에이전트', body: '전화·앱은 휴대폰이, 웹·파일은 PC가 맡아 한 가지 일을 끝까지 이어서 처리합니다.' },
+{ n: '2', title: '한국 생활 커넥터', body: '기차표 조회, 정부24 서류, 배달·쇼핑 최저가 비교까지. 본인인증과 결제는 내가 직접.' },
+{ n: '3', title: '안전 신호등 승인', body: '초록·노랑·빨강 3단계로 무엇을 자동으로, 무엇을 확인 후에 할지 정합니다.' },
+{ n: '4', title: '작업 영수증과 되돌리기', body: '단계별 기록, 통화 요약, 결과 파일을 남기고 되돌릴 수 있는 일은 한 번에 취소합니다.' },
+{ n: '5', title: '막히면 사람에게 바통', body: '보안 문자·로그인에서 막히면 그 화면을 바로 넘겨받아 이어서 끝냅니다.' },
+{ n: '6', title: '가족·팀 공유 비서', body: '부모님 병원 예약, 가족 일정, 팀 업무를 권한을 나눠 함께 맡깁니다.' },
+{ n: '7', title: '사장님 모드', body: '가게로 온 전화 응대, 예약 접수, 리뷰 답글 초안까지 1인 사장님의 일을 덜어 줍니다.' },
+{ n: '8', title: '내 AI 구독 연결', body: '이미 쓰는 AI 구독을 연결해 원하는 모델로 일하고 비용을 아낍니다.' },
+{ n: '9', title: '먼저 챙기는 비서', body: '기억해 둔 일정·마감·갱신일이 다가오면 먼저 알리고 할 일을 제안합니다.' }
+],
+rows: [
+{ k: '실제 전화 대행', a: '안 됨', b: '됨', c: '안 됨', d: '됨 · 통화 요약' },
+{ k: '로그인한 웹사이트 작업', a: '제한적', b: '일부', c: '됨', d: '됨 · PC 에이전트' },
+{ k: '폰과 PC 이어서 처리', a: '안 됨', b: '안 됨', c: '안 됨', d: '됨' },
+{ k: '한국 공공·교통 서비스', a: '안내만', b: '일부', c: '직접 조작', d: '전용 커넥터' },
+{ k: '단계별 승인 규칙', a: '-', b: '결제 전 승인', c: '중요 동작 승인', d: '신호등 3단계' },
+{ k: '작업 기록·되돌리기', a: '대화 기록', b: '접근 기록', c: '작업 기록', d: '작업 영수증 + 취소' },
+{ k: '사장님·팀 기능', a: '-', b: '-', c: '-', d: '사장님 모드 · 공유' }
+]
+};
+R.new10 = R.new10.map((f, i) => ({ ...f, on: i === pick, off: i !== pick, choose: () => this.setState({ pick: i }) }));
+R.cur = R.new10[pick];
+R.sme = R.sme.map((f, i) => ({ ...f, on: i === pa, off: i !== pa, choose: () => this.setState({ pa: i }) }));
+R.curA = R.sme[pa];
+R.ceo = R.ceo.map((f, i) => ({ ...f, on: i === pb, off: i !== pb, choose: () => this.setState({ pb: i }) }));
+R.curB = R.ceo[pb];
+return R;
+}
+}
+</script>
+<script>
+(function(){
+const tpl=document.getElementById('tpl');const root=document.getElementById('root');const comp=new Component();
+function get(ctx,path){path=path.trim();if(path==='true')return true;if(path==='false')return false;return path.split('.').reduce((o,k)=>o==null?undefined:o[k],ctx);}
+function interp(str,ctx){const whole=str.match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/);if(whole)return get(ctx,whole[1]);return str.replace(/\{\{\s*([^}]+?)\s*\}\}/g,(m,p)=>{const v=get(ctx,p);return v==null?'':v;});}
+function build(node,ctx,out){
+ if(node.nodeType===3){out.appendChild(document.createTextNode(interp(node.nodeValue,ctx)));return;}
+ if(node.nodeType!==1)return;
+ const tag=node.tagName.toLowerCase();
+ if(tag==='sc-for'){const list=interp(node.getAttribute('list'),ctx)||[];const as=node.getAttribute('as');list.forEach((it,i)=>{const c=Object.assign({},ctx,{[as]:it,$index:i});node.childNodes.forEach(ch=>build(ch,c,out));});return;}
+ if(tag==='sc-if'){if(interp(node.getAttribute('value'),ctx))node.childNodes.forEach(ch=>build(ch,ctx,out));return;}
+ const el=document.createElement(tag);
+ for(const a of node.attributes){if(a.name.startsWith('hint-'))continue;
+  if(a.name==='onclick'){const fn=interp(a.value,ctx);if(typeof fn==='function')el.addEventListener('click',e=>{e.preventDefault();fn();});continue;}
+  el.setAttribute(a.name,interp(a.value,ctx));}
+ const src=tag==='template'?node.content:node;src.childNodes.forEach(ch=>build(ch,ctx,el));out.appendChild(el);}
+window.render=function(){const ctx=comp.renderVals();const frag=document.createDocumentFragment();tpl.content.childNodes.forEach(n=>build(n,ctx,frag));root.replaceChildren(frag);};
+render();
+})();
+</script>
+</body>
+</html>
