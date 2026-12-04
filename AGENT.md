@@ -18,6 +18,7 @@
 3. 아직 없는 강점 최대 3개를 고른다. 한국 중소기업·CEO 업무에 맞게 바꾼다.
 4. 캔버스 Main.dc.html 에 반영(카드 추가·문구 보강·작은 인터랙션). 새 섹션은 한 달에 1개까지.
 5. 빌드 → Playwright 로 데스크톱 1280·모바일 390 확인(오류 0, 가로 넘침 없음, 새 버튼 동작).
+   - 오류 차단 검사(2026-12-04~ 필수): `python3 gip_guard.py site site/` 오류 0건일 때만 게시. 게시 뒤 저장소를 다시 받아 `python3 gip_guard.py deploy site/ <클론>` 으로 원본과 같은지 확인(GUARD.md 참조). 보고서 첫머리에 '오류 차단 검사: 통과/차단(n건)'.
 6. 캔버스 publish_files(base_version=get_artifact) → GitHub 웹 업로드로 index.html·UPDATES.md 커밋.
 7. UPDATES.md 맨 위에 한 줄: 날짜 · 반영 기능 · 출처(벤치마크 서비스·기사 URL) · 캔버스 버전.
 
