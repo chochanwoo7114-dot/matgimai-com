@@ -15,6 +15,8 @@ html=f'''<!doctype html>
 <meta property="og:description" content="전화·예약·웹 작업·일정까지 대신 처리하는 한국형 AI 비서">
 <meta property="og:url" content="https://matgimai.com/">
 <link rel="canonical" href="https://matgimai.com/">
+<link rel="icon" type="image/png" sizes="192x192" href="matgim-ci-192.png">
+<link rel="apple-touch-icon" href="matgim-ci-192.png">
 {helmet}
 </head>
 <body>
