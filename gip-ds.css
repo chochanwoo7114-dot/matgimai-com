@@ -1,0 +1,7 @@
+/* GIP 디자인 시스템 레이어 v1 (2026-12-05) — Hallmark·Atris design·unslop(MIT) 원칙 + 헤어라인 규칙을 GIP가 정리. 기존 디자인 위에 얹는 안전 규칙만 담음 */
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:where(h1,h2,h3){text-wrap:balance}
+:where(p,li,dd){text-wrap:pretty}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #C9A24B;outline-offset:2px;border-radius:4px}
+:where(hr){border:0;border-top:1px solid color-mix(in oklab,currentColor 18%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
