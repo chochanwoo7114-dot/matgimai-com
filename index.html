@@ -27,8 +27,62 @@ html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :where(hr){border:0;border-top:1px solid color-mix(in oklab,currentColor 18%,transparent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body>
+<!--upg-lite-head--><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "국회일보사", "url": "https://matgimai.com/", "telephone": "+82-2-783-3114", "address": {"@type": "PostalAddress", "streetAddress": "강남대로92길 31 6층 107", "addressLocality": "서울특별시 강남구", "addressCountry": "KR"}}</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.0.8/800.css"><style id="upg-lite-css">:root{--upg-accent:#1F4ED8;--upg-focus:#1D4ED8}
+/* upg-v1 공통: 서체·편집·접근성·인쇄 */
+body{font-family:"Pretendard Variable","Pretendard","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.015em;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem)}
+h2{font-size:clamp(1.3rem,1.05rem + 1.1vw,1.8rem)}
+p,li{text-wrap:pretty}
+.num,table td,input[type=number]{font-variant-numeric:tabular-nums}
+.en,.brand-en{font-family:Montserrat,"Pretendard Variable",Arial,sans-serif}
+:focus-visible{outline:3px solid var(--upg-focus,#2563eb);outline-offset:2px;border-radius:4px}
+.upg-skip{position:absolute;left:-9999px;top:8px;z-index:9999;background:#111;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
+.upg-skip:focus{left:8px}
+#upg-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--upg-accent);z-index:9998;transition:width .1s linear}
+#upg-top{position:fixed;right:16px;bottom:84px;z-index:900;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ddd);background:#fff;color:#111;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none}
+#upg-top.on{display:block}
+:target,section[id],[id^=upg-i]{scroll-margin-top:120px}
+.upg-sec{padding:44px 0;border-top:1px solid var(--line,#e5e7eb)}
+.upg-sec h2{margin:0 0 6px}
+.upg-lead{color:var(--muted,#5a6570);margin:0 0 18px}
+.upg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.upg-card{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:18px}
+.upg-card h3{margin:0 0 6px;font-size:1.05rem}
+.upg-card p{margin:0;color:var(--muted,#5a6570);font-size:.95rem}
+.upg-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--upg-accent);background:var(--upg-accent);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none}
+.upg-btn.ghost{background:transparent;color:var(--upg-accent)}
+.upg-in{min-height:44px;padding:0 12px;border:1px solid var(--line,#cfd6dd);border-radius:10px;font:inherit;background:#fff;color:inherit;width:100%}
+.upg-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.upg-chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#cfd6dd);background:#fff;cursor:pointer;font:inherit;font-size:.9rem}
+.upg-chip[aria-pressed=true]{background:var(--upg-accent);border-color:var(--upg-accent);color:#fff}
+.upg-faq details{border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:12px 16px;background:var(--card,#fff);margin-bottom:10px}
+.upg-faq summary{font-weight:700;cursor:pointer;list-style:none}
+.upg-faq summary::-webkit-details-marker{display:none}
+.upg-faq summary::before{content:"Q. ";color:var(--upg-accent)}
+.upg-faq details p{margin:10px 0 0;color:var(--muted,#5a6570)}
+.upg-note{font-size:.88rem;color:var(--muted,#5a6570)}
+.upg-share{display:flex;gap:8px;flex-wrap:wrap}
+#upg-bar{position:fixed;left:0;right:0;bottom:0;z-index:890;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line,#e5e7eb);backdrop-filter:blur(6px)}
+#upg-bar a{flex:1;justify-content:center}
+@media (max-width:720px){#upg-bar{display:flex}body{padding-bottom:72px}}
+.upg-hl{animation:upghl 2.2s ease}
+@keyframes upghl{0%{background:#fff3a3}100%{background:transparent}}
+@media (max-width:720px){main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+.upg-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;z-index:9999;font-size:.92rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{#upg-top,#upg-bar,#upg-progress,.upg-share,#gbr,.gbw-row,[id^=gip-banners]{display:none!important}body{padding:0}a{color:#000}}
+
+img{max-width:100%;height:auto}
+a,button,[role=button],input,select,textarea{touch-action:manipulation}
+::selection{background:color-mix(in srgb,var(--upg-accent) 22%,transparent)}
+html{scroll-behavior:smooth}
+.upg-lite-share{max-width:1100px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line,#e5e7eb)}
+.upg-lite-share p{margin:0;color:var(--muted,#5a6570);font-size:.92rem}
+#upg-bar .upg-btn{font-size:.95rem}
+#upg-top{left:16px;right:auto}
+</style><!--/upg-lite-head--></head>
+<body><!--upg-lite-top--><a class="upg-skip" href="#main">본문으로 바로가기</a><div id="upg-progress" aria-hidden="true"></div><!--/upg-lite-top-->
 <div id="root"></div>
 <template id="tpl">
 <div style="font-family:'Noto Sans KR',sans-serif;color:#0E1726;background:#F6F7F9;width:100%">
@@ -54,7 +108,7 @@ html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 </nav>
 <a href="#join" style="background:{{accent}};color:#FFFFFF;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;font-size:15px">베타 사전 신청</a>
 </div>
-</header><section class="gaxt" id="gip-ax-top" aria-labelledby="gaxt-h"><style id="gaxt-css">
+</header><span id="main" tabindex="-1"></span><section class="gaxt" id="gip-ax-top" aria-labelledby="gaxt-h"><style id="gaxt-css">
 main>section.gaxt,section.gaxt{max-width:1600px;margin:14px auto 10px;padding:0 max(10px,1.6vw)!important;box-sizing:border-box;position:relative}
 .gaxt .gaxt-box{border:3px solid #0E5A63;border-radius:16px;padding:16px 0 14px;background:#F1F8F8;color:#0F172A;overflow:hidden;box-sizing:border-box}
 .gaxt h2#gaxt-h{max-width:none;margin:0 0 6px;padding:0 64px;font-size:clamp(20px,2.7vw,34px);font-weight:900;line-height:1.3;text-align:center;word-break:keep-all;text-wrap:balance;color:#0E5A63}
@@ -485,7 +539,7 @@ main>section.gaxt,section.gaxt{max-width:1600px;margin:14px auto 10px;padding:0 
 @media (max-width:1000px){.gax-20 ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.gax ol,.gax-20 ol{grid-template-columns:1fr}}
 </style><div class="gax-box"><h2 id="gax-h">AI를 쓰는 고객이 돈을 버는 구조가 확인돼야 AI 기업이 성공한다</h2><div class="gax-10"><h3>GIP AX MATGIM AI 맡김이 대표 유니콘 성공 사례를 만들어야 하는 10가지 이유</h3><ol><li><b>하루 1시간을 돌려준다</b><span>비서가 맡은 일만큼 사장님 시간이 영업과 결정으로 돌아갑니다.</span></li><li><b>말 한마디면 일이 끝난다</b><span>지시만 하면 끝나는 구조가 업무 비용을 줄입니다.</span></li><li><b>한국 업무에 맞춘 비서</b><span>한국 업무 방식에 맞춰 바로 쓸 수 있습니다.</span></li><li><b>분야별 전담 비서팀</b><span>분야별로 나뉜 비서팀이 각자 맡은 일을 처리합니다.</span></li><li><b>돌려받을 시간 계산기</b><span>맡기기 전에 아낄 시간을 직접 계산해 봅니다.</span></li><li><b>계획을 보고 승인</b><span>AI가 계획을 먼저 보여 주고 승인을 받아 실수를 막습니다.</span></li><li><b>결제·인증·제출은 내가 직접</b><span>돈과 권한이 걸린 일은 사용자가 직접 해 사고가 없습니다.</span></li><li><b>작업 영수증과 접근 기록</b><span>무엇을 했는지 기록으로 남겨 믿고 맡깁니다.</span></li><li><b>중소기업 특화 서비스</b><span>중소기업에 맞춘 서비스로 작은 회사의 생산성을 높입니다.</span></li><li><b>AI 비서 대중화의 사례</b><span>AI 비서로 시간을 버는 고객이 늘면 AI 비서 시장이 열립니다.</span></li></ol></div><div class="gax-20"><h3>소비자가 GIP AX MATGIM AI 맡김에 열광하는 20가지 근거<small>이 홈페이지에 공개된 서비스와 운영 원칙에서 뽑았습니다</small></h3><ol><li><b>말 한마디면 일이 끝난다</b><span>앱·카카오톡·문자·이메일 어디서든 한 줄로 맡깁니다.</span></li><li><b>한국 업무에 맞춘 비서</b><span>카카오톡·전화·정부24가 기본인 한국 업무 방식에 맞췄습니다.</span></li><li><b>하루 1시간을 돌려주는 12가지 방식</b><span>해외에서 검증된 일하는 방식만 골랐습니다.</span></li><li><b>분야별 전담 비서팀 7명</b><span>한 명에게 다 시키지 않고 분야별 비서가 나눠 맡습니다.</span></li><li><b>돌려받을 시간 계산기</b><span>내 업무를 넣어 돌려받을 시간을 미리 계산해 봅니다.</span></li><li><b>계획을 보고 승인</b><span>비서가 단계별 계획을 보여 주고, 중요한 단계만 내가 누릅니다.</span></li><li><b>작업 영수증</b><span>무엇을, 어디서, 어떻게 했는지 기록과 결과 파일을 한 장으로 받습니다.</span></li><li><b>신호등 안전</b><span>초록은 바로, 노랑은 확인 후, 빨강은 본인만 처리합니다.</span></li><li><b>결제·인증·제출은 내가 직접</b><span>돈과 서류가 걸린 일은 반드시 내가 승인합니다.</span></li><li><b>비밀번호 금고</b><span>비밀번호와 카드는 기기 안 금고에 암호화하고, AI 모델은 볼 수 없습니다.</span></li><li><b>AI임을 밝히는 통화</b><span>전화를 걸면 먼저 AI 비서임을 알리고, 녹음은 상대 동의를 받습니다.</span></li><li><b>접근 기록 공개</b><span>어떤 계정과 카드에 언제 접근했는지 모두 보여 주고, 한 번에 끊을 수 있습니다.</span></li><li><b>지시한 일만 한다</b><span>시키지 않은 전화·구매·게시는 하지 않습니다.</span></li><li><b>기억은 내가 지운다</b><span>비서가 기억하는 내용을 보고 지울 수 있습니다.</span></li><li><b>10가지 기능 × 100가지 스킬</b><span>기능마다 10개의 스킬을 담았습니다.</span></li><li><b>중소기업 특화 서비스 10가지</b><span>전화·견적·미수금·지원사업까지 직원 한 명을 더 둔 것처럼 돕습니다.</span></li><li><b>CEO 전용 서비스 10가지</b><span>아침 브리핑부터 결재·자금·승계 준비까지 사장님은 결정만 합니다.</span></li><li><b>전문가 검토를 거친다</b><span>송금·제출·서명·법률 판단은 사장님 승인과 전문가 검토를 거칩니다.</span></li><li><b>추천하면 함께 혜택</b><span>추천한 CEO가 쓰기 시작하면 두 분 모두 혜택을 받습니다.</span></li><li><b>먼저 연락하지 않는 추천</b><span>추천은 사장님이 직접 링크를 보내는 방식이라 맡김이 먼저 연락하지 않습니다.</span></li></ol></div><p class="gax-note">유니콘(기업가치 1조 원 이상 비상장 기업)은 GIP AX가 지향하는 목표이며, 현재 기업가치나 실적을 뜻하지 않습니다. 아래 근거는 이 홈페이지에 공개된 서비스 구성과 운영 원칙을 정리한 것으로, 매출이나 성과를 약속하지 않습니다.</p></div></section>
-<footer style="max-width:1200px;margin:0 auto;padding:36px 24px 48px;font-size:14px;color:#556275;line-height:1.8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px">
+<!--upg-lite-body--><div class="upg-lite-share"><p>이 페이지가 도움이 되면 필요한 분께 전해 주세요.</p><div class="upg-share" aria-label="이 페이지 공유"><button class="upg-btn ghost" type="button" data-upg-share="https://matgimai.com/" data-kind="native">공유하기</button><button class="upg-btn ghost" type="button" data-upg-share="https://matgimai.com/">주소 복사</button></div></div><button id="upg-top" type="button" aria-label="맨 위로">↑</button><nav id="upg-bar" aria-label="빠른 메뉴"><a class="upg-btn" href="https://chochanwoo7114-dot.github.io/gip-reserve/">사전 예약</a><a class="upg-btn ghost" href="tel:027833114">전화 문의</a></nav><!--/upg-lite-body--><footer style="max-width:1200px;margin:0 auto;padding:36px 24px 48px;font-size:14px;color:#556275;line-height:1.8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px">
 <div><img src="{{ciImg}}" width="44" height="44" alt="맡김AI 심볼 마크" style="display:block;width:44px;height:44px;margin:0 0 8px"><b style="color:#0E1726">맡김AI (Matgim AI)</b> · matgimai.com · GIP(Global Invest Partner) 신규 스타트업 프로젝트<br>문의 02-783-3114 · chochanwoo7114@gmail.com</div>
 <div>© 2026 맡김AI. 화면과 기능은 개발 중이며 바뀔 수 있습니다.</div>
 </footer>
@@ -776,5 +830,22 @@ function init(){
 var tries=0;function go(){if(document.querySelectorAll('main h2, section h2').length<2&&tries++<30){setTimeout(go,400);return}init()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
-</script></body>
+</script><!--upg-lite-js--><script>
+(function(){
+ var bar=document.getElementById('upg-progress'),top=document.getElementById('upg-top');
+ function onS(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight,y=h.scrollTop||document.body.scrollTop;if(bar)bar.style.width=(m>0?y/m*100:0)+'%';if(top)top.classList.toggle('on',y>600)}
+ window.addEventListener('scroll',onS,{passive:true});onS();
+ if(top)top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+ window.upgToast=function(t){var d=document.createElement('div');d.className='upg-toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)};
+ window.upgCopy=function(t,msg){function ok(){upgToast(msg||'복사했습니다')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();
+  function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){upgToast('복사하지 못했습니다. 직접 선택해 복사해 주세요')}a.remove()}};
+ window.upgStore={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+ document.querySelectorAll('[data-upg-share]').forEach(function(b){b.addEventListener('click',function(){
+  var u=b.getAttribute('data-upg-share'),t=document.title;
+  if(b.dataset.kind==='native'&&navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else upgCopy(u,'주소를 복사했습니다');
+ })});
+ document.querySelectorAll('a[target=_blank]').forEach(function(a){var r=(a.getAttribute('rel')||'');if(r.indexOf('noopener')<0)a.setAttribute('rel',(r+' noopener').trim())});
+})();
+</script><!--/upg-lite-js--></body>
 </html>
