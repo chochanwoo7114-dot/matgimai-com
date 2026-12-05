@@ -40,8 +40,15 @@ COUNCIL = {
  },
 }
 
+# 저장소가 없는 사이트의 claude.ai 아티팩트 원본(점검·수정은 get_artifact → read_file → edit_version)
+ARTIFACTS = {
+ 'bizauto': '7ba39810-7e33-4c9d-97d9-060c04e0f694', 'intelcore': 'ab7db4d2-5058-49d8-82c2-839573b571dd',
+ 'solo': '87dce161-efb9-4fe9-8a1f-d13f19051e19', 'kids': '58ea3d1f-b6e0-41d2-ab7d-670f9ba73c46',
+ 'policy': '13304cee-7362-4662-8519-130766e7f8fd', 'newsengine': '136da75c-297c-429e-8553-704d12bdbe2e',
+}
+
 def as_dicts():
     keys = ['no','id','name','url','repo','path','agent','division','peer_type','peer_strengths']
-    return [dict(zip(keys, s)) for s in SITES]
+    return [dict(zip(keys, s), artifact=ARTIFACTS.get(s[1])) for s in SITES]
 
 assert len(SITES) == 22

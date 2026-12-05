@@ -138,7 +138,8 @@ def browser_checks(path):
 
 def page_files(site, work):
     if not site['repo']:
-        return []
+        f = os.path.join(work, 'artifacts', site['id'] + '.html')  # 아티팩트에서 받아 둔 HTML
+        return [f] if os.path.exists(f) else []
     return [os.path.join(work, site['repo'], site['path'])]
 
 def main():
@@ -172,7 +173,7 @@ def main():
         files = [f for f in page_files(s, a.work) if os.path.exists(f)]
         if not files:
             result['sites'][s['id']] = {'name': s['name'], 'agent': s['agent'], 'auto': None,
-                                        'note': '외부 CMS — 협의체가 수동 점검'}
+                                        'note': ('아티팩트 — 매주 수요일 주간 디자인 회의에서 점검·수정') if s.get('artifact') else '외부 기사 시스템 — 협의체 수동 점검'}
             continue
         R = static_checks(open(files[0], encoding='utf-8').read())
         if a.browser: R.update(browser_checks(files[0]))
@@ -203,7 +204,7 @@ def write_reports(result, prev, SK, SI, out, changed):
     for s in SI:
         r = result['sites'][s['id']]
         if r['auto'] is None:
-            L.append(f"| {s['no']} | {s['name']} | {s['agent']} | 외부 CMS | — | — |"); continue
+            L.append(f"| {s['no']} | {s['name']} | {s['agent']} | {'아티팩트(수요일 회의)' if s.get('artifact') else '외부 시스템'} | — | — |"); continue
         dv = ''
         if prev and prev['sites'].get(s['id'], {}).get('score') is not None:
             dv = f"{r['score'] - prev['sites'][s['id']]['score']:+.1f}"
