@@ -87,6 +87,7 @@ def site(root):
                 fail(f"{f}: 깨진 링크/누락 파일 → {v}")
         for m in re.finditer(r"fetch\(\s*['\"]([^'\"]+)['\"]", src):
             u = m.group(1)
+            u = u.split("?")[0].split("#")[0]  # 주소 뒤 ?v= 같은 캐시 꼬리표는 파일 이름이 아님(2026-12-06 수정)
             if not u.startswith("http") and not os.path.exists(os.path.join(root, u.lstrip("/"))): fail(f"{f}: fetch 대상 파일 없음 → {u}")
         for a in h.anchors[:3]: warn(f"{f}: 대체텍스트(alt) 없는 이미지 {a[12:]}")
         body = re.sub(r"<script.*?</script>|<style.*?</style>", " ", src, flags=re.S)
