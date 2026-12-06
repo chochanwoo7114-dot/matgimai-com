@@ -20,7 +20,7 @@ html{scroll-behavior:smooth}
 """
 
 def strip(s):
-    for k in ('head', 'top', 'body', 'js'):
+    for k in ('head', 'top', 'body', 'js', 'faq'):
         s = re.sub(rf'<!--upg-lite-{k}-->.*?<!--/upg-lite-{k}-->', '', s, flags=re.S)
     return s
 
@@ -54,6 +54,47 @@ def fix_labels(s):
         return tag[:-1].rstrip('/') + f' aria-label="{esc(lab)[:60]}"' + ('/>' if tag.endswith('/>') else '>')
     return re.sub(r'<(?:input|select|textarea)\b[^>]*>', rep, s)
 
+FAQ_BLOCK = ('<!--upg-lite-faq--><div class="upg-faq-search" role="search">'
+    '<style>.upg-faq-search{margin:0 0 14px}.upg-faq-search label{display:block;font-weight:700;margin:0 0 6px}'
+    '.upg-faq-search input{width:100%;max-width:520px;box-sizing:border-box;min-height:44px;padding:10px 14px;font:inherit;'
+    'border:1px solid var(--line,#cfd6dd);border-radius:10px;background:#fff;color:inherit}'
+    '.upg-faq-search input:focus-visible{outline:3px solid var(--upg-focus,#1D4ED8);outline-offset:2px}'
+    '.upg-faq-empty{margin:10px 0 0;color:var(--muted,#5a6570)}</style>'
+    '<label for="upg-faq-q">자주 묻는 질문 검색</label>'
+    '<input type="search" id="upg-faq-q" placeholder="궁금한 낱말을 입력하세요 (예: 비용, 기간)" autocomplete="off" enterkeyhint="search">'
+    '<p class="upg-faq-empty" aria-live="polite" hidden>맞는 질문이 없습니다. '
+    '<a href="tel:027833114">02-783-3114</a>로 전화 주시면 바로 답해 드립니다.</p>'
+    '<script>(function(){if(window.__upgFaq)return;window.__upgFaq=1;'
+    'document.addEventListener("input",function(e){var q=e.target;if(!q||q.id!=="upg-faq-q")return;'
+    'var box=q.closest(".upg-faq-search"),list=box&&box.nextElementSibling;if(!list)return;'
+    'var empty=box.querySelector(".upg-faq-empty"),v=q.value.trim().toLowerCase(),n=0;'
+    '[].forEach.call(list.querySelectorAll("details"),function(d){var ok=!v||d.textContent.toLowerCase().indexOf(v)>-1;'
+    'd.hidden=!ok;if(ok)n++;if(v&&ok)d.open=true;if(!v)d.open=false;});if(empty)empty.hidden=n>0;});})();</script></div><!--/upg-lite-faq-->')
+
+def add_faq_search(s):
+    """자주 묻는 질문(#faq 안 .faq, 질문 3개 이상)에 검색칸을 붙인다(A07·A08). 다시 실행해도 결과가 같다."""
+    s = re.sub(r'<!--upg-lite-faq-->.*?<!--/upg-lite-faq-->', '', s, flags=re.S)
+    m = re.search(r'<section[^>]*id="faq"[^>]*>', s)
+    if not m:
+        return s
+    i = s.find('<div class="faq">', m.end())
+    if i < 0 or s[i:i + 20000].count('<details') < 3:
+        return s
+    return s[:i] + FAQ_BLOCK + s[i:]
+
+def link_tel(s):
+    """하단(footer) 대표 전화 글자를 누르면 걸리는 링크로 바꾼다(A09). 글자는 그대로, 다시 실행해도 같다."""
+    a = s.rfind('<footer')
+    if a < 0:
+        return s
+    b = s.find('</footer>', a)
+    b = len(s) if b < 0 else b
+    seg = s[a:b]
+    if 'href="tel:' in seg:
+        return s
+    seg2 = re.sub(r'(?<![>\d-])02-783-3114', '<a class="upg-tel" href="tel:027833114">02-783-3114</a>', seg, count=1)
+    return s[:a] + seg2 + s[b:]
+
 def apply_lite(s, url_fallback, is_reserve=False, acc=None):
     s = strip(s)
     acc = acc or accent_of(s)
@@ -86,6 +127,8 @@ def apply_lite(s, url_fallback, is_reserve=False, acc=None):
              + COMMON_CSS + EXTRA_CSS + '</style><!--/upg-lite-head-->')
     s = s.replace('</head>', head + '</head>', 1)
     s = fix_labels(s)
+    s = add_faq_search(s)
+    s = link_tel(s)
 
     # 본문 바로가기 목표
     if 'id="main"' not in s:
