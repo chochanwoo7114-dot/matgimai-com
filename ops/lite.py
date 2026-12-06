@@ -117,6 +117,11 @@ def apply_lite(s, url_fallback, is_reserve=False, acc=None):
     s = s[:i] + body + s[i:]
     j = s.rfind('</body>')
     s = s[:j] + '<!--upg-lite-js--><script>' + COMMON_JS + '</script><!--/upg-lite-js-->' + s[j:]
+    try:
+        from chatbot import apply_bot  # 고객 상담 챗봇 자동 응답(2026-12-06)
+        s = apply_bot(s)[0]
+    except ImportError:
+        pass
     return s
 
 if __name__ == '__main__':
