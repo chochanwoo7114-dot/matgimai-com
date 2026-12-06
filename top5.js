@@ -1,4 +1,4 @@
-/* GIP top5 rolling box v1 — 5개 핵심 섹션을 상단 상자 하나에 모아 탭+자동 롤링 */
+/* GIP top5 rolling box v2 — 5개 핵심 섹션을 본문 맨 위 큰 상자 하나에 모아 탭+자동 롤링(왼쪽으로 밀려 넘어감). 2026-12-07 */
 (function(){
   var C = window.GIP_TOP5; if (!C) return;
   var tries = 0;
@@ -22,9 +22,9 @@
     '#gip-top5 .t5-tab[aria-selected=true] .t5-prog.run{animation:t5p var(--t5ms) linear forwards}@keyframes t5p{to{width:100%}}'+
     '#gip-top5 .t5-ctl{display:flex;gap:6px;margin-left:auto}#gip-top5 .t5-ctl button{width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;cursor:pointer;font-size:16px}'+
     '#gip-top5 .t5-panel{padding:4px 0 8px;max-height:760px;overflow-y:auto;overscroll-behavior:contain}#gip-top5 .t5-panel[hidden]{display:none}#gip-top5 .t5-panel>section{margin:0!important;padding-top:24px!important;padding-bottom:24px!important;border:0!important;background:transparent!important}'+
-    '#gip-top5 .t5-panel.in{animation:t5f .45s ease}@keyframes t5f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'+
+    '#gip-top5 .t5-box{position:relative}#gip-top5 .t5-stage{position:relative;overflow:hidden}#gip-top5 .t5-panel.in{animation:t5inR .55s cubic-bezier(.22,.7,.2,1)}#gip-top5 .t5-panel.in.rev{animation-name:t5inL}#gip-top5 .t5-panel.out{position:absolute;left:0;right:0;top:0;animation:t5outL .55s cubic-bezier(.22,.7,.2,1) forwards;pointer-events:none}#gip-top5 .t5-panel.out.rev{animation-name:t5outR}@keyframes t5inR{from{transform:translateX(100%)}to{transform:none}}@keyframes t5inL{from{transform:translateX(-100%)}to{transform:none}}@keyframes t5outL{to{transform:translateX(-100%)}}@keyframes t5outR{to{transform:translateX(100%)}}'+
     '#gip-top5 .t5-own{padding:22px clamp(16px,3vw,32px)}#gip-top5 .t5-own h2{margin:0 0 6px;font:800 clamp(20px,2.6vw,28px)/1.3 var(--font-display,inherit)}#gip-top5 .t5-own .t5-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}#gip-top5 .t5-own .t5-card{border-radius:12px;padding:14px;background:color-mix(in srgb,var(--paper,#fff) 85%,var(--brand,#2b5cff) 15%)}#gip-top5 .t5-own .t5-card b{display:block;margin-bottom:4px}'+
-    '@media (prefers-reduced-motion:reduce){#gip-top5 .t5-panel.in{animation:none}#gip-top5 .t5-prog{display:none}}';
+    '@media (prefers-reduced-motion:reduce){#gip-top5 .t5-panel.in,#gip-top5 .t5-panel.out{animation:none}#gip-top5 .t5-panel.out{display:none}#gip-top5 .t5-prog{display:none}}';
     if (first) document.head.appendChild(css);
     var wrap = document.createElement('section'); wrap.id = 'gip-top5'; wrap.setAttribute('aria-label', '한눈에 보기 — 핵심 5가지');
     var box = document.createElement('div'); box.className = 't5-box';
@@ -42,15 +42,26 @@
     });
     var ctl = document.createElement('div'); ctl.className = 't5-ctl';
     ctl.innerHTML = '<button type="button" aria-label="이전">‹</button><button type="button" aria-label="자동 넘김 멈춤">❚❚</button><button type="button" aria-label="다음">›</button>';
-    bar.appendChild(ctl); box.appendChild(bar); panels.forEach(function(p){ box.appendChild(p); }); wrap.appendChild(box);
+    bar.appendChild(ctl); box.appendChild(bar); var stage = document.createElement('div'); stage.className = 't5-stage'; panels.forEach(function(p){ stage.appendChild(p); }); box.appendChild(stage); wrap.appendChild(box);
     anchor.parentNode.insertBefore(wrap, C.before ? anchor : anchor.nextSibling);
+    if (C.top !== false) { var host = wrap.parentNode, firstEl = host.firstElementChild; function skip(el){ if (/^(SCRIPT|STYLE|LINK|TEMPLATE|HEADER|NAV|NOSCRIPT)$/.test(el.tagName) || el.getAttribute('role') === 'banner' || /skip/.test(el.className || '') || el.offsetHeight === 0) return true; var ps = getComputedStyle(el).position; return ps === 'fixed' || ps === 'sticky'; }
+      while (firstEl && firstEl !== wrap && skip(firstEl)) firstEl = firstEl.nextElementSibling; if (firstEl && firstEl !== wrap) host.insertBefore(wrap, firstEl); wrap.style.marginTop = '16px'; }
     var ms = C.ms || 8000, cur = 0, timer = null, paused = false, hover = false, visible = false;
     wrap.style.setProperty('--t5ms', ms + 'ms');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var started = false;
     function go(i, user){
-      cur = (i + panels.length) % panels.length;
+      var prev = cur, n = panels.length, nx = (i + n) % n;
+      var back = (i < cur && !(cur === n - 1 && nx === 0)) || (cur === 0 && i < 0);
+      cur = nx;
       tabs.forEach(function(t, k){ t.setAttribute('aria-selected', k === cur ? 'true' : 'false'); t.tabIndex = k === cur ? 0 : -1; var pr = t.querySelector('.t5-prog'); pr.classList.remove('run'); void pr.offsetWidth; });
-      panels.forEach(function(p, k){ p.hidden = k !== cur; p.classList.toggle('in', k === cur); });
+      panels.forEach(function(p, k){ p.classList.remove('in', 'out', 'rev'); p.hidden = k !== cur; });
+      if (started && prev !== cur) {
+        var po = panels[prev], pn = panels[cur]; po.hidden = false; void pn.offsetWidth;
+        po.classList.add('out'); pn.classList.add('in'); if (back) { po.classList.add('rev'); pn.classList.add('rev'); }
+        setTimeout(function(){ if (cur !== prev) { po.classList.remove('out', 'rev'); po.hidden = true; } }, 560);
+      }
+      started = true;
       if (user) { paused = true; ctl.children[1].textContent = '▶'; ctl.children[1].setAttribute('aria-label', '자동 넘김 시작'); }
       sched();
     }
