@@ -57,7 +57,7 @@ def check_text(name, txt):
         fail(f"{name}: 투자 관련 내용인데 '투자 권유 아님' 고지 없음")
 
 def site(root):
-    files = sorted(os.listdir(root)); htmls = [f for f in files if f.endswith(".html")]
+    files = sorted(os.listdir(root)); htmls = [f for f in files if f.endswith(".html") and not re.match(r"^(google[0-9a-f]+|naver[0-9a-f]+)\.html$", f)]  # 검색엔진 소유권 확인 파일은 웹페이지가 아님(2026-12-06)
     for f in files:
         p = os.path.join(root, f); ext = os.path.splitext(f)[1].lower()
         if os.path.getsize(p) == 0: fail(f"{f}: 빈 파일")
