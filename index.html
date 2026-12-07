@@ -207,7 +207,7 @@ html body .gmh-btns a{white-space:nowrap;display:inline-flex;align-items:center;
 @media(max-width:520px){html body .gmh h4{font-size:16px}.gmh-btns a{flex:1}}
 @media (prefers-reduced-motion:reduce){.gmh-btns a{transition:none}}
 </style>
-<div class="gmh" role="region" aria-label="24개 홈페이지 1인 기업 지원 시스템"><div class="gmh-in">
+<div class="gmh g2c-b" role="region" aria-label="24개 홈페이지 1인 기업 지원 시스템"><div class="gmh-in">
 <div><div class="gmh-tags"><span class="gmh-t1">★ AI 활용 1인 기업 24개 홈페이지 지원 시스템</span><span class="gmh-t2">10/24 · 비전 마스터 허브</span></div>
 <h4>24개 홈페이지에 모두 담았다 — 1인 기업 비전 &amp; 실행의 출발점</h4>
 <p>24개 사이트를 하나로 묶은 1인 기업 지원 시스템. 막막한 1인 창업의 방향 설정부터 실행 로드맵까지 한눈에 설계합니다.</p></div>
@@ -637,7 +637,7 @@ html body .gmh-btns a{white-space:nowrap;display:inline-flex;align-items:center;
 @media(max-width:1000px){#gip-fambanner .gfb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#gip-fambanner .gfb-grid{grid-template-columns:1fr}}
 </style>
-<section id="gip-fambanner" aria-labelledby="gfb-title"><div class="gfb-w">
+<section id="gip-fambanner" class="g2c-b" aria-labelledby="gfb-title"><div class="gfb-w">
   <div class="gfb-h"><div><h2 id="gfb-title">GIP 패밀리 홈페이지 24</h2><p>배너를 누르면 해당 홈페이지로 이동합니다.</p></div>
   <button type="button" class="gfb-save" id="gfb-save">전체 배너 이미지로 저장</button></div>
   <div class="gfb-box"><ul class="gfb-grid" id="gfb-grid"></ul></div>
@@ -1203,7 +1203,7 @@ function build(){
 function init(){cfg();var made=0;try{made=wrap()}catch(e){}var adders=[].some.call(document.querySelectorAll('button'),function(b){return /(장바구니|^(책\s*)?담기$)/.test(norm(b.textContent))});if(!made&&!adders&&!items.length&&!C.always)return;build();document.documentElement.setAttribute('data-gcart',made)}
 if(document.readyState==='complete')setTimeout(init,600);else addEventListener('load',function(){setTimeout(init,600)});
 })();</script><!--/gip-cart--><!--gip-gap2cm-->
-<style id="gip-gap2cm-css">html body .g2c-b.g2c-b.g2c-b.g2c-b{margin-top:2cm!important;margin-bottom:2cm!important}html body .g2c-f.g2c-f.g2c-f{row-gap:2cm!important}html body .g2c-f>.g2c-b.g2c-b.g2c-b.g2c-b.g2c-b{margin-top:0!important;margin-bottom:0!important}</style>
+<style id="gip-gap2cm-css">html body #gip-fambanner .gfb-grid.gfb-grid{row-gap:2cm!important}html body #gip-fambanner .gfb-h{margin-bottom:2cm!important}html body .g2c-b.g2c-b.g2c-b.g2c-b{margin-top:2cm!important;margin-bottom:2cm!important}html body .g2c-f.g2c-f.g2c-f{row-gap:2cm!important}html body .g2c-f>.g2c-b.g2c-b.g2c-b.g2c-b.g2c-b{margin-top:0!important;margin-bottom:0!important}</style>
 <script id="gip-gap2cm-js">(function(){
 var SKIP=/^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT|HEADER|FOOTER|META)$/;
 function ok(e){if(SKIP.test(e.tagName))return false;if(e.matches('.gip-family,.skip,[class*="skip"],[hidden],#gbr,.gbr,.csd,[class*="toast"]'))return false;var s=getComputedStyle(e);if(s.display==='none'||s.display==='contents'||s.position==='fixed'||s.position==='absolute'||s.position==='sticky')return false;if(/^inline/.test(s.display)&&s.display!=='inline-block')return false;return e.getBoundingClientRect().height>8}
