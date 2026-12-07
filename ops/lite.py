@@ -95,6 +95,52 @@ def link_tel(s):
     seg2 = re.sub(r'(?<![>\d-])02-783-3114', '<a class="upg-tel" href="tel:027833114">02-783-3114</a>', seg, count=1)
     return s[:a] + seg2 + s[b:]
 
+
+# ---- 유지 단계(2026-12-08 협의체): 이미 격상층이 있는 페이지에도 매일 적용. 다시 실행해도 결과가 같다. ----
+GMH_H_CSS = ('<style id="upg-gmh-h">html body .gmh p.gmh-h{margin:0 0 6px!important;font-size:18px!important;'
+             'line-height:1.35!important;font-weight:900;letter-spacing:-.01em;color:#fff!important}'
+             '@media(max-width:520px){html body .gmh p.gmh-h{font-size:16px!important}}</style>')
+
+def fix_gmh_heading(s):
+    """24개 지원 시스템 블록(.gmh)의 <h4>가 h1 바로 뒤에 와서 제목 순서(B02)를 깨는 문제.
+    화면 모양은 그대로 두고 '2단계 제목'(role=heading, aria-level=2)으로 바꾼다."""
+    s = s.replace(GMH_H_CSS, '')
+    def rep(m):
+        return m.group(1) + '<p class="gmh-h" role="heading" aria-level="2">' + m.group(2) + '</p>'
+    s2 = re.sub(r'(<div class="gmh[^"]*"[^>]*>(?:(?!</h4>|<div class="gmh[ "]).){0,1500}?)<h4>(.*?)</h4>', rep, s, flags=re.S)
+    if 'class="gmh-h"' in s2:
+        i = s2.find('<style id="gmh-css">')
+        if i >= 0:
+            s2 = s2[:i] + GMH_H_CSS + s2[i:]
+    return s2
+
+def early_gap_css(s):
+    """2cm 간격 규칙(gip-gap2cm-css)이 본문 끝에 있어 첫 화면이 늦게 밀리는 흔들림(F04)을 막는다.
+    같은 규칙을 <head>에도 미리 넣는다(원본은 그대로 둠, 최종 모양 동일)."""
+    s = re.sub(r'<style id="upg-gap2cm-early">.*?</style>', '', s, flags=re.S)
+    s = re.sub(r'<script id="upg-gap2cm-done">.*?</script>', '', s, flags=re.S)
+    m = re.search(r'<style id="gip-gap2cm-css">(.*?)</style>', s, re.S)
+    h = s.find('</head>')
+    j = s.find('<script id="gip-gap2cm-js">')
+    if not m or h < 0 or m.start() < h or j < 0:
+        return s
+    # 간격 스크립트가 돌기 전(문서 읽는 중)에만 본문 첫 블록에 같은 2cm를 미리 준다. 스크립트가 돈 뒤에는 원래 규칙만 남는다.
+    early = ('<style id="upg-gap2cm-early">' + m.group(1) +
+             'html:not(.upg-g2c-done) body main>:first-child:not(.g2c-b){margin-top:2cm!important}</style>')
+    s = s[:h] + early + s[h:]
+    k = s.find('</script>', s.find('<script id="gip-gap2cm-js">')) + len('</script>')
+    done = ('<script id="upg-gap2cm-done">(function(){function d(){document.documentElement.classList.add("upg-g2c-done")}'
+            'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",d);else d()})();</script>')
+    return s[:k] + done + s[k:]
+
+def maintain(s):
+    """매일 유지 단계: 제목 순서·FAQ 검색·첫 화면 흔들림."""
+    s = fix_gmh_heading(s)
+    if 'upg-lite' in s:
+        s = add_faq_search(s)
+    s = early_gap_css(s)
+    return s
+
 def apply_lite(s, url_fallback, is_reserve=False, acc=None):
     s = strip(s)
     acc = acc or accent_of(s)
@@ -165,7 +211,7 @@ def apply_lite(s, url_fallback, is_reserve=False, acc=None):
         s = apply_bot(s)[0]
     except ImportError:
         pass
-    return s
+    return maintain(s)
 
 if __name__ == '__main__':
     src, dst, url = sys.argv[1], sys.argv[2], sys.argv[3]

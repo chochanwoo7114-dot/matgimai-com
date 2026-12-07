@@ -93,7 +93,8 @@ def static_checks(raw):
     R['search_present'] = 'type="search"' in s or '검색' in txt
     R['tool_present'] = bool(re.search(r'<(input|select|textarea)\b', s)) or 'canvas' in s
     R['local_store'] = 'localStorage' in s
-    R['cta_above'] = bool(re.search(r'<a\b[^>]*class="[^"]*(btn|cta|button)', s[:len(s)//4] if len(s) > 4000 else s)) or bool(re.search(r'<button\b', s[:len(s)//3]))
+    bd = s[s.find('<body'):] if '<body' in s else s  # 첫 화면 = 본문 시작 기준(2026-12-08 보정: head 스타일 분량 제외)
+    R['cta_above'] = bool(re.search(r'<a\b[^>]*class="[^"]*(btn|cta|button)', bd[:len(bd)//4] if len(bd) > 4000 else bd)) or bool(re.search(r'<button\b', bd[:len(bd)//3]))
     R['operator_info'] = '국회일보사' in txt or 'GIP' in txt
     R['phone_ok'] = all(p == '02-783-3114' for p in re.findall(r'\b0\d{1,2}-\d{3,4}-\d{4}\b', txt))
     R['disclaimer_invest'] = (not INVEST.search(txt)) or bool(DISCLAIM.search(txt))
@@ -159,14 +160,17 @@ def main():
                 subprocess.run(['git', 'clone', '-q', '--depth', '1', f'https://github.com/{GH}/{repo}.git', d], check=False)
     changed = []
     if a.apply:
-        from lite import apply_lite
+        from lite import apply_lite, maintain
         for s in SI:
             for f in page_files(s, a.work):
                 if not os.path.exists(f): continue
                 raw = open(f, encoding='utf-8').read()
-                if 'upg-lite' in raw or 'upg-v1' in raw: continue
-                out = apply_lite(raw, s['url'], s['id'] == 'reserve')
-                open(f, 'w', encoding='utf-8').write(out); changed.append(f)
+                if 'upg-lite' in raw or 'upg-v1' in raw:
+                    out = maintain(raw)  # 이미 격상층이 있으면 매일 유지 단계만(2026-12-08)
+                else:
+                    out = apply_lite(raw, s['url'], s['id'] == 'reserve')
+                if out != raw:
+                    open(f, 'w', encoding='utf-8').write(out); changed.append(f)
     today = datetime.date.today().isoformat()
     result = {'date': today, 'sites': {}}
     for s in SI:
