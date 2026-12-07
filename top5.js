@@ -28,12 +28,12 @@
     if (first) document.head.appendChild(css);
     var wrap = document.createElement('section'); wrap.id = 'gip-top5'; wrap.setAttribute('aria-label', '한눈에 보기 — 핵심 5가지');
     var box = document.createElement('div'); box.className = 't5-box';
-    var bar = document.createElement('div'); bar.className = 't5-bar'; bar.setAttribute('role', 'tablist');
+    var bar = document.createElement('div'); bar.className = 't5-bar'; var tl = document.createElement('div'); tl.className = 't5-tl'; tl.setAttribute('role', 'tablist'); tl.setAttribute('aria-label', '핵심 5가지'); tl.style.display = 'contents'; bar.appendChild(tl);
     var tabs = [], panels = [];
     C.items.forEach(function(it, i){
       var b = document.createElement('button'); b.type = 'button'; b.className = 't5-tab'; b.setAttribute('role', 'tab');
       b.id = 't5-tab-' + i; b.setAttribute('aria-controls', 't5-p-' + i); b.innerHTML = it.label + '<span class="t5-prog"></span>';
-      b.addEventListener('click', function(){ go(i, true); }); bar.appendChild(b); tabs.push(b);
+      b.addEventListener('click', function(){ go(i, true); }); tl.appendChild(b); tabs.push(b);
       var p = document.createElement('div'); p.className = 't5-panel'; p.id = 't5-p-' + i; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
       if (it.html) { p.innerHTML = '<div class="t5-own">' + it.html + '</div>'; if (it.id) p.firstChild.id = it.id; }
       else if (C.clone) { var cl = document.getElementById(it.id).cloneNode(true); cl.removeAttribute('id'); cl.style.display = 'block'; p.appendChild(cl); }
