@@ -117,6 +117,15 @@ def fix_gmh_heading(s):
 def early_gap_css(s):
     """2cm 간격 규칙(gip-gap2cm-css)이 본문 끝에 있어 첫 화면이 늦게 밀리는 흔들림(F04)을 막는다.
     같은 규칙을 <head>에도 미리 넣는다(원본은 그대로 둠, 최종 모양 동일)."""
+    # 이미 같은 내용이 <head> 안에 있으면 위치를 옮기지 않는다(다른 블록과 자리 바꾸기 반복 방지).
+    m0 = re.search(r'<style id="gip-gap2cm-css">(.*?)</style>', s, re.S)
+    if m0:
+        want = ('<style id="upg-gap2cm-early">' + m0.group(1) +
+                'html:not(.upg-g2c-done) body main>:first-child:not(.g2c-b){margin-top:2cm!important}</style>')
+        e0 = s.find(want); h0 = s.find('</head>')
+        if 0 <= e0 < h0 and s.count('<style id="upg-gap2cm-early">') == 1 \
+                and s.count('<script id="upg-gap2cm-done">') == 1 and s.find('<script id="upg-gap2cm-done">') > s.find('<script id="gip-gap2cm-js">') >= 0:
+            return s
     s = re.sub(r'<style id="upg-gap2cm-early">.*?</style>', '', s, flags=re.S)
     s = re.sub(r'<script id="upg-gap2cm-done">.*?</script>', '', s, flags=re.S)
     m = re.search(r'<style id="gip-gap2cm-css">(.*?)</style>', s, re.S)
@@ -133,12 +142,36 @@ def early_gap_css(s):
             'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",d);else d()})();</script>')
     return s[:k] + done + s[k:]
 
+DM_LINK = ('<p class="upg-dm" style="flex-basis:100%;margin:0;color:var(--muted,#5a6570);font-size:.92rem">'
+           '더 자세한 경제·정책 기사는 <a href="https://www.thedailymoney.com/" target="_blank" rel="noopener">데일리머니</a>에서 볼 수 있습니다.</p>')
+
+def add_dailymoney(s):
+    """J05 데일리머니 연결: 페이지에 데일리머니 링크가 하나도 없을 때만 한 줄 안내를 더한다(2026-12-09).
+    공유 줄(.upg-lite-share)이 있으면 그 안에, 없으면 마지막 <footer> 바로 앞에 둔다. 다시 실행해도 결과가 같다."""
+    s = re.sub(r'<!--upg-lite-dm-->.*?<!--/upg-lite-dm-->', '', s, flags=re.S)
+    if 'thedailymoney.com' in s:
+        return s
+    blk = '<!--upg-lite-dm-->' + DM_LINK + '<!--/upg-lite-dm-->'
+    i = s.find('<div class="upg-lite-share">')
+    if i >= 0:
+        k = s.find('</p>', i)
+        if k >= 0:
+            k += len('</p>')
+            return s[:k] + blk + s[k:]
+    j = s.rfind('<footer')
+    if j < 0:
+        return s
+    blk = ('<!--upg-lite-dm--><div class="upg-dm-wrap" style="max-width:1100px;margin:0 auto;padding:14px 20px">'
+           + DM_LINK + '</div><!--/upg-lite-dm-->')
+    return s[:j] + blk + s[j:]
+
 def maintain(s):
     """매일 유지 단계: 제목 순서·FAQ 검색·첫 화면 흔들림."""
     s = fix_gmh_heading(s)
     if 'upg-lite' in s:
         s = add_faq_search(s)
     s = early_gap_css(s)
+    s = add_dailymoney(s)
     return s
 
 def apply_lite(s, url_fallback, is_reserve=False, acc=None):
