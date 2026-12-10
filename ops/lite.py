@@ -165,9 +165,21 @@ def add_dailymoney(s):
            + DM_LINK + '</div><!--/upg-lite-dm-->')
     return s[:j] + blk + s[j:]
 
+HOOK_TOP = 'html body #gip-hook39.g2c-b{margin-top:0!important}'
+
+def hook_top_fix(s):
+    """페이지 맨 위 띠(#gip-hook39) 위에 2cm 빈칸이 생기며 화면이 밀리는 흔들림(CLS 0.17) 방지(2026-12-11 협의체).
+    박스 사이 간격 규칙(gip-gap2cm)은 그대로 두고, 맨 위 띠의 '위쪽' 여백만 0으로. 여러 번 실행해도 결과 같음."""
+    k = '<style id="gip-hook39-style">'
+    if k not in s or HOOK_TOP in s:
+        return s
+    i = s.find(k); j = s.find('</style>', i)
+    return s[:j] + HOOK_TOP + s[j:] if j > i else s
+
 def maintain(s):
     """매일 유지 단계: 제목 순서·FAQ 검색·첫 화면 흔들림."""
     s = fix_gmh_heading(s)
+    s = hook_top_fix(s)
     if 'upg-lite' in s:
         s = add_faq_search(s)
     s = early_gap_css(s)

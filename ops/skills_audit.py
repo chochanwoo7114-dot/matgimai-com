@@ -16,6 +16,7 @@ from sites import as_dicts as sites, COUNCIL, GH
 INVEST = re.compile(r'(투자|수익률|종목|매수|매도|주식|코인|비트코인)')
 DISCLAIM = re.compile(r'투자\s*권유(가)?\s*아님|투자\s*권유가\s*아닙니다|투자 권유를 목적으로 하지|(매수|매도|투자)[^.。]{0,15}권유하지\s*않')
 FAKE = re.compile(r'(만족도\s*\d{2,3}\s*%|업계\s*1위|국내\s*최초|누적\s*(회원|고객)\s*[\d,]+\s*(명|만)|★{4,5}\s*\S+\s*(님|고객))')
+MERGED = '<!-- gip-merge-redirect -->'  # 사이트 통합 후 남은 넘겨주기 페이지 표시
 PLACE = re.compile(r'lorem ipsum|\bTODO\b|\bTBD\b|FIXME|예시 텍스트|여기에 입력', re.I)
 
 def strip_data(s):
@@ -165,6 +166,7 @@ def main():
             for f in page_files(s, a.work):
                 if not os.path.exists(f): continue
                 raw = open(f, encoding='utf-8').read()
+                if MERGED in raw: continue  # 통합되어 다른 사이트로 넘겨주는 안내 페이지는 손대지 않음(2026-12-11)
                 if 'upg-lite' in raw or 'upg-v1' in raw:
                     out = maintain(raw)  # 이미 격상층이 있으면 매일 유지 단계만(2026-12-08)
                 else:
@@ -179,7 +181,13 @@ def main():
             result['sites'][s['id']] = {'name': s['name'], 'agent': s['agent'], 'auto': None,
                                         'note': ('아티팩트 — 매주 수요일 주간 디자인 회의에서 점검·수정') if s.get('artifact') else '외부 기사 시스템 — 협의체 수동 점검'}
             continue
-        R = static_checks(open(files[0], encoding='utf-8').read())
+        raw0 = open(files[0], encoding='utf-8').read()
+        if MERGED in raw0:  # 통합 안내(넘겨주기) 페이지는 점수에서 제외(2026-12-11)
+            m = re.search(r'rel="canonical" href="([^"]+)"', raw0)
+            result['sites'][s['id']] = {'name': s['name'], 'agent': s['agent'], 'auto': None, 'merged': True,
+                                        'note': '통합됨 → ' + (m.group(1) if m else '다른 사이트') + ' (넘겨주기 페이지, 점수 제외)'}
+            continue
+        R = static_checks(raw0)
         if a.browser: R.update(browser_checks(files[0]))
         res = {}
         for k in SK:
@@ -208,7 +216,7 @@ def write_reports(result, prev, SK, SI, out, changed):
     for s in SI:
         r = result['sites'][s['id']]
         if r['auto'] is None:
-            L.append(f"| {s['no']} | {s['name']} | {s['agent']} | {'아티팩트(수요일 회의)' if s.get('artifact') else '외부 시스템'} | — | — |"); continue
+            L.append(f"| {s['no']} | {s['name']} | {s['agent']} | {r['note'] if r.get('merged') else ('아티팩트(수요일 회의)' if s.get('artifact') else '외부 시스템')} | — | — |"); continue
         dv = ''
         if prev and prev['sites'].get(s['id'], {}).get('score') is not None:
             dv = f"{r['score'] - prev['sites'][s['id']]['score']:+.1f}"
@@ -237,6 +245,8 @@ def write_reports(result, prev, SK, SI, out, changed):
     M += ['', '## 3. 사이트별 오늘 할 일 (자동 미통과 2 + 사람 점검 1)', '']
     for s in SI:
         r = result['sites'][s['id']]
+        if r.get('merged'):
+            M.append(f"- **{s['name']}** — {r['note']}"); continue
         auto = [f"{i} {name[i]}" for i in r.get('fail', [])[:2]]
         m = manual[(day + s['no']) % len(manual)]
         items = auto + [f"{m['id']} {m['name']} (사람 점검)"]
