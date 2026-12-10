@@ -13,6 +13,7 @@ SECNAME={'S1N17':'증권/금융','S1N16':'기업/CEO','S1N18':'부동산/건설'
 FORB=['매수 추천','매도 추천','적극 매수','수익 보장','원금 보장','무조건 오른','반드시 오른','100% 수익','지금 사라','목표가']
 WARN=('※ 본 기사는 증권사 리포트·기관 보도자료를 바탕으로 경제투데이가 분석·재구성한 것으로, 특정 종목의 매수·매도를 권유하지 않습니다. '
       '투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있으며, 기사에 인용된 전망·수치는 작성 시점 기준으로 바뀔 수 있습니다.')
+WARN2='※ 본 기사는 제공 자료를 바탕으로 경제투데이가 분석·재구성한 것으로, 기사 내용은 작성 시점 기준이며 이후 바뀔 수 있습니다.'
 GOTHIC="font-family:'맑은 고딕','Malgun Gothic','Noto Sans KR',sans-serif"
 e=html.escape
 def build(a):
@@ -40,10 +41,10 @@ def build(a):
           f'<p style="background:#f3f4f6;padding:10px 14px;margin:0 0 20px">{e(a["editor_note"][1])}</p>',
           P(a['lead'])]
     for b in a['body']: body+= [H2(b['h'])]+[P(x) for x in b['p']]
-    body+=[H2('이슈 분석'),P(a['issue']),H2('투자 전략'),P(a['strategy']),
+    body+=[H2('이슈 분석'),P(a['issue']),H2('투자 전략' if a.get('invest',True) else '독자에게 주는 시사점'),P(a['strategy']),
            f'<div style="border-top:2px solid #111;border-bottom:2px solid #111;padding:12px 0;margin:28px 0 16px"><p style="{GOTHIC};font-weight:bold;margin:0 0 6px">경제투데이 데스크 「조찬우의 직설」 3줄 총평</p>'+''.join(f'<p style="{GOTHIC};font-weight:bold;margin:2px 0">{i}. {e(d)}</p>' for i,d in enumerate(a['desk'],1))+'</div>',
            f'<p style="font-size:10pt;color:#555">출처: {e(a["source"])} ({e(a["date"])}) 자료를 바탕으로 재구성</p>',
-           f'<p style="font-size:10pt;color:#b91c1c;line-height:1.6">{e(WARN)}</p>']
+           f'<p style="font-size:10pt;color:#b91c1c;line-height:1.6">{e(WARN if a.get("invest",True) else WARN2)}</p>']
     return dict(title=title,subtitle=subtitle,section=sec,section_name=SECNAME[sec],body_html='\n'.join(body),errors=errs)
 if __name__=='__main__':
     arts=json.load(open(sys.argv[1])); out=sys.argv[2]; os.makedirs(out,exist_ok=True); bad=0; rep=[]
