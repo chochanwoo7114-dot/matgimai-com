@@ -20,6 +20,9 @@ description: GIP 24개 홈페이지에 콘텐츠팀(디자인·Remotion 영상·
 5. **배포** — 저장소별 커밋(작성자 GIP)·푸시, gip-shared.js 캐시 버전(?v=N) 올리기. claude.ai 페이지는 get_artifact로 현재 버전 확인 후 publish_files.
 6. **보고** — 결과 요약 md 작성 → `DISCORD_WEBHOOK_URL=... python3 scripts/discord_report.py "제목" 요약.md` (웹후크 없으면 출력만). 결과물은 zip으로 묶어 대표에게 전달하고 남은 저장 공간을 함께 보고.
 
+## 항상 쓰는 Claude Code 플러그인 5개 (2026-12-10 대표 지시)
+frontend-design(디자인 방향 먼저) · superpowers(계획→실행→검토) · context7(최신 문서 확인) · playwright(실제 브라우저 검수) · claude-hud(진행 상황 표시). 설치 명령은 각 저장소 CLAUDE.md 참고.
+
 ## 원칙
 - 투자 권유·수익 보장 표현 금지, 숫자 지어내지 않기.
 - 비밀번호·인증번호·웹후크 주소를 파일에 쓰지 않는다.
