@@ -184,6 +184,11 @@ def maintain(s):
         s = add_faq_search(s)
     s = early_gap_css(s)
     s = add_dailymoney(s)
+    try:
+        from cross import add_cross  # 24개 홈 교차 추천 띠(2026-12-11 판매 마스터 매뉴얼)
+        s = add_cross(s)
+    except ImportError:
+        pass
     return s
 
 def apply_lite(s, url_fallback, is_reserve=False, acc=None):
