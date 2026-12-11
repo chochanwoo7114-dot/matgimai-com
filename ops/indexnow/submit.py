@@ -1,6 +1,6 @@
 """IndexNow 제출 — 12개 도메인 사이트맵의 주소를 네이버·빙(IndexNow 참여 검색엔진)에 알림.
 키 파일은 각 사이트 루트에 공개되어 있어 비밀이 아님(프로토콜상 공개 키)."""
-import json, re, sys, urllib.request
+import json, re, sys, urllib.parse, urllib.request
 
 KEY = "7dcf78d7eb5266591df597c4d34b95dd"
 HOSTS = ["globalinvestpartner.com", "intelcore.kr", "policyfund.co.kr", "bojo24.co.kr", "baroapp.kr", "www.gipax.kr",
@@ -33,6 +33,15 @@ def main():
                 code = e.code
             except Exception as e:
                 code = type(e).__name__
+            if code == 422 and "naver" in ep and len(urls) == 1:
+                # 네이버는 주소 1개짜리 묶음 제출을 거절하는 경우가 있어 한 건 방식으로 다시 보냄
+                q = urllib.parse.urlencode({"url": urls[0], "key": KEY, "keyLocation": f"https://{host}/{KEY}.txt"})
+                try:
+                    code = urllib.request.urlopen(urllib.request.Request(f"{ep}?{q}", headers=UA), timeout=30).status
+                except urllib.error.HTTPError as e:
+                    code = e.code
+                except Exception as e:
+                    code = type(e).__name__
             ok = code in (200, 202)
             bad += 0 if ok else 1
             print(f"{host}: {len(urls)}개 → {ep.split('/')[2]} {code}{'' if ok else ' (확인 필요)'}")
