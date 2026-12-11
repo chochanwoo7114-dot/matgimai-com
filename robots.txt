@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://matgimai.com/sitemap.xml
+
+#DaumWebMasterTool:446ca409b6c5b75402485b039a49ad4f96eeba435e2596644f2ef0db53344e8d:uEwY9d4V/BGPkzpGIDivrQ==
