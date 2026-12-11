@@ -60,7 +60,7 @@ def site(root):
     files = sorted(os.listdir(root)); htmls = [f for f in files if f.endswith(".html") and not re.match(r"^(google[0-9a-f]+|naver[0-9a-f]+)\.html$", f)]  # 검색엔진 소유권 확인 파일은 웹페이지가 아님(2026-12-06)
     for f in files:
         p = os.path.join(root, f); ext = os.path.splitext(f)[1].lower()
-        if os.path.getsize(p) == 0: fail(f"{f}: 빈 파일")
+        if os.path.getsize(p) == 0 and os.path.basename(f) not in (".nojekyll", ".gitkeep"): fail(f"{f}: 빈 파일")  # GitHub Pages 표식은 비어 있어야 정상(2026-12-11)
         if ext in MAGIC and not open(p, "rb").read(4).startswith(MAGIC[ext]): fail(f"{f}: 확장자와 실제 형식 불일치(깨진 파일)")
         if ext == ".json":
             try: json.load(open(p, encoding="utf-8"))
