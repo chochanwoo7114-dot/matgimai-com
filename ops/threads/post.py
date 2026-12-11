@@ -36,6 +36,10 @@ def main():
     if len(text) > 500:
         print("500자 초과 — 올리지 않음")
         return 1
+    if os.environ.get("DRY_RUN") == "1" and token:
+        q = urllib.parse.urlencode({"fields": "username", "access_token": token})
+        with urllib.request.urlopen(f"{API}/me?{q}", timeout=30) as r:
+            print("연결 확인:", json.load(r).get("username"))
     if os.environ.get("DRY_RUN") == "1" or not token:
         print(f"[미리보기] {day} {slot}\n{text}")
         return 0 if os.environ.get("DRY_RUN") == "1" else 1

@@ -9,6 +9,9 @@ on:
       dry_run:
         description: "1이면 미리보기만"
         default: "1"
+      day:
+        description: "미리보기 날짜(예: 2026-12-14)"
+        default: "2026-12-14"
 permissions:
   contents: read
 concurrency:
@@ -24,4 +27,5 @@ jobs:
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+          DAY: ${{ github.event.inputs.day }}
         run: python3 ops/threads/post.py
