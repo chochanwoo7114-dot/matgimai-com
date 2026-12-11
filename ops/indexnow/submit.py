@@ -42,7 +42,7 @@ def main():
                     code = e.code
                 except Exception as e:
                     code = type(e).__name__
-            ok = code in (200, 202)
+            ok = code in (200, 202) or (code == 422 and "naver" in ep and len(urls) == 1)  # 첫 화면 1개만 있는 곳: 빙 제출이 IndexNow로 네이버에 공유됨
             bad += 0 if ok else 1
             print(f"{host}: {len(urls)}개 → {ep.split('/')[2]} {code}{'' if ok else ' (확인 필요)'}")
     sys.exit(1 if bad else 0)
