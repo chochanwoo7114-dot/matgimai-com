@@ -1,0 +1,27 @@
+name: threads-post
+# 스레드 자동 게시 — 매일 오전 8시·저녁 8시(KST). 시각은 UTC 기준(23:00, 11:00).
+on:
+  schedule:
+    - cron: "0 23 * * *"
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1이면 미리보기만"
+        default: "1"
+permissions:
+  contents: read
+concurrency:
+  group: threads-post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post to Threads
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+        run: python3 ops/threads/post.py
