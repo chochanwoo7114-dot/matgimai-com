@@ -97,7 +97,32 @@ def facebook(text):
     return "게시 " + str(post(f"{api}/{page}/feed", {"message": body, "access_token": tok}).get("id"))
 
 
-CHANNELS = [("스레드", threads), ("텔레그램", telegram), ("페이스북", facebook)]
+def instagram(text, card=""):
+    """인스타그램(전문가 계정) — 카드 이미지 + 캡션. IG_TOKEN 은 'Instagram 로그인' 방식 열쇠(IGAA…)."""
+    raw = env("IG_TOKEN")
+    m = re.search(r"IG[A-Za-z0-9]{50,}", raw)
+    tok = m.group(0) if m else ""
+    if raw and not tok:
+        raise ValueError("인스타그램 열쇠 형식이 맞지 않음")
+    if not tok:
+        return "열쇠 없음 — 건너뜀"
+    api = "https://graph.instagram.com/v25.0"
+    if DRY:
+        return "연결 확인: " + str(get(f"{api}/me", {"fields": "username", "access_token": tok}).get("username"))
+    if not card:
+        return "카드 이미지 없음 — 건너뜀"
+    cap = with_utm(text, "instagram").replace("https://", "")  # 캡션 링크는 눌리지 않으므로 주소만 표시
+    made = post(f"{api}/me/media", {"image_url": card, "caption": cap, "access_token": tok})
+    for _ in range(12):  # 이미지 처리 대기(최대 약 1분)
+        time.sleep(5)
+        st = get(f"{api}/{made['id']}", {"fields": "status_code", "access_token": tok}).get("status_code")
+        if st == "FINISHED":
+            break
+    return "게시 " + str(post(f"{api}/me/media_publish", {"creation_id": made["id"], "access_token": tok}).get("id"))
+
+
+CHANNELS = [("스레드", threads), ("텔레그램", telegram), ("페이스북", facebook), ("인스타그램", instagram)]
+CARD_BASE = "https://matgimai.com/cards/"
 
 
 def main():
@@ -120,9 +145,10 @@ def main():
     if DRY:
         print(f"[미리보기] {day} {slot}\n{text}\n")
     failed = 0
+    card = f"{CARD_BASE}{day}-{slot}.png" if items else ""
     for name, fn in CHANNELS:
         try:
-            print(f"{name}: {fn(text)}")
+            print(f"{name}: {fn(text, card) if fn is instagram else fn(text)}")
         except urllib.error.HTTPError as e:
             failed += 1
             print(f"{name}: 실패 {why(e)}")

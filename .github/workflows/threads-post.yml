@@ -31,6 +31,7 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
           DAY: ${{ github.event.inputs.day }}
         run: python3 ops/threads/post.py
