@@ -83,12 +83,10 @@ def facebook(text):
     if env("FB_USER_TOKEN") and not user:
         raise ValueError("페이스북 열쇠 형식이 맞지 않음")
     if not tok and user:
-        pages = get(f"{api}/me/accounts", {"fields": "id,name,access_token", "access_token": user}).get("data", [])
-        want = env("FB_PAGE_NAME") or "조찬우의 직설"
-        hit = [p for p in pages if (page and p.get("id") == page) or p.get("name") == want]
-        if not hit:
-            raise ValueError("페이지를 찾지 못함: " + ", ".join(p.get("name", "") for p in pages))
-        page, tok = hit[0]["id"], hit[0]["access_token"]
+        info = _fb_page()
+        if not info:
+            raise ValueError("페이지를 찾지 못함")
+        page, tok = info[0], info[1]
     if not (page and tok):
         return "열쇠 없음 — 건너뜀"
     if DRY:
@@ -106,9 +104,14 @@ def _fb_page():
     pages = get(f"{api}/me/accounts", {"fields": "id,name,access_token,instagram_business_account", "access_token": m.group(0)}).get("data", [])
     want = env("FB_PAGE_NAME") or "조찬우의 직설"
     hit = [p for p in pages if p.get("name") == want]
-    if not hit:
-        return None
-    p = hit[0]
+    if hit:
+        p = hit[0]
+    else:
+        # 새 형식 페이지는 me/accounts 목록에 안 나올 수 있어 페이지 번호로 직접 조회
+        pid = env("FB_PAGE_ID") or "1534701226384154"
+        p = get(f"{api}/{pid}", {"fields": "id,name,access_token,instagram_business_account", "access_token": m.group(0)})
+        if not p.get("access_token"):
+            return None
     return p["id"], p["access_token"], (p.get("instagram_business_account") or {}).get("id")
 
 
