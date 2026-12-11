@@ -58,7 +58,11 @@ def threads(text):
 
 
 def telegram(text):
-    tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT")
+    raw, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT")
+    m = re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", raw)  # 붙여넣기 때 섞인 글자·줄바꿈 제거
+    tok = m.group(0) if m else ""
+    if raw and not tok:
+        raise ValueError("텔레그램 열쇠 형식이 맞지 않음")
     if not (tok and chat):
         return "열쇠 없음 — 건너뜀"
     api = f"https://api.telegram.org/bot{tok}"
@@ -111,7 +115,7 @@ def main():
             print(f"{name}: 실패 {why(e)}")
         except Exception as e:  # 네트워크 등
             failed += 1
-            print(f"{name}: 실패 {type(e).__name__}")
+            print(f"{name}: 실패 {type(e).__name__} {e if isinstance(e, ValueError) else ''}")
     return 1 if failed else 0
 
 
