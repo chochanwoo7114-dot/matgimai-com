@@ -4,7 +4,7 @@
 - 연결 열쇠는 GitHub 비밀 보관함의 THREADS_TOKEN 에서만 읽음(파일에 적지 않음).
 - 무료: Threads API + GitHub Actions 무료 사용량.
 """
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 API = "https://graph.threads.net/v1.0"
@@ -38,8 +38,13 @@ def main():
         return 1
     if os.environ.get("DRY_RUN") == "1" and token:
         q = urllib.parse.urlencode({"fields": "username", "access_token": token})
-        with urllib.request.urlopen(f"{API}/me?{q}", timeout=30) as r:
-            print("연결 확인:", json.load(r).get("username"))
+        try:
+            with urllib.request.urlopen(f"{API}/me?{q}", timeout=30) as r:
+                print("연결 확인:", json.load(r).get("username"))
+        except urllib.error.HTTPError as e:
+            err = json.loads(e.read().decode() or "{}").get("error", {})
+            print("연결 실패:", e.code, err.get("type"), err.get("code"), err.get("error_subcode"))
+            return 1
     if os.environ.get("DRY_RUN") == "1" or not token:
         print(f"[미리보기] {day} {slot}\n{text}")
         return 0 if os.environ.get("DRY_RUN") == "1" else 1
