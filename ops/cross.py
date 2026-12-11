@@ -65,6 +65,10 @@ CSS = ('#gip-cross{max-width:1100px;margin:0 auto;padding:28px 20px 8px;font-fam
        '#gip-cross a:focus-visible{outline:3px solid var(--upg-focus,#1D4ED8);outline-offset:2px}'
        '#gip-cross b{font-size:1.05rem}#gip-cross span{color:#4b5563;font-size:.93rem;line-height:1.5}'
        '#gip-cross em{margin-top:auto;font-style:normal;font-weight:700;color:var(--upg-accent,#0F7C7A);font-size:.9rem}'
+       '#gip-cross .gc-buy{margin:16px 0 0;padding:14px 18px;border-radius:14px;background:#f6f8fb;border:1px solid var(--line,#dfe3ea);'
+       'display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.93rem;color:#374151}'
+       '#gip-cross .gc-buy strong{color:#111827}#gip-cross .gc-buy a.gc-l{display:inline;min-height:0;padding:0;border:0;background:none;'
+       'color:var(--upg-accent,#0F7C7A);font-weight:700;text-decoration:underline;transform:none}'
        '@media (prefers-reduced-motion:reduce){#gip-cross a{transition:none}}')
 
 def key_of(s):
@@ -86,7 +90,13 @@ def block(items):
             f'<style id="gip-cross-css">{CSS}</style>'
             '<h2 id="gip-cross-h">함께 쓰면 좋은 GIP 상품</h2>'
             '<p>지금 보신 서비스와 이어서 쓰기 좋은 GIP 패밀리 상품 3가지입니다.</p>'
-            f'<ul>{cards}</ul></section><!--/gip-cross-->')
+            f'<ul>{cards}</ul>'
+            '<p class="gc-buy"><strong>이용 방법</strong>'
+            '<span>온라인 결제는 준비 중이며 지금은 <a class="gc-l" href="https://chochanwoo7114-dot.github.io/gip-reserve/">사전 예약</a>으로 먼저 신청받습니다.</span>'
+            '<span>기업·기관은 계좌 이체·세금계산서로 진행할 수 있습니다.</span>'
+            '<span>문의 <a class="gc-l" href="tel:027833114">02-783-3114</a></span>'
+            '<span>운영: 국회일보사(데일리머니·경제투데이 발행)</span></p>'
+            '</section><!--/gip-cross-->')
 
 def add_cross(s):
     s = re.sub(r'<!--gip-cross-->.*?<!--/gip-cross-->', '', s, flags=re.S)
