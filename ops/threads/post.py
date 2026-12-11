@@ -74,10 +74,23 @@ def telegram(text):
 
 
 def facebook(text):
+    """FB_USER_TOKEN(사용자 장기 열쇠)으로 페이지 열쇠를 그때그때 받아 게시. FB_PAGE_TOKEN이 있으면 그것을 씀."""
+    api = "https://graph.facebook.com/v25.0"
     page, tok = env("FB_PAGE_ID"), env("FB_PAGE_TOKEN")
+    user = env("FB_USER_TOKEN")
+    m = re.search(r"EAA[A-Za-z0-9]{50,}", user)
+    user = m.group(0) if m else ""
+    if env("FB_USER_TOKEN") and not user:
+        raise ValueError("페이스북 열쇠 형식이 맞지 않음")
+    if not tok and user:
+        pages = get(f"{api}/me/accounts", {"fields": "id,name,access_token", "access_token": user}).get("data", [])
+        want = env("FB_PAGE_NAME") or "조찬우의 직설"
+        hit = [p for p in pages if (page and p.get("id") == page) or p.get("name") == want]
+        if not hit:
+            raise ValueError("페이지를 찾지 못함: " + ", ".join(p.get("name", "") for p in pages))
+        page, tok = hit[0]["id"], hit[0]["access_token"]
     if not (page and tok):
         return "열쇠 없음 — 건너뜀"
-    api = "https://graph.facebook.com/v21.0"
     if DRY:
         return "연결 확인: " + str(get(f"{api}/{page}", {"fields": "name", "access_token": tok}).get("name"))
     body = with_utm(text, "facebook") + "\n팔로우하시면 「조찬우의 직설」을 매일 받아 보실 수 있습니다"
