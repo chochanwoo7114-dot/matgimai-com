@@ -1,58 +1,118 @@
-"""스레드 예약 게시 — GitHub Actions에서 하루 2번(오전·저녁 8시 KST) 실행.
+"""여러 채널 예약 게시 — GitHub Actions에서 하루 2번(오전·저녁 8시 KST) 실행.
 
-- queue.json 에서 오늘 날짜·시간대(am/pm)에 맞는 글 1개를 찾아 올림.
-- 연결 열쇠는 GitHub 비밀 보관함의 THREADS_TOKEN 에서만 읽음(파일에 적지 않음).
-- 무료: Threads API + GitHub Actions 무료 사용량.
+- queue.json 에서 오늘 날짜·시간대(am/pm)에 맞는 글 1개를 찾아 채널마다 올림.
+- 채널: 스레드(THREADS_TOKEN), 텔레그램(TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT),
+  페이스북 페이지(FB_PAGE_ID + FB_PAGE_TOKEN). 열쇠가 없는 채널은 건너뜀.
+- 열쇠는 GitHub 비밀 보관함에서만 읽음(파일에 적지 않음). 한 채널이 실패해도 나머지는 올림.
 """
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
-API = "https://graph.threads.net/v1.0"
 KST = timezone(timedelta(hours=9))
+DRY = os.environ.get("DRY_RUN") == "1"
 
 
-def call(path, params):
+def env(name):
+    return os.environ.get(name, "").strip()
+
+
+def post(url, params):
     data = urllib.parse.urlencode(params).encode()
-    req = urllib.request.Request(f"{API}/{path}", data=data, method="POST")
+    req = urllib.request.Request(url, data=data, method="POST")
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 
 
-def pick(queue, now):
-    slot = os.environ.get("SLOT") or ("am" if now.hour < 14 else "pm")
-    day = os.environ.get("DAY") or now.strftime("%Y-%m-%d")
-    return [q for q in queue if q["date"] == day and q["slot"] == slot], day, slot
+def get(url, params):
+    with urllib.request.urlopen(f"{url}?{urllib.parse.urlencode(params)}", timeout=30) as r:
+        return json.load(r)
+
+
+def why(e):
+    try:
+        body = json.loads(e.read().decode() or "{}")
+    except Exception:
+        return f"{e.code}"
+    err = body.get("error") if isinstance(body.get("error"), dict) else {}
+    return f"{e.code} {err.get('type', '')} {err.get('code', '')} {body.get('description', '')}".strip()
+
+
+def with_utm(text, source):
+    def add(m):
+        u = m.group(0)
+        return u + ("&" if "?" in u else "?") + f"utm_source={source}&utm_medium=social"
+    return re.sub(r"https?://(?!thedailymoney)[^\s]+", add, text)
+
+
+# ---- 채널별 ----
+def threads(text):
+    tok = env("THREADS_TOKEN")
+    if not tok:
+        return "열쇠 없음 — 건너뜀"
+    api = "https://graph.threads.net/v1.0"
+    if DRY:
+        return "연결 확인: " + str(get(f"{api}/me", {"fields": "username", "access_token": tok}).get("username"))
+    made = post(f"{api}/me/threads", {"media_type": "TEXT", "text": with_utm(text, "threads"), "access_token": tok})
+    time.sleep(15)
+    return "게시 " + str(post(f"{api}/me/threads_publish", {"creation_id": made["id"], "access_token": tok}).get("id"))
+
+
+def telegram(text):
+    tok, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT")
+    if not (tok and chat):
+        return "열쇠 없음 — 건너뜀"
+    api = f"https://api.telegram.org/bot{tok}"
+    if DRY:
+        c = get(f"{api}/getChat", {"chat_id": chat}).get("result", {})
+        return "연결 확인: " + str(c.get("title") or c.get("username"))
+    r = post(f"{api}/sendMessage", {"chat_id": chat, "text": with_utm(text, "telegram")})
+    return "게시 " + str(r.get("result", {}).get("message_id"))
+
+
+def facebook(text):
+    page, tok = env("FB_PAGE_ID"), env("FB_PAGE_TOKEN")
+    if not (page and tok):
+        return "열쇠 없음 — 건너뜀"
+    api = "https://graph.facebook.com/v21.0"
+    if DRY:
+        return "연결 확인: " + str(get(f"{api}/{page}", {"fields": "name", "access_token": tok}).get("name"))
+    body = with_utm(text, "facebook") + "\n팔로우하시면 「조찬우의 직설」을 매일 받아 보실 수 있습니다"
+    return "게시 " + str(post(f"{api}/{page}/feed", {"message": body, "access_token": tok}).get("id"))
+
+
+CHANNELS = [("스레드", threads), ("텔레그램", telegram), ("페이스북", facebook)]
 
 
 def main():
-    token = os.environ.get("THREADS_TOKEN", "").strip()
     here = os.path.dirname(os.path.abspath(__file__))
     queue = json.load(open(os.path.join(here, "queue.json"), encoding="utf-8"))
-    items, day, slot = pick(queue, datetime.now(KST))
+    now = datetime.now(KST)
+    slot = env("SLOT") or ("am" if now.hour < 14 else "pm")
+    day = env("DAY") or now.strftime("%Y-%m-%d")
+    items = [q for q in queue if q["date"] == day and q["slot"] == slot]
     if not items:
         print(f"{day} {slot}: 올릴 글 없음")
-        return 0
-    text = items[0]["text"]
+        if not DRY:
+            return 0
+        text = queue[0]["text"]
+    else:
+        text = items[0]["text"]
     if len(text) > 500:
         print("500자 초과 — 올리지 않음")
         return 1
-    if os.environ.get("DRY_RUN") == "1" and token:
-        q = urllib.parse.urlencode({"fields": "username", "access_token": token})
+    if DRY:
+        print(f"[미리보기] {day} {slot}\n{text}\n")
+    failed = 0
+    for name, fn in CHANNELS:
         try:
-            with urllib.request.urlopen(f"{API}/me?{q}", timeout=30) as r:
-                print("연결 확인:", json.load(r).get("username"))
+            print(f"{name}: {fn(text)}")
         except urllib.error.HTTPError as e:
-            err = json.loads(e.read().decode() or "{}").get("error", {})
-            print("연결 실패:", e.code, err.get("type"), err.get("code"), err.get("error_subcode"))
-            return 1
-    if os.environ.get("DRY_RUN") == "1" or not token:
-        print(f"[미리보기] {day} {slot}\n{text}")
-        return 0 if os.environ.get("DRY_RUN") == "1" else 1
-    made = call("me/threads", {"media_type": "TEXT", "text": text, "access_token": token})
-    time.sleep(15)
-    done = call("me/threads_publish", {"creation_id": made["id"], "access_token": token})
-    print(f"{day} {slot} 게시 완료: {done.get('id')}")
-    return 0
+            failed += 1
+            print(f"{name}: 실패 {why(e)}")
+        except Exception as e:  # 네트워크 등
+            failed += 1
+            print(f"{name}: 실패 {type(e).__name__}")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
