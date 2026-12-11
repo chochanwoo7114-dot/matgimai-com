@@ -187,6 +187,8 @@ def maintain(s):
     try:
         from cross import add_cross  # 24개 홈 교차 추천 띠(2026-12-11 판매 마스터 매뉴얼)
         s = add_cross(s)
+        from strengths import add_strength  # 24개 상품 단점→강점 블록(2026-12-11)
+        s = add_strength(s)
     except ImportError:
         pass
     return s
