@@ -189,6 +189,8 @@ def maintain(s):
         s = add_cross(s)
         from strengths import add_strength  # 24개 상품 단점→강점 블록(2026-12-11)
         s = add_strength(s)
+        from curator import add_curator  # GIP 추천 파트너(카카오 선물하기 큐레이터 강점, 2026-12-11)
+        s = add_curator(s)
     except ImportError:
         pass
     return s
