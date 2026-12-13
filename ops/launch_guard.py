@@ -63,7 +63,7 @@ def run(prod_path):
         if badl: why[7] = badl[:4]
         miss = []; have = won(raw)
         for r in rows:
-            if r['home'] != home or not r['price']: continue
+            if r['home'] != home or not r['price'] or '상품 패널 공개' in (r.get('memo') or ''): continue  # 패널(공용 스크립트)로만 공개한 가격은 제외
             for n in nums(r['label'])[:2]:
                 if n not in have: miss.append(r['product'] + ':' + format(n, ',') + '원')
         R[8] = not miss
