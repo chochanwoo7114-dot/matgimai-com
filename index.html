@@ -874,6 +874,7 @@ document.addEventListener('keydown',function(e){if(M.hidden)return;if(e.key==='E
 <input id="mg-email" type="email" placeholder="이메일 주소" style="flex:1 1 300px;min-width:0;padding:16px 18px;border-radius:14px;border:0;font-size:16px;font-family:inherit">
 <label for="mg-use" style="position:absolute;left:-9999px">주로 맡길 일</label>
 <select id="mg-use" style="flex:0 1 200px;padding:16px;border-radius:14px;border:0;font-size:16px;font-family:inherit"><option>생활·예약</option><option>업무·웹 작업</option><option>가게·사업</option><option>가족 돌봄</option></select>
+<!--gip-fix-1213-consent--><label class="gip-consent" style="grid-column:1/-1;flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.55;margin:4px 0;text-align:left"><input type="checkbox" required style="margin-top:3px;width:18px;height:18px;flex:none"> <span>[필수] 문의 답변을 위해 입력하신 정보(이름·연락처·문의 내용)를 수집·이용하며, 상담 완료 후 1년 동안 보관한 뒤 파기합니다. <a href="https://www.gipax.kr/#privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">개인정보처리방침</a>에 동의합니다.</span></label><!--/gip-fix-1213-consent-->
 <button type="button" onClick="{{send}}" style="background:#0E1726;color:#FFFFFF;border:0;padding:16px 24px;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer">사전 신청</button>
 </form>
 <sc-if value="{{bad}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-size:15px;font-weight:700;color:#FFFFFF">이메일 주소를 정확히 입력해 주세요.</div></sc-if>
