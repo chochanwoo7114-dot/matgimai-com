@@ -67,7 +67,7 @@ def main():
             R[15]=len(errs)==0; R[16]=len(set(bad))==0; R[17]=m['sw']<=m['w']; R[18]=pc['sw']<=pc['w']; R[19]=m['tiny']==0
             miss=[]; dd=os.path.dirname(os.path.join(repo,f))
             for h in set(m['links']):
-                if re.match(r'^(https?:|mailto:|tel:|#|javascript:|data:|//|sms:)',h or ''): continue
+                if re.match(r'^(https?:|mailto:|tel:|#|javascript:|data:|blob:|//|sms:)',h or ''): continue
                 pth=h.split('#')[0].split('?')[0]
                 if not pth: continue
                 fp=os.path.normpath(os.path.join(repo,pth.lstrip('/')) if pth.startswith('/') else os.path.join(dd,pth))
