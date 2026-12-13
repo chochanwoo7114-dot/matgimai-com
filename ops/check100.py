@@ -22,6 +22,16 @@ SECRET = re.compile(r'(sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{30,}|ghp_[A-Za-z0-
 
 def g(pat, s, f=re.I | re.S): return re.search(pat, s, f)
 
+def unlabeled(raw):
+    n = 0
+    for m in re.finditer(r'<input\b[^>]*>', raw, re.I):
+        i = m.group(0)
+        if re.search(r'type="(hidden|submit|button|checkbox|radio)"', i) or re.search(r'(aria-label|aria-labelledby|id=)', i): continue
+        b = raw[max(0, m.start() - 400):m.start()]
+        if b.rfind('<label') > b.rfind('</label>'): continue
+        n += 1
+    return n
+
 def C(n, name, ok, fix): return (n, name, bool(ok), fix)
 
 def checks(home, raw):
@@ -96,7 +106,7 @@ def checks(home, raw):
      C(89, "외부 추적 스크립트 동의 없이 없음", not g(r'(googletagmanager|facebook\.net/.*/fbevents|connect\.facebook\.net)', raw) or g(r'(쿠키|동의)', t), "추적 도구 고지"),
      # F. 접근성·사용성 (90~100)
      C(90, "버튼에 글자 또는 이름", not re.findall(r'<button\b(?![^>]*aria-label)[^>]*>\s*</button>', raw, re.I), "빈 버튼에 aria-label"),
-     C(91, "입력칸 이름표", sum(1 for i in inputs if re.search(r'type="(hidden|submit|button|checkbox|radio)"', i) is None and not re.search(r'(aria-label|id=)', i)) == 0, "label/aria-label"),
+     C(91, "입력칸 이름표", unlabeled(raw) == 0, "label/aria-label"),
      C(92, "결과 영역 aria-live", (not g(r'<form', raw)) or g(r'aria-live', raw), "aria-live"),
      C(93, "포커스 표시 스타일", g(r':focus', raw), ":focus-visible 스타일"),
      C(94, "본문 글자 12px 이상", not g(r'font-size:\s?(9|10)px', raw), "글자 키우기"),
