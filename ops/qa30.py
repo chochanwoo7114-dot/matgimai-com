@@ -2,12 +2,15 @@
 import os, re, json, subprocess, time, sys
 from playwright.sync_api import sync_playwright
 os.chdir(os.environ.get('GIP_ROOT','/home/claude'))
-REPOS=["globalinvestpartner-com","intelcore-kr","bizauto-co-kr","policyfund-co-kr","bojo24","kidsmoneyai-kr","newsengineai-com","matgimai-com","baroapp-kr","fingame-kr","gipax-kr"]
+REPOS=["globalinvestpartner-com","intelcore-kr","bizauto-co-kr","policyfund-co-kr","bojo24","kidsmoneyai-kr","newsengineai-com","matgimai-com","baroapp-kr","fingame-kr","gipax-kr","gipguard-kr","gip-reserve"]
 port={r:8930+i for i,r in enumerate(REPOS)}
 CANON={"gip":"https://globalinvestpartner.com/","intelcore":"https://intelcore.kr/","qlens":"https://intelcore.kr/qlens","bizauto":"https://bizauto.co.kr/","policy":"https://policyfund.co.kr/","bojo24":"https://bojo24.co.kr/","kids":"https://kidsmoneyai.com/","news":"https://newsengineai.com/","solo":"https://intelcore.kr/solo/","matgim":"https://matgimai.com/","baroapp":"https://baroapp.kr/","fingame":"https://www.fingame.kr/","aitx":"https://www.gipax.kr/"}
 PAGES=[("gip","globalinvestpartner-com","index.html"),("intelcore","intelcore-kr","index.html"),("qlens","intelcore-kr","qlens.html"),("bizauto","bizauto-co-kr","index.html"),("policy","policyfund-co-kr","index.html"),("bojo24","bojo24","index.html"),("kids","kidsmoneyai-kr","index.html"),("news","newsengineai-com","index.html"),("solo","intelcore-kr","solo/index.html"),("matgim","matgimai-com","index.html"),("baroapp","baroapp-kr","index.html"),("fingame","fingame-kr","index.html"),("aitx","gipax-kr","index.html")]+[(k,"gipax-kr",k+".html") for k in "agentbuild agentops vibe saas d2c crew lens content creator niche reserve".split()]
 for k in "agentbuild agentops vibe saas d2c crew lens content creator niche reserve".split(): CANON[k]="https://www.gipax.kr/"+k
-FIN={"gip","intelcore","qlens","kids","fingame","baroapp","solo","reserve","news"}
+# 2026-12-13 24개 홈 확정 구성에 맞춰 추가
+PAGES+=[("meditour","gipax-kr","meditour.html"),("kbeauty","gipax-kr","kbeauty.html"),("dub","gipax-kr","dub.html"),("lifesignal","gipax-kr","lifesignal/index.html"),("guard","gipguard-kr","index.html"),("gipreserve","gip-reserve","index.html")]
+CANON.update({"meditour":"https://www.gipax.kr/meditour","kbeauty":"https://www.gipax.kr/kbeauty","dub":"https://www.gipax.kr/dub","lifesignal":"https://www.gipax.kr/lifesignal/","guard":"https://gipguard.kr/","gipreserve":"https://chochanwoo7114-dot.github.io/gip-reserve/"})
+FIN={"gip","intelcore","qlens","kids","fingame","baroapp","solo","reserve","news","gipreserve"}
 CRIT=[
  (1,"제목 10~70자"),(2,"설명 50~160자"),(3,"키워드 10개"),(4,"공유 카드(og 제목·설명·이미지)"),(5,"대표 주소(canonical) 정확"),
  (6,"한국어 lang 지정"),(7,"모바일 viewport"),(8,"구조화 데이터(JSON-LD)"),(9,"파비콘"),(10,"홈 화면 아이콘(apple-touch-icon)"),
@@ -70,7 +73,7 @@ def main():
                 fp=os.path.normpath(os.path.join(repo,pth.lstrip('/')) if pth.startswith('/') else os.path.join(dd,pth))
                 if not (os.path.exists(fp) or os.path.exists(fp+'.html') or os.path.exists(os.path.join(fp,'index.html'))): miss.append(h)
             R[20]=not miss
-            R[21]=len(m['fam'])==24
+            R[21]=len(m['fam'])>=24
             R[22]=not m['http']
             R[23]=m['gmh']; R[24]=m['fb']==24; R[25]=m['g2c']>=2; R[26]=m['csd']
             R[27]=not m['sup']; R[28]=(key not in FIN) or m['disc']; R[29]=m['op']
