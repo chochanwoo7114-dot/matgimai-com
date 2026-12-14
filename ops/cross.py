@@ -24,7 +24,7 @@ P = {  # id: (이름, 주소)
  'content': ('콘텐츠방앗간', 'https://www.gipax.kr/content'),
  'creator': ('경력 책방', 'https://www.gipax.kr/creator'),
  'medi': ('K-메디투어', 'https://www.gipax.kr/meditour'),
- 'life': ('삶의 신호', RES + '삶의 신호'),
+ 'life': ('삶의 신호', 'https://www.gipax.kr/lifesignal/'),
  'beauty': ('뷰티수출관', 'https://www.gipax.kr/kbeauty'),
  'dub': ('다국어 영상', 'https://www.gipax.kr/dub'),
  'matgim': ('맡김AI', 'https://matgimai.com/'),
@@ -52,6 +52,7 @@ CROSS = {
  'gipax.kr/kbeauty': [('dub', '해외 광고 영상 더빙'), ('content', '상세페이지·SNS 콘텐츠'), ('fund', '수출바우처 등 지원사업')],
  'gipax.kr/dub': [('beauty', 'K-뷰티 해외 판매'), ('medi', '외국인 환자 상담'), ('content', '원본 영상 제작')],
  'matgimai.com': [('biz', '회사 업무 자동화'), ('guard', '계정·메일 보안 점검'), ('solo', '1인 기업 성장 지원')],
+ 'gipax.kr/lifesignal': [('bojo', '우리 집이 받을 지원금 무료 조회'), ('ebook', '하루를 정리하는 책 한 권'), ('fin', '게임으로 시작하는 돈 공부')],
  'gipguard.kr': [('biz', '보안 점검 뒤 업무 자동화'), ('matgim', '권한을 나눠 쓰는 AI 비서'), ('fund', '보안 투자 지원사업')],
 }
 
