@@ -165,7 +165,18 @@ def common50(site, h, p, txt, live):
         cand = os.path.normpath(os.path.join(repo, u2.lstrip('/')) if u2.startswith('/') else os.path.join(base, u2))
         if not (os.path.exists(cand) or os.path.exists(cand + '.html') or os.path.exists(os.path.join(cand, 'index.html'))): broken.append(u)
     r('C49', '내부 링크 깨짐 0', not broken, broken[:4])
-    r('C50', '검증 기준 파일 연결', True, 'sites24.json')
+    # C50 (2026-12-17 대표 지시): 메뉴를 하나씩 눌러 내용이 맞게 나오는지 — 정적(대상 id·파일 존재) + 라이브(라이브 크로스체크 menuCheck 결과)
+    nav_links = re.findall(r'(?is)<(?:header|nav)\b.*?</(?:header|nav)>', h)
+    hrefs = []
+    for blk in nav_links: hrefs += re.findall(r'<a\b[^>]*href=["\']([^"\']+)', blk)
+    ids = set(p.ids) | set(re.findall(r"""id\s*=\s*\\?["']([\w-]+)""", h))
+    sbad = [u for u in dict.fromkeys(hrefs) if u.startswith('#') and len(u) > 1 and u[1:] not in ids]
+    lv = (live or {}).get(site.get('live')) or {}
+    m = lv.get('menu') or {}
+    lbad = m.get('bad') or []
+    # 공통 레이어·스크립트가 만드는 대상(id)은 정적 검사로 알 수 없으니 라이브 결과가 있으면 라이브를 우선한다
+    ok = (not lbad) if m else (not sbad)
+    r('C50', '메뉴 클릭 후 내용 확인(메뉴→대상·페이지 정상 표시)', ok, (f"라이브 {m.get('total', 0)}개 중 문제 {len(lbad)}: " + ' / '.join(lbad[:3])) if m else f'정적 대상 없음 {sbad[:4]}', warn=not m and bool(sbad))
     return R
 
 
