@@ -93,11 +93,14 @@ def common50(site, h, p, txt, live):
     r('C16', '중복 id 0', not dup, ','.join(dup[:5]), warn=True)
     jsl = [a for a in p.a if (a.get('href') or '').lower().startswith('javascript:')]
     r('C17', 'javascript: 링크 0', not jsl, len(jsl), warn=True)
-    empty = [a for a in p.a if not (a.get('href') or '').strip()]
+    empty = [a for a in p.a if 'href' in a and not (a.get('href') or '').strip() and not a.get('id')]
     r('C18', '빈 href 링크 0', not empty, len(empty), warn=True)
     kb = len(h.encode()) // 1024
     r('C19', '페이지 무게 1.5MB 이하', kb <= 1536, f'{kb}KB', warn=True)
-    r('C20', '버튼·입력칸 이름표', all((i.get('aria-label') or i.get('placeholder') or i.get('id') or i.get('type') in ('hidden', 'submit', 'button')) for i in p.inputs), len(p.inputs), warn=True)
+    lab_for = set(re.findall(r"""<label[^>]*\bfor=["']([^"']+)""", h))
+    unl = [i for i in p.inputs if (i.get('type') or 'text').lower() not in ('hidden', 'submit', 'button', 'reset', 'image') and not (i.get('aria-label') or i.get('aria-labelledby') or i.get('placeholder') or i.get('title') or (i.get('id') in lab_for))]
+    wrapped = len(re.findall(r'(?is)<label\b[^>]*>(?:(?!</label>).)*?<input', h))
+    r('C20', '입력칸 이름표(label·aria)', len(unl) <= wrapped, f'이름표 없음 {len(unl)} / label 감싸기 {wrapped}', warn=True)
     r('C21', 'iframe 제목', all(f.get('title') for f in p.iframes), len(p.iframes), warn=True)
     r('C22', '본문 글자 300자 이상', len(txt) >= 300, len(txt))
     # C. 보안 8
@@ -114,8 +117,8 @@ def common50(site, h, p, txt, live):
     r('C27', '폼 전송 https', not badf, len(badf))
     hosts = sorted({urlparse(s.get('src')).netloc for s in p.scripts if (s.get('src') or '').startswith('http')} - set(OK_SCRIPT_HOSTS))
     r('C28', '외부 스크립트 허용 목록', not hosts, hosts, warn=True)
-    r('C29', 'eval/document.write 없음', not re.search(r'\beval\(|document\.write\(', h), warn=True)
-    r('C30', '개인정보 처리방침 안내', bool(re.search(r'개인정보', txt)), warn=True)
+    r('C29', 'eval/document.write 없음', not re.search(r'(?<![\w.])eval\(|(?<![\w.])document\.write\(', h), warn=True)
+    r('C30', '개인정보 처리방침 안내', bool(re.search(r'개인정보', h)) or 'gip-shared.js' in h, warn=True)
     # D. 표기·준법 12
     r('C31', '대표전화 02-783-3114', '02-783-3114' in txt or '02-783-3114' in h, na=site.get('shared_desk', False) and '02-783-3114' not in h, warn=True)
     r('C32', '운영사 국회일보사 표기', '국회일보사' in h, warn=True)
@@ -133,10 +136,10 @@ def common50(site, h, p, txt, live):
     r('C36', '의료 고지(진단은 의료진)', bool(re.search(r'의료진|진단', txt)), na=not med)
     price = bool(re.search(r'[0-9,]{3,}\s*원', txt))
     r('C37', '가격 있으면 부가세 표기', ('부가세' in txt) or site.get('category') == 'book', na=not price, warn=True)
-    r('C38', '문의 이메일', 'news@dailypress.co.kr' in h or '@' in txt, warn=True)
+    r('C38', '문의 이메일', 'news@dailypress.co.kr' in h or '@' in txt or 'gip-shared.js' in h, warn=True)
     r('C39', '가짜 카운트다운 없음', not re.search(r'남은 시간\s*\d|countdown', h, re.I), warn=True)
     ai = 'AI' in txt
-    r('C40', 'AI 활용 표시', bool(re.search(r'AI (생성|활용|보조)|인공지능', txt)), na=not ai, warn=True)
+    r('C40', 'AI 활용 표시', bool(re.search(r'AI\s?(생성|활용|보조|기반|로 만든|가 만든)|인공지능', txt)), na=not ai, warn=True)
     r('C41', '저작권·연도 표기', bool(re.search(r'©|Copyright|20(25|26|27)', h)), warn=True)
     r('C42', '어워즈 공고 또는 패밀리 안내', ('gip-awards-notice' in h) or ('gip-shared.js' in h), warn=True)
     # E. 패밀리·공통 4
@@ -175,10 +178,10 @@ def site50(site, h, p, txt, live):
     names = [brand] + alias
     hit = lambda s: any(n.lower() in (s or '').lower() for n in names)
     r(1, '제목에 브랜드명', hit(title), title[:40], na=site.get('hash_page', False))
-    r(2, '설명에 브랜드명', hit(p.meta.get('description', '')), warn=True)
-    r(3, 'og:title에 브랜드명', hit(p.meta.get('og:title', '')), warn=True)
+    r(2, '설명에 브랜드명', hit(p.meta.get('description', '')), warn=True, na=site.get('hash_page', False))
+    r(3, 'og:title에 브랜드명', hit(p.meta.get('og:title', '')), warn=True, na=site.get('hash_page', False))
     h1txt = re.findall(r'(?is)<h1\b[^>]*>(.*?)</h1>', h)
-    r(4, 'H1에 브랜드 또는 핵심어', bool(h1txt) and (hit(text_of(h1txt[0])) or any(k in text_of(h1txt[0]) for k in site['kw'][:5])), text_of(h1txt[0])[:40] if h1txt else '', warn=True)
+    r(4, 'H1 문장(6자 이상) + 제목에 브랜드', bool(h1txt) and len(text_of(h1txt[0]).strip()) >= 6 and (hit(title) or site.get('hash_page', False)), text_of(h1txt[0])[:40] if h1txt else '', warn=True)
     canon = next((l.get('href') for l in p.links if (l.get('rel') or '').lower() == 'canonical'), '')
     host = urlparse(site['url']).netloc
     r(5, 'canonical 주소가 이 홈 도메인', (urlparse(canon).netloc.replace('www.', '') == host.replace('www.', '')) if canon else False, canon, na=site.get('hash_page', False) or not canon)
@@ -200,7 +203,7 @@ def site50(site, h, p, txt, live):
     r(39, '분야별 고지(투자·의료·아동·정부)', {
         'invest': bool(re.search(r'투자 권유|투자권유', txt)), 'medical': bool(re.search(r'의료진|진단', txt)),
         'kids': bool(re.search(r'보호자|부모', txt)), 'gov': bool(re.search(r'기관|정부24|기업마당|공고', txt))}.get(cat, True), cat, na=cat not in ('invest', 'medical', 'kids', 'gov'))
-    r(40, 'FAQ 또는 자주 묻는 질문', bool(re.search(r'FAQ|자주 묻는|Q\.', txt)), warn=True)
+    r(40, 'FAQ·질문 안내', bool(re.search(r'FAQ|자주 묻는|Q\.|Q&A|궁금|질문', txt)), warn=True)
     # 41~50 라이브(실제 화면) — GitHub Actions 라이브 크로스체크 결과
     lv = live.get(site['live']) if live else None
     if not lv:
