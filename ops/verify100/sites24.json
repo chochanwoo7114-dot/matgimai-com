@@ -1,0 +1,452 @@
+[
+ {
+  "brand": "GIP 지주",
+  "alias": [
+   "GIP-QUANTUM",
+   "Global Invest Partner"
+  ],
+  "repo": "globalinvestpartner-com",
+  "file": "index.html",
+  "url": "https://globalinvestpartner.com/",
+  "live": "https://globalinvestpartner.com/",
+  "category": "",
+  "cta": "패밀리",
+  "sections": [
+   "24개",
+   "패밀리",
+   "국회일보사"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "인텔코어",
+  "alias": [
+   "INTELCORE"
+  ],
+  "repo": "intelcore-kr",
+  "file": "index.html",
+  "url": "https://intelcore.kr/",
+  "live": "https://intelcore.kr/",
+  "category": "invest",
+  "cta": "구독",
+  "sections": [
+   "칼럼",
+   "뉴스"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "큐렌즈",
+  "alias": [
+   "Q-Lens"
+  ],
+  "repo": "intelcore-kr",
+  "file": "qlens.html",
+  "url": "https://intelcore.kr/qlens",
+  "live": "https://intelcore.kr/qlens",
+  "category": "invest",
+  "cta": "신청",
+  "sections": [
+   "10대 통로",
+   "정량"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "ALL-ACCESS",
+  "alias": [
+   "올액세스"
+  ],
+  "repo": "gip-reserve",
+  "file": "index.html",
+  "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
+  "live": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=ALL-ACCESS",
+  "category": "",
+  "cta": "예약",
+  "sections": [
+   "사전 예약"
+  ],
+  "kw": [],
+  "hash_page": true,
+  "shared_desk": true
+ },
+ {
+  "brand": "뉴스엔진",
+  "alias": [
+   "NewsEngine"
+  ],
+  "repo": "newsengineai-com",
+  "file": "index.html",
+  "url": "https://newsengineai.com/",
+  "live": "https://newsengineai.com/",
+  "category": "",
+  "cta": "상담",
+  "sections": [
+   "보도자료",
+   "IR"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "마이이북스토어",
+  "alias": [
+   "BOOK STORE"
+  ],
+  "repo": "gip-reserve",
+  "file": "index.html",
+  "url": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
+  "live": "https://chochanwoo7114-dot.github.io/gip-reserve/?p=마이이북스토어",
+  "category": "book",
+  "cta": "예약",
+  "sections": [
+   "사전 예약"
+  ],
+  "kw": [],
+  "hash_page": true,
+  "shared_desk": true
+ },
+ {
+  "brand": "바로앱",
+  "alias": [
+   "BARO APP"
+  ],
+  "repo": "baroapp-kr",
+  "file": "index.html",
+  "url": "https://baroapp.kr/",
+  "live": "https://baroapp.kr/",
+  "category": "",
+  "cta": "바로",
+  "sections": [
+   "앱"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "핀게임",
+  "alias": [
+   "FINGAME"
+  ],
+  "repo": "fingame-kr",
+  "file": "index.html",
+  "url": "https://www.fingame.kr/",
+  "live": "https://www.fingame.kr/",
+  "category": "kids",
+  "cta": "게임",
+  "sections": [
+   "금융 교육"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "키즈머니",
+  "alias": [
+   "KidsMoney",
+   "용돈"
+  ],
+  "repo": "kidsmoneyai-kr",
+  "file": "index.html",
+  "url": "https://kidsmoneyai.com/",
+  "live": "https://kidsmoneyai.com/",
+  "category": "kids",
+  "cta": "신청",
+  "sections": [
+   "어린이",
+   "용돈"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "보조24",
+  "alias": [
+   "BOJO24"
+  ],
+  "repo": "bojo24",
+  "file": "index.html",
+  "url": "https://bojo24.co.kr/",
+  "live": "https://bojo24.co.kr/",
+  "category": "gov",
+  "cta": "조회",
+  "sections": [
+   "지원금",
+   "신청"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "정책자금",
+  "alias": [
+   "Policy Fund"
+  ],
+  "repo": "policyfund-co-kr",
+  "file": "index.html",
+  "url": "https://policyfund.co.kr/",
+  "live": "https://policyfund.co.kr/",
+  "category": "gov",
+  "cta": "상담",
+  "sections": [
+   "정책자금",
+   "사업계획서"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "나홀로사장",
+  "alias": [
+   "SOLO AI",
+   "1인 창조기업"
+  ],
+  "repo": "intelcore-kr",
+  "file": "solo/index.html",
+  "url": "https://intelcore.kr/solo/",
+  "live": "https://intelcore.kr/solo/",
+  "category": "",
+  "cta": "진단",
+  "sections": [
+   "1인"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "비즈오토",
+  "alias": [
+   "BIZAUTO"
+  ],
+  "repo": "bizauto-co-kr",
+  "file": "index.html",
+  "url": "https://bizauto.co.kr/",
+  "live": "https://bizauto.co.kr/",
+  "category": "",
+  "cta": "상담",
+  "sections": [
+   "자동화"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "GIP-AITX",
+  "alias": [
+   "AITX",
+   "AI 전환"
+  ],
+  "repo": "gipax-kr",
+  "file": "index.html",
+  "url": "https://www.gipax.kr/",
+  "live": "https://www.gipax.kr/",
+  "category": "",
+  "cta": "상담",
+  "sections": [
+   "업종",
+   "AI"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "에이전트빌드",
+  "alias": [
+   "AGENT BUILD"
+  ],
+  "repo": "gipax-kr",
+  "file": "agentbuild.html",
+  "url": "https://www.gipax.kr/agentbuild",
+  "live": "https://www.gipax.kr/agentbuild",
+  "category": "",
+  "cta": "상담",
+  "sections": [
+   "에이전트"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "콘텐츠팩토리",
+  "alias": [
+   "CONTENT FACTORY"
+  ],
+  "repo": "gipax-kr",
+  "file": "content.html",
+  "url": "https://www.gipax.kr/content",
+  "live": "https://www.gipax.kr/content",
+  "category": "",
+  "cta": "상담",
+  "sections": [
+   "콘텐츠"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "크리에이터스쿨",
+  "alias": [
+   "CREATOR SCHOOL"
+  ],
+  "repo": "gipax-kr",
+  "file": "creator.html",
+  "url": "https://www.gipax.kr/creator",
+  "live": "https://www.gipax.kr/creator",
+  "category": "",
+  "cta": "신청",
+  "sections": [
+   "크리에이터"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "K-메디투어",
+  "alias": [
+   "메디투어"
+  ],
+  "repo": "gipax-kr",
+  "file": "meditour.html",
+  "url": "https://www.gipax.kr/meditour",
+  "live": "https://www.gipax.kr/meditour",
+  "category": "medical",
+  "cta": "상담",
+  "sections": [
+   "병원",
+   "외국인"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "삶의 신호",
+  "alias": [
+   "사주"
+  ],
+  "repo": "gipax-kr",
+  "file": "lifesignal/index.html",
+  "url": "https://www.gipax.kr/lifesignal/",
+  "live": "https://www.gipax.kr/lifesignal/",
+  "category": "",
+  "cta": "사주",
+  "sections": [
+   "운세"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "뷰티수출관",
+  "alias": [
+   "K-뷰티",
+   "K-beauty"
+  ],
+  "repo": "gipax-kr",
+  "file": "kbeauty.html",
+  "url": "https://www.gipax.kr/kbeauty",
+  "live": "https://www.gipax.kr/kbeauty",
+  "category": "",
+  "cta": "상담",
+  "sections": [
+   "수출"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "다국어 영상",
+  "alias": [
+   "더빙"
+  ],
+  "repo": "gipax-kr",
+  "file": "dub.html",
+  "url": "https://www.gipax.kr/dub",
+  "live": "https://www.gipax.kr/dub",
+  "category": "",
+  "cta": "상담",
+  "sections": [
+   "영상"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "맡김AI",
+  "alias": [
+   "맡김 AI",
+   "Matgim"
+  ],
+  "repo": "matgimai-com",
+  "file": "index.html",
+  "url": "https://matgimai.com/",
+  "live": "https://matgimai.com/",
+  "category": "",
+  "cta": "시작",
+  "sections": [
+   "비서"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "GIP 보안관",
+  "alias": [
+   "보안관",
+   "GIP GUARD"
+  ],
+  "repo": "gipguard-kr",
+  "file": "index.html",
+  "url": "https://gipguard.kr/",
+  "live": "https://gipguard.kr/",
+  "category": "",
+  "cta": "점검",
+  "sections": [
+   "보안"
+  ],
+  "kw": [],
+  "hash_page": false,
+  "shared_desk": true
+ },
+ {
+  "brand": "AI 웹스튜디오",
+  "alias": [
+   "웹스튜디오",
+   "웹몰"
+  ],
+  "repo": "bizauto-co-kr",
+  "file": "index.html",
+  "url": "https://bizauto.co.kr/#webmall",
+  "live": "https://bizauto.co.kr/#webmall",
+  "category": "",
+  "cta": "상담",
+  "sections": [
+   "홈페이지"
+  ],
+  "kw": [],
+  "hash_page": true,
+  "shared_desk": true
+ }
+]
