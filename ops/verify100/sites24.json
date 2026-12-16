@@ -14,7 +14,8 @@
   "sections": [
    "24개",
    "패밀리",
-   "국회일보사"
+   "국회일보사",
+   "지주에서 9개 계열로"
   ],
   "kw": [],
   "hash_page": false,
@@ -33,7 +34,8 @@
   "cta": "구독",
   "sections": [
    "칼럼",
-   "뉴스"
+   "뉴스",
+   "한눈에 보는 구조"
   ],
   "kw": [],
   "hash_page": false,
@@ -52,7 +54,8 @@
   "cta": "신청",
   "sections": [
    "10대 통로",
-   "정량"
+   "정량",
+   "10대 통로에서 복기까지, 다섯 걸음"
   ],
   "kw": [],
   "hash_page": false,
@@ -70,7 +73,8 @@
   "category": "",
   "cta": "예약",
   "sections": [
-   "사전 예약"
+   "사전 예약",
+   "목소리로 묻고 바로 듣는 책 안내"
   ],
   "kw": [],
   "hash_page": true,
@@ -89,7 +93,8 @@
   "cta": "상담",
   "sections": [
    "보도자료",
-   "IR"
+   "IR",
+   "편집국이 맡는 세 가지 일"
   ],
   "kw": [],
   "hash_page": false,
@@ -107,7 +112,8 @@
   "category": "book",
   "cta": "예약",
   "sections": [
-   "사전 예약"
+   "사전 예약",
+   "예약은 이렇게 진행됩니다"
   ],
   "kw": [],
   "hash_page": true,
@@ -125,7 +131,8 @@
   "category": "",
   "cta": "바로",
   "sections": [
-   "앱"
+   "앱",
+   "오늘의 신상 앱 10"
   ],
   "kw": [],
   "hash_page": false,
@@ -143,7 +150,8 @@
   "category": "kids",
   "cta": "게임",
   "sections": [
-   "금융 교육"
+   "금융 교육",
+   "왼쪽에서 고르고, 바로 플레이"
   ],
   "kw": [],
   "hash_page": false,
@@ -163,7 +171,8 @@
   "cta": "신청",
   "sections": [
    "어린이",
-   "용돈"
+   "용돈",
+   "같은 개념을 나이마다 다시 만나요"
   ],
   "kw": [],
   "hash_page": false,
@@ -182,7 +191,8 @@
   "cta": "조회",
   "sections": [
    "지원금",
-   "신청"
+   "신청",
+   "3분 AI 혜택 진단 무료"
   ],
   "kw": [],
   "hash_page": false,
@@ -201,7 +211,8 @@
   "cta": "상담",
   "sections": [
    "정책자금",
-   "사업계획서"
+   "사업계획서",
+   "나침반이 가리키는 세 가지 자금"
   ],
   "kw": [],
   "hash_page": false,
@@ -220,7 +231,8 @@
   "category": "",
   "cta": "진단",
   "sections": [
-   "1인"
+   "1인",
+   "AI 시대, 1인 기업이 대세다"
   ],
   "kw": [],
   "hash_page": false,
@@ -238,7 +250,8 @@
   "category": "",
   "cta": "상담",
   "sections": [
-   "자동화"
+   "자동화",
+   "반복은 엔진이, 결정은 사람이"
   ],
   "kw": [],
   "hash_page": false,
@@ -258,7 +271,8 @@
   "cta": "상담",
   "sections": [
    "업종",
-   "AI"
+   "AI",
+   "업종별 에이전트 개발 본부"
   ],
   "kw": [],
   "hash_page": false,
@@ -276,7 +290,8 @@
   "category": "",
   "cta": "상담",
   "sections": [
-   "에이전트"
+   "에이전트",
+   "밤낮상담원"
   ],
   "kw": [],
   "hash_page": false,
@@ -294,7 +309,8 @@
   "category": "",
   "cta": "상담",
   "sections": [
-   "콘텐츠"
+   "콘텐츠",
+   "콘텐츠방앗간"
   ],
   "kw": [],
   "hash_page": false,
@@ -312,7 +328,8 @@
   "category": "",
   "cta": "신청",
   "sections": [
-   "크리에이터"
+   "크리에이터",
+   "경력책방"
   ],
   "kw": [],
   "hash_page": false,
@@ -331,7 +348,8 @@
   "cta": "상담",
   "sections": [
    "병원",
-   "외국인"
+   "외국인",
+   "보통의 의료관광 업체와 반대로 갑니다"
   ],
   "kw": [],
   "hash_page": false,
@@ -349,7 +367,8 @@
   "category": "",
   "cta": "사주",
   "sections": [
-   "운세"
+   "운세",
+   "부담 없는 가격부터"
   ],
   "kw": [],
   "hash_page": false,
@@ -368,7 +387,8 @@
   "category": "",
   "cta": "상담",
   "sections": [
-   "수출"
+   "수출",
+   "아마존에서 유럽, 세계까지"
   ],
   "kw": [],
   "hash_page": false,
@@ -386,7 +406,8 @@
   "category": "",
   "cta": "상담",
   "sections": [
-   "영상"
+   "영상",
+   "보통의 번역 업체와 반대로 갑니다"
   ],
   "kw": [],
   "hash_page": false,
@@ -405,7 +426,8 @@
   "category": "",
   "cta": "시작",
   "sections": [
-   "비서"
+   "비서",
+   "세계 AI 비서들의 강점을 한곳에"
   ],
   "kw": [],
   "hash_page": false,
@@ -424,7 +446,8 @@
   "category": "",
   "cta": "점검",
   "sections": [
-   "보안"
+   "보안",
+   "따로따로 사는 보안보다 싸고 쉽게"
   ],
   "kw": [],
   "hash_page": false,
@@ -443,7 +466,8 @@
   "category": "",
   "cta": "상담",
   "sections": [
-   "홈페이지"
+   "홈페이지",
+   "접수에서 보고까지, 다섯 단계 파이프라인"
   ],
   "kw": [],
   "hash_page": true,
