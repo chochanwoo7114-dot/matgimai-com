@@ -2,7 +2,7 @@ name: indexnow
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 2 * * 1"   # 매주 월요일 11:17 KST
+    - cron: "17 2 * * *"   # 매일 11:17 KST (네이버 소유확인 없이 IndexNow로 새 주소 알림, 1216 변경)
 permissions:
   contents: read
 jobs:
