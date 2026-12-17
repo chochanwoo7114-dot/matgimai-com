@@ -73,7 +73,7 @@ def site(root):
         if not (h.title or "").strip(): fail(f"{f}: <title> 없음")
         if 'name="viewport"' not in src: warn(f"{f}: 모바일 viewport 없음")
         for tag, v in h.refs:
-            if re.match(r"^(https?:|mailto:|tel:|data:|javascript:|//)", v):
+            if re.match(r"^(https?:|mailto:|tel:|sms:|data:|javascript:|//)", v):
                 if v.startswith("mailto:") and v[7:].split("?")[0].lower() not in OK_EMAIL: warn(f"{f}: mailto 주소 확인 {v[:60]}")
                 continue
             if "{{" in v: continue  # 템플릿 값(실행 시 채워짐)
