@@ -228,7 +228,8 @@ def site50(site, h, p, txt, live):
         r(b + 1, f'{w}px 콘솔 오류 0', not x.get('errors'), x.get('errors', [])[:2])
         r(b + 2, f'{w}px 가로 넘침 없음', x.get('overflow') is False, x.get('overflow'))
         r(b + 3, f'{w}px 빈 간격 3cm 이하', not x.get('gaps'), x.get('gaps', [])[:2])
-        r(b + 4, f'{w}px 안내 데스크 24칸·사주 상자', x.get('desk') == 24 and x.get('saju') is True, f"desk {x.get('desk')} saju {x.get('saju')}", warn=True)
+        # 2026-12-19: 라이브 크로스체크(check.mjs) 기준에 맞춤 — 32개 홈(+GIP 모멘텀 1칸) 데스크 32~33칸, 삶의 신호 사주 상자는 폐지(3일 연속 WARN 해소)
+        r(b + 4, f'{w}px 안내 데스크 32칸', 32 <= (x.get('desk') or 0) <= 33, f"desk {x.get('desk')}", warn=True)
     return R
 
 

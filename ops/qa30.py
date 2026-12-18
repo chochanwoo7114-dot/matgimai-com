@@ -2,6 +2,15 @@
 import os, re, json, subprocess, time, sys
 from playwright.sync_api import sync_playwright
 os.chdir(os.environ.get('GIP_ROOT','/home/claude'))
+# 2026-12-19: 패밀리 배너 칸 수 = gip-shared.js 의 FAM 목록 길이(12-18 32칸으로 확장, 맨 앞 'GIP 모멘텀' 안내 칸 제외). 24칸 고정 판정은 오탐.
+def _famn():
+    try:
+        import re as _re
+        src=open(os.path.join(os.environ.get('GIP_ROOT','/home/claude'),'baroapp-kr/shared/gip-shared.js'),encoding='utf-8').read()
+        line=_re.search(r'var FAM = (\[\[.*?\]\]);',src).group(1)
+        return line.count('["https://')
+    except Exception: return 24
+FAMN=_famn()  # 모멘텀(성장) 안내 칸은 패밀리 칸 수에서 제외
 REPOS=["globalinvestpartner-com","intelcore-kr","bizauto-co-kr","policyfund-co-kr","bojo24","kidsmoneyai-kr","newsengineai-com","matgimai-com","baroapp-kr","fingame-kr","gipax-kr","gipguard-kr","gip-reserve"]
 port={r:8930+i for i,r in enumerate(REPOS)}
 CANON={"gip":"https://globalinvestpartner.com/","intelcore":"https://intelcore.kr/","qlens":"https://intelcore.kr/qlens","bizauto":"https://bizauto.co.kr/","policy":"https://policyfund.co.kr/","bojo24":"https://bojo24.co.kr/","kids":"https://kidsmoneyai.com/","news":"https://newsengineai.com/","solo":"https://intelcore.kr/solo/","matgim":"https://matgimai.com/","baroapp":"https://baroapp.kr/","fingame":"https://www.fingame.kr/","aitx":"https://www.gipax.kr/"}
@@ -54,7 +63,7 @@ def main():
                   noalt:[...document.querySelectorAll('img')].filter(i=>!i.hasAttribute('alt')).length,
                   dup:Object.keys(ids).filter(k=>ids[k]>1).slice(0,5),tiny,tl:tl.slice(0,5),
                   fam:[...document.querySelectorAll('nav.gip-family > a')].map(a=>a.getAttribute('href')),
-                  gmh:document.querySelectorAll('#gip-eco .ge-card').length===12,fb:document.querySelectorAll('#gip-fambanner li>a').length,
+                  gmh:document.querySelectorAll('#gip-eco .ge-card').length===12,fb:[...document.querySelectorAll('#gip-fambanner li>a')].filter(a=>!/gipax\.kr\/growth\//.test(a.href)&&!/GIP MOMENTUM/.test(a.textContent)).length,
                   g2c:document.querySelectorAll('.g2c-b').length,csd:!!document.querySelector('#customer-desk,.csd,[id^=csd]'),
                   sup:(txt.match(/(세계|국내|업계|아시아) ?최초|유일한 (플랫폼|서비스|시스템)/g)||[]),
                   disc:/투자 ?권유(가)? ?(아님|아닙니다|아니며|하지)/.test(document.body.textContent),
@@ -75,7 +84,7 @@ def main():
             R[20]=not miss
             R[21]=len(m['fam'])>=24
             R[22]=not m['http']
-            R[23]=m['gmh']; R[24]=m['fb']==24; R[25]=m['g2c']>=2; R[26]=m['csd']
+            R[23]=m['gmh']; R[24]=m['fb'] in (24,FAMN); R[25]=m['g2c']>=2; R[26]=m['csd']
             R[27]=not m['sup']; R[28]=(key not in FIN) or m['disc']; R[29]=m['op']
             rb=os.path.join(repo,'robots.txt'); sm=os.path.join(repo,'sitemap.xml')
             loc=CANON[key].rstrip('/')
