@@ -1713,6 +1713,13 @@ html.rn footer{margin-top:var(--rn-gap)}
 
 html.rn body{overflow-x:clip}
 #rn-hero .frame{width:100%;box-sizing:border-box}#rn-hero .lead{width:100%;box-sizing:border-box}#rn-hero .frame>section{margin:0!important;max-width:none!important;border-radius:0!important}
+
+/* 2026-12-20 대표 지시: 안내 띠(바탕색) 삭제 → 문구만 상자 위, 메뉴 밑·문구 밑 간격 5mm(19px) */
+#rn-hero{margin-top:19px!important}#rn-hero .lead{background:none!important;color:var(--rn-navy)!important;padding:0 6px!important;margin:0 0 19px!important;gap:4px 14px!important}#rn-hero .lead span{opacity:1!important;color:#475569}
+@media(max-width:760px){#rn-hero{margin-top:19px!important}}
+/* 2026-12-20 대표 지시: 넓은 빈 공간은 모두 1~2cm 이하 — 상자 사이 1cm(38px) */
+:root{--rn-gap:38px!important}@media(max-width:760px){:root{--rn-gap:30px!important}}
+html.rn .rn-box .rn-panel>section,html.rn .rn-box .rn-panel>div>section{padding-top:min(var(--sp-top,48px),48px)}
 </style><script>window.RN_CFG={"name": "맡김AI", "color": "#0F294A", "accent": "#94A3B8", "copy": "업무를 맡기는 AI 비서"};</script><script id="rn-js">/* GIP 리뉴얼 엔진 R1 — 내용은 그대로 두고 '구성'만 다시 짠다.
    1) 군청 상단 메뉴 바  2) 첫 화면(원래 첫 구역)을 큰 액자로  3) 나머지 구역을 5~7개 탭 상자 2~3개로 묶음
    원래 요소를 옮기기만 하므로 계산기·결제·진단 같은 기능과 문구는 그대로 남는다. */
@@ -1754,12 +1761,22 @@ html.rn body{overflow-x:clip}
     // 첫 화면
     var heroSec = secs.filter(function (s) { return !isFam(s); })[0] || secs[0];
     var hero = D.createElement('div'); hero.id = 'rn-hero';
-    hero.innerHTML = '<div class="frame"><div class="lead"><b></b><span></span></div></div>';
-    hero.querySelector('b').textContent = C.copy || head(heroSec) || C.name || D.title;
-    hero.querySelector('span').textContent = hook ? txt(hook.querySelector('b')) : (C.sub || '');
+    hero.innerHTML = C.noLead ? '<div class="frame"></div>' : '<div class="lead"><b></b><span></span></div><div class="frame"></div>';   // 2026-12-20 대표 지시: 메뉴 밑 안내 띠 삭제 → 문구만 상자 위에
+    if (!C.noLead) { hero.querySelector('b').textContent = C.copy || head(heroSec) || C.name || D.title;
+    hero.querySelector('span').textContent = hook ? txt(hook.querySelector('b')) : (C.sub || ''); }
     var first = heroSec;
     first.parentNode.insertBefore(hero, first);
     hero.querySelector('.frame').appendChild(first);
+    // 2026-12-20 대표 지시: 메뉴 바 밑 간격은 5mm(#rn-hero margin 19px)만 — 감싼 상자의 위 여백(고정 헤더용) 제거
+    (function fit(){ var T;
+      function fx(e){ for (; e && e !== D.body; e = e.parentElement) { var p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky' || p === 'absolute') return true; } return false; }
+      function go(){ T = D.getElementById('rn-top'); if (!T) return; ['gip-roll','gip-en-bar','gip-flags','gip-hub'].forEach(function (id) { var R = D.getElementById(id); if (R && R.offsetHeight <= 130 && R.parentNode === T.parentNode && (T.compareDocumentPosition(R) & Node.DOCUMENT_POSITION_FOLLOWING)) T.parentNode.insertBefore(R, T); });   // 띠는 모두 마크(메뉴 바) 위로
+        for (var c0 = hero, a0 = hero.parentElement; a0 && a0 !== D.body; c0 = a0, a0 = a0.parentElement) { var v0 = false; for (var q = a0.firstElementChild; q && q !== c0; q = q.nextElementSibling) if (q.offsetHeight > 0) { v0 = true; break; } if (v0) break; a0.style.setProperty('margin-top', '0', 'important'); a0.style.setProperty('padding-top', '0', 'important'); }
+        var tb = T.getBoundingClientRect().bottom, ht = hero.getBoundingClientRect().top, cur = parseFloat(getComputedStyle(hero).marginTop) || 0;
+        var blk = false; for (var c = hero; c && c !== D.body && !blk; c = c.parentElement) for (var sb = c.previousElementSibling; sb; sb = sb.previousElementSibling) { if (sb === T || sb.contains(T)) break; var r = sb.getBoundingClientRect(), cs = getComputedStyle(sb);
+          if (r.height > 4 && r.bottom > tb + 1 && r.top < ht - 1 && cs.position !== 'fixed' && cs.position !== 'absolute' && cs.visibility !== 'hidden') { blk = true; break; } }
+        if (blk) return; var want = cur + (19 - (ht - tb)); if (Math.abs(want - cur) > 1) hero.style.setProperty('margin-top', want + 'px', 'important'); }
+      [300, 1000, 2000, 3500, 5000, 7000, 9000, 11000, 14000, 20000].forEach(function (t) { setTimeout(go, t); }); })();
 
     // 나머지 구역 → 상자(핵심 / 패밀리)
     var core = [], fam = [];
