@@ -12,6 +12,17 @@ ROOT = os.environ.get('GIP_ROOT', '/home/claude')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITES = json.load(open(os.path.join(HERE, 'sites24.json'), encoding='utf-8'))
 
+
+def _famn():
+    try:
+        src = open(os.path.join(ROOT, 'baroapp-kr/shared/gip-shared.js'), encoding='utf-8').read()
+        return re.search(r'var FAM = (\[\[.*?\]\]);', src).group(1).count('["https://')
+    except Exception:
+        return 32
+
+
+FAMN = _famn()  # 패밀리 홈 수(모멘텀 안내 칸 제외)
+
 BANNED = ['업계 최초', '국내 최초', '세계 최초', '업계 최고', '국내 최고', '세계 최고', '유일한', '1위', '수익 보장', '원금 보장', '100% 보장',
           '무조건 수익', '마감 임박', '벤치마킹', '공식 파트너']
 SECRET = [r'AKIA[0-9A-Z]{16}', r'sk-[A-Za-z0-9]{32,}', r'ghp_[A-Za-z0-9]{30,}', r'AIza[0-9A-Za-z_\-]{35}', r'xox[baprs]-[A-Za-z0-9-]{10,}',
@@ -229,7 +240,8 @@ def site50(site, h, p, txt, live):
         r(b + 2, f'{w}px 가로 넘침 없음', x.get('overflow') is False, x.get('overflow'))
         r(b + 3, f'{w}px 빈 간격 3cm 이하', not x.get('gaps'), x.get('gaps', [])[:2])
         # 2026-12-19: 라이브 크로스체크(check.mjs) 기준에 맞춤 — 32개 홈(+GIP 모멘텀 1칸) 데스크 32~33칸, 삶의 신호 사주 상자는 폐지(3일 연속 WARN 해소)
-        r(b + 4, f'{w}px 안내 데스크 32칸', 32 <= (x.get('desk') or 0) <= 33, f"desk {x.get('desk')}", warn=True)
+        # 2026-12-20: 패밀리 39곳 확대(12-19) 뒤 '32칸' 고정 판정이 23홈 WARN 오탐 → gip-shared.js FAM 길이(N)로 N~N+1칸 판정
+        r(b + 4, f'{w}px 안내 데스크 {FAMN}칸', FAMN <= (x.get('desk') or 0) <= FAMN + 1, f"desk {x.get('desk')}", warn=True)
     return R
 
 

@@ -10,6 +10,7 @@ def _famn():
         line=_re.search(r'var FAM = (\[\[.*?\]\]);',src).group(1)
         return line.count('["https://')
     except Exception: return 24
+# 2026-12-20: 12-19 대표 지시로 하단 패밀리 상자(#gip-fambanner) 삭제 → 남은 오른쪽 세로 배너(#gbr) 칸 수로 판정(오탐 정리)
 FAMN=_famn()  # 모멘텀(성장) 안내 칸은 패밀리 칸 수에서 제외
 REPOS=["globalinvestpartner-com","intelcore-kr","bizauto-co-kr","policyfund-co-kr","bojo24","kidsmoneyai-kr","newsengineai-com","matgimai-com","baroapp-kr","fingame-kr","gipax-kr","gipguard-kr","gip-reserve"]
 port={r:8930+i for i,r in enumerate(REPOS)}
@@ -63,7 +64,7 @@ def main():
                   noalt:[...document.querySelectorAll('img')].filter(i=>!i.hasAttribute('alt')).length,
                   dup:Object.keys(ids).filter(k=>ids[k]>1).slice(0,5),tiny,tl:tl.slice(0,5),
                   fam:[...document.querySelectorAll('nav.gip-family > a')].map(a=>a.getAttribute('href')),
-                  gmh:document.querySelectorAll('#gip-eco .ge-card').length===12,fb:[...document.querySelectorAll('#gip-fambanner li>a')].filter(a=>!/gipax\.kr\/growth\//.test(a.href)&&!/GIP MOMENTUM/.test(a.textContent)).length,
+                  gmh:document.querySelectorAll('#gip-eco .ge-card').length===12,fb:[...document.querySelectorAll('#gip-fambanner li>a').length?document.querySelectorAll('#gip-fambanner li>a'):document.querySelectorAll('#gbr a')].filter(a=>!/gipax\.kr\/growth\//.test(a.href)&&!/GIP MOMENTUM/.test(a.textContent)).length,
                   g2c:document.querySelectorAll('.g2c-b').length,csd:!!document.querySelector('#customer-desk,.csd,[id^=csd]'),
                   sup:(txt.match(/(세계|국내|업계|아시아) ?최초|유일한 (플랫폼|서비스|시스템)/g)||[]),
                   disc:/투자 ?권유(가)? ?(아님|아닙니다|아니며|하지)/.test(document.body.textContent),
