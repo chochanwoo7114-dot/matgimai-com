@@ -1,0 +1,13 @@
+diff --git a/index.html b/index.html
+index fd2dbb4..5c3fa1c 100644
+--- a/index.html
++++ b/index.html
+@@ -7,7 +7,7 @@
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>GIP 통합 사전 예약 센터 — 책·구독·AI 비서·중소기업 서비스 | 국회일보사</title>
+ <link rel="icon" type="image/png" sizes="192x192" href="reserve-ci-192.png"><link rel="apple-touch-icon" href="reserve-ci-192.png">
+-<meta name="description" content="국회일보사·GIP의 책, 지식 구독, 맡김AI, BIZAUTO 서비스를 결제 개통 전에 미리 예약하세요. 예약하신 분께 결제 개통 소식을 가장 먼저, 예약 할인과 함께 알려 드립니다.">
++<meta name="description" content="국회일보사·GIP의 책, 지식 구독, 맡김AI, BIZAUTO 서비스를 결제 개통 전에 미리 예약하세요. 예약하신 분께 결제 개통 소식을 가장 먼저, 예약 할인과 함께 알려 드립니다."><meta name="keywords" content="GIP 사전 예약,통합 예약 센터,국회일보사,ALL-ACCESS,마이이북스토어,지식 구독,맡김AI,BIZAUTO,AI 비서,중소기업 서비스">
+ <meta property="og:title" content="GIP 통합 사전 예약 센터">
+ <meta property="og:description" content="결제 개통 전 사전 예약 — 예약하신 분께 먼저, 예약 할인으로 안내합니다.">
+ <style>
