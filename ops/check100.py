@@ -20,6 +20,17 @@ AIH = {"맡김AI", "삶의 신호", "다국어 영상", "콘텐츠팩토리", "�
 MED = {"K-메디투어"}
 SECRET = re.compile(r'(sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{30,}|ghp_[A-Za-z0-9]{30,}|EAA[A-Za-z0-9]{40,}|THAA[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY)')
 
+
+def small_body(raw):
+    """본문 글자 9~10px 규칙이 있는지 — 장식·축소 표지·SVG 도식 선택자는 제외"""
+    for m in re.finditer(r'font-size:\s?(9|10)px', raw):
+        o = raw.rfind('{', 0, m.start()); c = raw.rfind('}', 0, m.start())
+        if o < 0 or c > o: continue                      # 규칙 블록 밖(인라인 등)은 아래에서 판정
+        sel = raw[max(raw.rfind('}', 0, o), raw.rfind('>', 0, o)) + 1:o]
+        if not re.search(r':(after|before)|\.gbx-cv|\.bk-cover|\.wheel\b', sel):
+            return True
+    return bool(re.search(r'style="[^"]*font-size:\s?(9|10)px', raw))   # 인라인 글자 크기는 그대로 판정
+
 def g(pat, s, f=re.I | re.S): return re.search(pat, s, f)
 
 def unlabeled(raw):
@@ -109,7 +120,8 @@ def checks(home, raw):
      C(91, "입력칸 이름표", unlabeled(raw) == 0, "label/aria-label"),
      C(92, "결과 영역 aria-live", (not g(r'<form', raw)) or g(r'aria-live', raw), "aria-live"),
      C(93, "포커스 표시 스타일", g(r':focus', raw), ":focus-visible 스타일"),
-     C(94, "본문 글자 12px 이상", not g(r'font-size:\s?(9|10)px', raw), "글자 키우기"),
+     # 2026-12-23: 장식 글리프(:after/:before ◆)·책 표지 축소 그림(.gbx-cv·.bk-cover)·SVG 도식 글자(.wheel)는 본문이 아니므로 제외(오탐 정리) — 본문·배지 글자는 그대로 판정
+     C(94, "본문 글자 12px 이상", not small_body(raw), "글자 키우기"),
      C(95, "표 머리칸(th)", (not g(r'<table', raw)) or g(r'<th\b', raw), "th 추가"),
      C(96, "언어 전환·번역 지원", shared, "공용 스크립트"),
      C(97, "모바일 viewport", g(r'name="viewport"', raw), "viewport"),
