@@ -237,7 +237,7 @@ def site50(site, h, p, txt, live):
         b = 41 + i * 5
         r(b, f'{w}px 응답 200', x.get('status') == 200, x.get('status'))
         r(b + 1, f'{w}px 콘솔 오류 0', not x.get('errors'), x.get('errors', [])[:2])
-        r(b + 2, f'{w}px 가로 넘침 없음', x.get('overflow') is False, x.get('overflow'))
+        r(b + 2, f'{w}px 가로 넘침 없음', x.get('overflow') is False, x.get('ovEl') or x.get('overflow'))   # 2026-12-23: 넘친 요소 표시(라이브 점검 ovEl)
         r(b + 3, f'{w}px 빈 간격 3cm 이하', not x.get('gaps'), x.get('gaps', [])[:2])
         # 2026-12-19: 라이브 크로스체크(check.mjs) 기준에 맞춤 — 32개 홈(+GIP 모멘텀 1칸) 데스크 32~33칸, 삶의 신호 사주 상자는 폐지(3일 연속 WARN 해소)
         # 2026-12-20: 패밀리 39곳 확대(12-19) 뒤 '32칸' 고정 판정이 23홈 WARN 오탐 → gip-shared.js FAM 길이(N)로 N~N+1칸 판정
