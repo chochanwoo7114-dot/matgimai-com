@@ -176,10 +176,24 @@ def hook_top_fix(s):
     i = s.find(k); j = s.find('</style>', i)
     return s[:j] + HOOK_TOP + s[j:] if j > i else s
 
+TAP44 = '<style id="upg-tap44">.upg-faq summary{min-height:44px;display:flex;align-items:center;gap:.3em}</style>'
+
+def faq_tap44(s):
+    """G06 누르기 영역 44px: 공통 FAQ(.upg-faq) 질문 줄이 26px로 작아 모바일에서 누르기 어려움(2026-12-24 협의체).
+    FAQ가 있는 페이지의 <head>에만 한 줄 규칙을 더한다. 여러 번 실행해도 결과 같음."""
+    has = re.search(r'class="[^"]*\bupg-faq(?![-\w])', s)
+    if TAP44 in s:
+        return s if has else s.replace(TAP44, '')
+    if not has:
+        return s
+    h = s.find('</head>')
+    return s[:h] + TAP44 + s[h:] if h >= 0 else s
+
 def maintain(s):
     """매일 유지 단계: 제목 순서·FAQ 검색·첫 화면 흔들림."""
     s = fix_gmh_heading(s)
     s = hook_top_fix(s)
+    s = faq_tap44(s)
     if 'upg-lite' in s:
         s = add_faq_search(s)
     s = early_gap_css(s)

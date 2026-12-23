@@ -251,13 +251,21 @@ def key_of(s):
     u = re.sub(r'^https?://(www\.)?', '', m.group(1).strip()).split('#')[0].split('?')[0]
     return re.sub(r'(/index)?\.html$', '', u).rstrip('/')
 
+def _keep_paper(old, new):
+    """사이트가 미색 종이 톤(--gip-paper)을 쓰면 다시 만든 블록도 같은 톤 유지(여러 번 실행해도 결과 같음)."""
+    if old and 'var(--gip-paper' in old:
+        return re.sub(r'(?<![-\w])(background|color):#fff(?=[;}"])', r'\1:var(--gip-paper,#fbfaf7)', new)
+    return new
 def add_strength(s):
+    _m = re.search(r'<!--gip-strength-->.*?<!--/gip-strength-->', s, flags=re.S)
+    _old = _m.group(0) if _m else ''
     s = re.sub(r'<!--gip-strength-->.*?<!--/gip-strength-->', '', s, flags=re.S)
     items = S.get(key_of(s) or '')
     if not items:
         return s
     b = ('<!--gip-strength--><style id="gst-css">' + CSS + '</style>' + ''.join(part(d) for d in items)
          + '<script id="gst-js">' + JS + '</script><!--/gip-strength-->')
+    b = _keep_paper(_old, b)
     for mark in ('<!--gip-cross-->', '<!--gip-fambanner-->', '<section id="gip-fambanner"', '<footer'):
         i = s.find(mark)
         if i >= 0:
