@@ -8,7 +8,7 @@
 3. **추출 → items.json**: 메일마다 kind·title·source·date·summary(요점 3개, 각 120자 이내, 새로 쓴 문장)·why·numbers(원문에 있는 수치만)·importance(1~5)·invest. 중요도 4~5가 '중요 기사', 나머지는 '이슈 기사'.
 4. **가공·검사**: `python3 matgimai-com/ops/newsroom/build_outputs.py items.json out 07|12|18` → blog.html, newsletter.html, podcast_script.txt, social.json, check.json. 검사 실패(exit 1)면 고쳐서 다시, 두 번 실패하면 송출하지 않고 보고.
 5. **송출**
-   - 블로그+뉴스레터: INTELCORE 워드프레스(intelcorenews.wordpress.com)에 blog.html 게시(구독자에게 뉴스레터로 발송됨).
+   - 블로그+뉴스레터: 인텔코어 홈 칼럼(intelcore.kr/column)에 하루 1편까지만, 대표가 확인한 글만 게시. 워드프레스 블로그는 2026-12-21 재심 거절로 폐쇄됨 — 다시 올리거나 새 계정을 만들지 않음.
    - 소셜: Facebook·Tumblr 공유 글(social.json facebook), X는 Typefully 무료 한도 안에서 하루 1건(가장 중요한 회차), Threads는 연결 후.
    - 팟캐스트: podcast_script.txt 를 대본으로 저장(음성은 무료 TTS가 준비되면 추가).
 6. **기록**: 구글 드라이브 'GIP 홈페이지 자동운영' 폴더에 '뉴스룸_MMDD_HH.md'(읽은 메일 수, 추출 목록, 송출 결과, 검사 결과).
