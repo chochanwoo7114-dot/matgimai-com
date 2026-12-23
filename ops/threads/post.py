@@ -60,6 +60,39 @@ def fit(text, n):
     return t
 
 
+NEWS = "더 자세한 기사는 thedailymoney.com에서 확인"
+GIPAX = "https://www.gipax.kr/"
+
+
+def tail(text, source, n=10000):
+    """모든 글 끝 두 줄: 데일리머니 기사 확인 → 지팍스로 이동. 글자 수가 넘치면 짧은 꼴로 바꾸고 본문은 자르지 않음."""
+    t = text.rstrip()
+    if "thedailymoney" not in t:
+        t += "\n" + NEWS
+    m = re.search(r"https?://(?:www\.)?gipax\.kr[^\s]*", t)
+    link = m.group(0) if m else GIPAX
+    for line in ([] if "지팍스로 이동" in t else [f"더 자세한 내용은 지팍스로 이동 ▶ {GIPAX}" if not m else "더 자세한 내용은 위 주소에서 지팍스로 이동", "지팍스로 이동 ▶ www.gipax.kr"]):
+        for full in (with_utm(t + "\n" + line, source), t + "\n" + line):
+            if len(full) <= n:
+                return full, with_utm(link, source)
+    return fit(with_utm(t, source), n), with_utm(link, source)
+
+
+def is_video(media):
+    return bool(media) and media[0].split("?")[0].lower().endswith((".mp4", ".mov"))
+
+
+def wait_ready(url, params, field, good=("FINISHED",), n=36):
+    for _ in range(n):  # 영상 처리 대기(최대 약 6분)
+        time.sleep(10)
+        st = get(url, params).get(field)
+        if st in good:
+            return
+        if st in ("ERROR", "EXPIRED"):
+            raise ValueError(f"영상 처리 {st}")
+    raise ValueError("영상 처리가 끝나지 않음")
+
+
 # ---- 채널별 ----
 def threads(text, media=()):
     tok = env("THREADS_TOKEN")
@@ -68,7 +101,11 @@ def threads(text, media=()):
     api = "https://graph.threads.net/v1.0"
     if DRY:
         return "연결 확인: " + str(get(f"{api}/me", {"fields": "username", "access_token": tok}).get("username"))
-    body = fit(with_utm(text, "threads"), 500)
+    body, _ = tail(text, "threads", 500)
+    if is_video(media):
+        made = post(f"{api}/me/threads", {"media_type": "VIDEO", "video_url": media[0], "text": body, "access_token": tok})
+        wait_ready(f"{api}/{made['id']}", {"fields": "status", "access_token": tok}, "status")
+        return "게시 " + str(post(f"{api}/me/threads_publish", {"creation_id": made["id"], "access_token": tok}).get("id"))
     if len(media) > 1:
         kids = [post(f"{api}/me/threads", {"media_type": "IMAGE", "image_url": u, "is_carousel_item": "true", "access_token": tok})["id"] for u in media[:10]]
         time.sleep(15)
@@ -93,7 +130,13 @@ def telegram(text, media=()):
     if DRY:
         c = get(f"{api}/getChat", {"chat_id": chat}).get("result", {})
         return "연결 확인: " + str(c.get("title") or c.get("username"))
-    r = post(f"{api}/sendMessage", {"chat_id": chat, "text": with_utm(text, "telegram")})
+    body, link = tail(text, "telegram", 1024 if is_video(media) else 4096)
+    kb = json.dumps({"inline_keyboard": [[{"text": "데일리머니 기사 확인", "url": "https://www.thedailymoney.com"}],
+                                         [{"text": "더 자세한 내용은 지팍스로 이동 ▶", "url": link}]]}, ensure_ascii=False)
+    if is_video(media):
+        r = post(f"{api}/sendVideo", {"chat_id": chat, "video": media[0], "caption": body, "supports_streaming": "true", "reply_markup": kb})
+    else:
+        r = post(f"{api}/sendMessage", {"chat_id": chat, "text": body, "reply_markup": kb})
     return "게시 " + str(r.get("result", {}).get("message_id"))
 
 
@@ -115,9 +158,11 @@ def facebook(text, media=()):
         return "열쇠 없음 — 건너뜀"
     if DRY:
         return "연결 확인: " + str(get(f"{api}/{page}", {"fields": "name", "access_token": tok}).get("name"))
-    body = with_utm(text, "facebook")
+    body, _ = tail(text, "facebook")
     if "팔로우하시면" not in body:
         body += "\n팔로우하시면 「조찬우의 직설」을 매일 받아 보실 수 있습니다"
+    if is_video(media):
+        return "게시 " + str(post(f"{api}/{page}/videos", {"file_url": media[0], "description": body, "access_token": tok}).get("id"))
     return "게시 " + str(post(f"{api}/{page}/feed", {"message": body, "access_token": tok}).get("id"))
 
 
@@ -160,7 +205,11 @@ def instagram(text, media=()):
             time.sleep(5)
             if get(f"{api}/{cid}", {"fields": "status_code", "access_token": tok}).get("status_code") == "FINISHED":
                 return
-    cap = with_utm(text, "instagram").replace("https://", "")  # 캡션 링크는 눌리지 않으므로 주소만 표시
+    cap = tail(text, "instagram", 2100)[0].replace("https://", "")  # 캡션 링크는 눌리지 않으므로 주소만 표시
+    if is_video(media):
+        made = post(f"{api}/{ig}/media", {"media_type": "REELS", "video_url": media[0], "caption": cap, "share_to_feed": "true", "access_token": tok})
+        wait_ready(f"{api}/{made['id']}", {"fields": "status_code", "access_token": tok}, "status_code")
+        return "게시 " + str(post(f"{api}/{ig}/media_publish", {"creation_id": made["id"], "access_token": tok}).get("id"))
     if len(media) > 1:
         kids = [post(f"{api}/{ig}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})["id"] for u in media[:10]]
         for k in kids:
