@@ -48,7 +48,7 @@ HYPE=re.compile(r'업계 최초|국내 최초|세계 최초|국내 최고|업계
 INV=re.compile(r'지금 (?:사세요|매수)|매수하세요|추천 ?종목|종목 추천|몰빵');PRO=re.compile(r'수익(?:을)? ?보장(?!하지|은 없|이 아|되지|을 하지|,|·| 금지)|원금 ?보장(?!하지|되지|은 없|이 아|되는|형)')
 LOG=re.compile(r'무엇이 바뀌었나|전수 점검 결과|시험 실행 결과|보완점과 조치|업그레이드 내역');OLD=re.compile(r'버그 지킴이|헬로이어|HELLAWYER|말바꿈|무료 미끼|투자금융신문 홈');HOLD=re.compile(r'lifesignal|fingame')
 KEY=re.compile(r'sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{30,}|live_sk_\w+|test_sk_\w+|xox[bp]-\w+|-----BEGIN|password\s*[:=]\s*["\'][^"\']{4,}')
-NEG=re.compile(r'확인 불가|피하|주의|금지|않|무관|없|아니|아닙|주장|의심|못 |떠도는|라고 한다|말하|표현')
+NEG=re.compile(r'확인 불가|피하|주의|금지|않|무관|없|아니|아닙|주장|의심|못 |떠도는|라고 한다|말하|표현|걸러 ?내|사기 신호')
 SEEN={'adproof/':{20},'agency/semas-2/':{20},'bugcatch/':{13,45,46}}  # 문맥을 읽고 허용: 점검할 광고 예문, 사기 신호 목록, 고장 예시 화면
 def bad(p,t):
     for m in p.finditer(t):

@@ -47,8 +47,15 @@ def run():
             time.sleep(3)
         return u,(201 if c!=200 else 203),c if c!=200 else '파일이 다름'
     with ThreadPoolExecutor(20) as ex:
-        for x in ex.map(cmp,jobs):
-            if x:add(x[0],x[1],x[2])
+        bad=[(x,j) for x,j in zip(ex.map(cmp,jobs),jobs) if x]
+    new={}   # 점검하는 사이 새 판이 올라간 곳은 가장 새 판과 한 번 더 견준다. 새 판과도 다르면 그대로 문제로 적는다
+    for x,(u,f,r) in bad:
+        if x[1]==203:
+            if r not in new:new[r]=subprocess.run(['git','-C',r,'fetch','-q','--depth','1','origin','main'],capture_output=True).returncode==0 and subprocess.run(['git','-C',r,'rev-parse','FETCH_HEAD'],capture_output=True,text=True).stdout.strip()
+            w=subprocess.run(['git','-C',r,'show',f'{new[r]}:{os.path.relpath(f,r)}'],capture_output=True) if new[r] else None
+            c,b,_,_=get(u+'?h=%d'%time.time())
+            if w and w.returncode==0 and c==200 and b.replace(b'\r\n',b'\n')==w.stdout.replace(b'\r\n',b'\n'):continue
+        add(x[0],x[1],x[2])
     for f in('gip-shared.js','gip-bug.js','gip-ai100.js','gip-intake.js'):
         if get('https://baroapp.kr/shared/'+f)[0]!=200:add('https://baroapp.kr/shared/'+f,209)
     m=re.search(r'https://script\.google\.com/macros/s/[\w-]+/exec',open(ROOT['baroapp.kr']+'/shared/gip-intake.js').read())
