@@ -2,7 +2,7 @@
   python3 tower.py open  tower.json out.json     잠긴 파일을 푼다
   python3 tower.py seal  in.json    tower.json   잠근다
   python3 tower.py add   mk.json    day.json     하루 기록을 더하고 mk.json 을 다시 잠근다
-열쇠와 푼 내용은 이 저장소에 올리지 않는다. day.json = {"day":{d,sum,ch,run,ideas,note,next},"home":{코드:{v,u,f,s,d,span}},"orders":{코드:[주문 수, 매출 원]},"b2b":[{"id":접수번호,"d":신청한 날,"seg":0~5,"pk":0~33(31·32·33 은 자치단체 100·200·300종),"st":0 신청/1 제안서 보냄/2 상담 중/3 계약/4 성사 안 됨,"won":계약 금액(부가세 뺀 원),"c":계약한 날}],"loc":{"경기도 가평군":[0 준비됨/1 보냄/2 답 받음/3 계약, 날짜]}}
+열쇠와 푼 내용은 이 저장소에 올리지 않는다. day.json = {"day":{d,sum,ch,run,ideas,note,next},"home":{코드:{v,u,f,s,d,span}},"orders":{코드:[주문 수, 매출 원]},"b2b":[{"id":접수번호,"d":신청한 날,"seg":0~5,"pk":0~35(31~35 는 자치단체 100·200·300·400·500종),"st":0 신청/1 제안서 보냄/2 상담 중/3 계약/4 성사 안 됨,"won":계약 금액(부가세 뺀 원),"c":계약한 날}],"loc":{"경기도 가평군":[0 준비됨/1 보냄/2 답 받음/3 계약, 날짜]}}
   python3 tower.py split 통합mk.json 타워mk.json 번호   통합 기록에서 그 타워 몫과 전체 합계를 옮긴다"""
 import sys,os,re,json,gzip,base64,secrets
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -34,7 +34,7 @@ def add(mk,x):
     if bad:err.append(f'orders: 홈 코드나 숫자 {bad[:5]}')
     if sum(v[0] for v in H.values())!=D['sum']['orders'] or sum(v[1] for v in H.values())!=D['sum']['sales']:err.append('orders: 홈마다 더한 값이 sum.orders, sum.sales 와 다름(어느 홈인지 모르는 주문은 H06-023(지팍스 첫 화면)에 넣는다)')
     if [k for k in x.get('home',{}) if not CODE.match(k)]:err.append('home: 홈 코드')
-    B=x.get('b2b',[]);bad=[r.get('id') for r in B if set(r)-{'id','d','seg','pk','st','won','c'} or not re.fullmatch(r'B\d{6}-\d{4}-[A-Z0-9]{1,3}',str(r.get('id'))) or r.get('seg') not in range(6) or r.get('pk') not in range(34) or r.get('st') not in range(5) or not re.fullmatch(r'\d{4}-\d\d-\d\d',str(r.get('d'))) or (r.get('won') or 0)<0 or r['st']==3 and not(r.get('won') and r.get('c'))]
+    B=x.get('b2b',[]);bad=[r.get('id') for r in B if set(r)-{'id','d','seg','pk','st','won','c'} or not re.fullmatch(r'B\d{6}-\d{4}-[A-Z0-9]{1,3}',str(r.get('id'))) or r.get('seg') not in range(6) or r.get('pk') not in range(36) or r.get('st') not in range(5) or not re.fullmatch(r'\d{4}-\d\d-\d\d',str(r.get('d'))) or (r.get('won') or 0)<0 or r['st']==3 and not(r.get('won') and r.get('c'))]
     if bad:err.append(f'b2b: 접수번호·구분·묶음·단계·계약 금액 {bad[:5]} (기관 이름과 연락처는 넣지 않는다)')
     N1={' '.join(q for q in y[:2] if q):y for y in mk.get('loc',[])};bad=[k for k,v in x.get('loc',{}).items() if k not in N1 or len(v)!=2 or v[0] not in range(4) or not re.fullmatch(r'\d{4}-\d\d-\d\d',str(v[1]))]
     if bad:err.append(f'loc: 자치단체 이름, 단계, 날짜 {bad[:5]}')
