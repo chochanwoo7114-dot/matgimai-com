@@ -267,7 +267,53 @@ def apply_lite(s, url_fallback, is_reserve=False, acc=None):
         pass
     return maintain(s)
 
+def sitemap_lastmod(repo):
+    """I08·D07 검색 안내 최신화(2026-12-23 협의체): sitemap.xml 의 <lastmod> 가 실제 페이지 수정일(git 기록)보다
+    오래됐으면 그 날짜로 앞당긴다. 날짜를 뒤로 돌리거나 지어내지 않는다. 기록이 얕으면(--depth 1) 30일치만 더 받는다.
+    여러 번 실행해도 결과가 같다. 바뀌면 True."""
+    import subprocess, datetime
+    sm = os.path.join(repo, 'sitemap.xml')
+    if not os.path.exists(sm):
+        return False
+    if os.path.exists(os.path.join(repo, '.git', 'shallow')):
+        since = (datetime.date.today() - datetime.timedelta(days=30)).isoformat()
+        subprocess.run(['git', '-C', repo, 'fetch', '-q', '--shallow-since=' + since], check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    def local(url):
+        path = re.sub(r'^https?://[^/]+', '', url).lstrip('/')
+        segs = path.split('/')
+        for k in range(len(segs)):  # 저장소 이름이 주소 앞에 붙는 경우(예: /gip-reserve/)도 찾음
+            p = '/'.join(segs[k:])
+            for c in ([p] if p.endswith('.html') else [p.rstrip('/') + '/index.html' if p else 'index.html', p + '.html']):
+                c = c.lstrip('/')
+                if c and os.path.isfile(os.path.join(repo, c)):
+                    return c
+        return None
+    def gdate(f):
+        r = subprocess.run(['git', '-C', repo, 'log', '-1', '--format=%cs', '--', f], capture_output=True, text=True)
+        return r.stdout.strip()
+    s = open(sm, encoding='utf-8').read()
+    shallow_floor = ''
+    if os.path.exists(os.path.join(repo, '.git', 'shallow')):
+        r = subprocess.run(['git', '-C', repo, 'log', '--reverse', '--format=%cs'], capture_output=True, text=True)
+        shallow_floor = (r.stdout.split() or [''])[0]  # 받은 기록의 가장 오래된 날짜: 이 날 수정으로 보이면 확신할 수 없어 건너뜀
+    def rep(m):
+        loc, old = m.group(2), m.group(4)
+        f = local(loc)
+        if not f: return m.group(0)
+        d = gdate(f)
+        if not re.match(r'\d{4}-\d{2}-\d{2}$', d or '') or d == shallow_floor or d <= old[:10]:
+            return m.group(0)
+        return m.group(1) + m.group(2) + m.group(3) + d + m.group(5)
+    out = re.sub(r'(<loc>)([^<]+)(</loc>\s*<lastmod>)([^<]+)(</lastmod>)', rep, s)
+    if out != s:
+        open(sm, 'w', encoding='utf-8').write(out)
+        return True
+    return False
+
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == '--sitemap':
+        print('sitemap', sys.argv[2], sitemap_lastmod(sys.argv[2])); sys.exit(0)
     src, dst, url = sys.argv[1], sys.argv[2], sys.argv[3]
     res = len(sys.argv) > 4 and sys.argv[4] == 'reserve'
     acc = sys.argv[5] if len(sys.argv) > 5 else None

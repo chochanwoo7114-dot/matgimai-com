@@ -173,6 +173,14 @@ def main():
                     out = apply_lite(raw, s['url'], s['id'] == 'reserve')
                 if out != raw:
                     open(f, 'w', encoding='utf-8').write(out); changed.append(f)
+        try:  # 사이트맵 lastmod 를 실제 수정일로 앞당김(2026-12-23 협의체, 여러 번 실행해도 같음)
+            from lite import sitemap_lastmod
+            for repo in sorted({s['repo'] for s in SI if s['repo']}):
+                d = os.path.join(a.work, repo)
+                if os.path.isdir(d) and sitemap_lastmod(d):
+                    changed.append(os.path.join(d, 'sitemap.xml'))
+        except Exception:
+            pass
     today = datetime.date.today().isoformat()
     result = {'date': today, 'sites': {}}
     for s in SI:
