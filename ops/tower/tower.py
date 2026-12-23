@@ -2,14 +2,24 @@
   python3 tower.py open  tower.json out.json     잠긴 파일을 푼다
   python3 tower.py seal  in.json    tower.json   잠근다
   python3 tower.py add   mk.json    day.json     하루 기록을 더하고 mk.json 을 다시 잠근다
-열쇠와 푼 내용은 이 저장소에 올리지 않는다. day.json = {"day":{d,sum,ch,run,ideas,note,next},"home":{코드:{v,u,f,s,d,span}}}"""
-import sys,os,json,gzip,base64,secrets
+열쇠와 푼 내용은 이 저장소에 올리지 않는다. day.json = {"day":{d,sum,ch,run,ideas,note,next},"home":{코드:{v,u,f,s,d,span}},"orders":{코드:[주문 수, 매출 원]}}
+  python3 tower.py split 통합mk.json 타워mk.json 번호   통합 기록에서 그 타워 몫과 전체 합계를 옮긴다"""
+import sys,os,re,json,gzip,base64,secrets
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 b=lambda x:base64.b64encode(x).decode()
 def key():return base64.b64decode(os.environ['TOWER_KEY'])
 def seal(o):
     iv=secrets.token_bytes(12);return {'v':1,'iv':b(iv),'ct':b(AESGCM(key()).encrypt(iv,gzip.compress(json.dumps(o,ensure_ascii=False,separators=(',',':')).encode(),9),None))}
 def unseal(d):return json.loads(gzip.decompress(AESGCM(key()).decrypt(base64.b64decode(d['iv']),base64.b64decode(d['ct']),None)))
+CODE=re.compile(r'H(0[1-9]|[1-4]\d|50)-(00[1-9]|0[1-9]\d|100)$')
+def part(mk,p):
+    """타워 p(0~4) 에 넣을 방문·주문·매출. 다섯 타워 합계(tot)는 모두에게 준다. tot = [하루 주문, 하루 매출, 누적 주문, 누적 매출]"""
+    of=lambda k:(int(k[1:3])-1)//10;sd=mk.get('sd',[]);tot=[[0]*4 for _ in range(5)]
+    for n,D in enumerate(sd):
+        for k,(o,w) in D['h'].items():
+            t=tot[of(k)];t[2]+=o;t[3]+=w
+            if n==len(sd)-1:t[0]+=o;t[1]+=w
+    return {'home':{k:v for k,v in mk['home'].items() if of(k)==p},'sd':[{'d':D['d'],'h':{k:v for k,v in D['h'].items() if of(k)==p}} for D in sd],'tot':tot,'last':mk['days'][-1]['d'] if mk['days'] else ''}
 def add(mk,x):
     D=x['day'];N=len(mk['team']);err=[]
     for k in('span','views','users','kr','search','social','posts','reach','react','orders','sales'):
@@ -20,9 +30,16 @@ def add(mk,x):
     if sum(r[2] in(1,2) for r in D['ideas'])>12:err.append('ideas: 승인은 12개까지')
     old={r[1] for d in mk['days'][-14:] if d['d']!=D['d'] for r in d['ideas']};dup=[r[0] for r in D['ideas'] if r[1] in old]
     if dup:err.append(f'ideas: 지난 14일과 같은 아이디어 {dup}')
+    H=x.get('orders',{});bad=[k for k,v in H.items() if not CODE.match(k) or len(v)!=2 or min(v)<0]
+    if bad:err.append(f'orders: 홈 코드나 숫자 {bad[:5]}')
+    if sum(v[0] for v in H.values())!=D['sum']['orders'] or sum(v[1] for v in H.values())!=D['sum']['sales']:err.append('orders: 홈마다 더한 값이 sum.orders, sum.sales 와 다름(어느 홈인지 모르는 주문은 H06-023(지팍스 첫 화면)에 넣는다)')
+    if [k for k in x.get('home',{}) if not CODE.match(k)]:err.append('home: 홈 코드')
     if err:raise SystemExit('고칠 것: '+', '.join(err))
-    mk['days']=sorted([d for d in mk['days'] if d['d']!=D['d']]+[D],key=lambda d:d['d'])[-400:];mk['home'].update(x.get('home',{}));return mk
+    mk['days']=sorted([d for d in mk['days'] if d['d']!=D['d']]+[D],key=lambda d:d['d'])[-400:];mk['home'].update(x.get('home',{}))
+    mk['sd']=sorted([d for d in mk.get('sd',[]) if d['d']!=D['d']]+[{'d':D['d'],'h':H}],key=lambda d:d['d'])[-400:];return mk
 if __name__=='__main__':
+    if sys.argv[1]=='split':   # python3 tower.py split 통합mk.json 타워mk.json 1~5   (TOWER_KEY=통합 열쇠, TOWER_KEY2=그 타워 열쇠)
+        a,c,n=sys.argv[2:5];M=unseal(json.load(open(a,encoding='utf8')));os.environ['TOWER_KEY']=os.environ['TOWER_KEY2'];X=unseal(json.load(open(c,encoding='utf8')));X.update(part(M,int(n)-1));json.dump(seal(X),open(c,'w',encoding='utf8'),separators=(',',':'));print('타워',n,'홈',len(X['home']),'날',len(X['sd']));raise SystemExit
     m,i,o=sys.argv[1:4];d=json.load(open(i,encoding='utf8'))
     if m=='add':
         r=add(unseal(d),json.load(open(o,encoding='utf8')));json.dump(seal(r),open(i,'w',encoding='utf8'),separators=(',',':'));print('기록한 날',len(r['days']));raise SystemExit

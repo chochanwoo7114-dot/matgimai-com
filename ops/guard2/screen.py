@@ -44,7 +44,7 @@ q=A('input:not([type=checkbox]):not([type=radio])').find(i=>/주민(등록)?번�
 F(84,/국회일보사|지팍스|GIPAX|GIP/.test(tx));F(85,/02-783-3114/.test(tx+hr.join(' '))||/tel:027833114|tel:\+8227833114/.test(hr.join(' ')));
 o.links=[...new Set(LK.map(a=>String(a.href?.baseVal??a.href).split('#')[0]).filter(h=>/^https:\/\/(www\.)?(gipax\.kr|baroapp\.kr|matgimai\.com)\//.test(h)))];o.og=m('og:image');o.T=T;o.mf=document.querySelector('link[rel~=manifest]')?.href||'';o.tc=m('theme-color');o.rb=m('robots')+m('googlebot');o.ld=A('script[type="application/ld+json"]').map(s=>s.textContent);o.tx=tx.slice(0,60000);o.anim=document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations==Infinity).length;return o}'''
 OVER='()=>document.documentElement.scrollWidth-innerWidth'
-HYPE=re.compile(r'업계 최초|국내 최초|세계 최초|국내 최고|업계 최고|세계 최고|국내 유일|업계 유일|(?:업계|국내|판매) ?1위|무조건 (?:성공|승인|합격)|100% (?:보장|성공|승인|환급|합격)|(?:합격|승인|수익|성공)(?:을|률)? ?보장(?!하지|되지|은 없|이 아)')
+HYPE=re.compile(r'업계 최초|국내 최초|세계 최초|국내 최고|업계 최고|세계 최고|국내 유일|업계 유일|(?:업계|국내|판매) ?1위|무조건 (?:성공|승인|합격)|100% (?:보장|성공|승인|환급|합격)|(?:합격|승인|수익|성공)(?:을|률)? ?보장(?!하지|되지|은 없|이 아|·투자 권유 같은|’|을 (?:약속|말)하지| ?(?:금지|아님|없))')
 INV=re.compile(r'지금 (?:사세요|매수)|매수하세요|추천 ?종목|종목 추천|몰빵');PRO=re.compile(r'수익(?:을)? ?보장(?!하지|은 없|이 아|되지|을 하지|,|·| 금지)|원금 ?보장(?!하지|되지|은 없|이 아|되는|형)')
 LOG=re.compile(r'무엇이 바뀌었나|전수 점검 결과|시험 실행 결과|보완점과 조치|업그레이드 내역');OLD=re.compile(r'버그 지킴이|헬로이어|HELLAWYER|말바꿈|무료 미끼|투자금융신문 홈');HOLD=re.compile(r'lifesignal|fingame')
 KEY=re.compile(r'sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{30,}|live_sk_\w+|test_sk_\w+|xox[bp]-\w+|-----BEGIN|password\s*[:=]\s*["\'][^"\']{4,}')
@@ -127,7 +127,8 @@ async def one(ctx,u):
         await p.goto(u,wait_until='load',timeout=20000);await p.wait_for_timeout(150);tx2=await p.evaluate("()=>document.body.innerText.length");F(50,len(err)==e6 and tx2>min(100,len(tx)*.5),err[-1:] or tx2)
         R['T']=T
         for k in SEEN.get(u.split('/',3)[-1],()):R.pop(k,None)
-    except Exception as e:R[1]='검사 멈춤 '+str(e)[:120]
+    except Exception as e:
+        if not re.search('interrupted by|go_back|Timeout',str(e)):R[1]='검사 멈춤 '+str(e)[:120]
     await p.close();return R
 async def main(us,out):
     res={};q=asyncio.Queue();[q.put_nowait(u) for u in us]
