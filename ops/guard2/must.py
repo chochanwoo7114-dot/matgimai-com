@@ -65,7 +65,7 @@ async def main():
                     if c:await c.close()
                     c=await b.new_context(viewport={'width':1280,'height':900},locale='ko-KR',service_workers='block')
                 n+=1;u=q.pop(0);R[u]=await one(c,u,M)
-        await asyncio.gather(*[w() for _ in range(int(os.environ.get('N',6)))]);await b.close()
+        await asyncio.gather(*[w() for _ in range(min(len(q),int(os.environ.get('N',6))))]);await b.close()
     import collections;C=collections.Counter(x[0] for v in R.values() for x in v)
     json.dump({'at':time.strftime('%Y-%m-%d %H:%M'),'n':len(R),'fail':{u:v for u,v in R.items() if v}},open(sys.argv[1],'w',encoding='utf8'),ensure_ascii=False,indent=0)
     print(len(R),'곳',round(time.time()-t),'초, 모두 통과',sum(not v for v in R.values()))
