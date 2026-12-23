@@ -11,6 +11,7 @@ def _famn():
         return line.count('["https://')
     except Exception: return 24
 # 2026-12-20: 12-19 대표 지시로 하단 패밀리 상자(#gip-fambanner) 삭제 → 남은 오른쪽 세로 배너(#gbr) 칸 수로 판정(오탐 정리)
+# 2026-12-24: 12-23 공통 보정(base100)이 멈춘 홈(삶의 신호)으로 가는 링크를 다른 홈에서 지움 → 레일은 FAMN-1 칸이 정상(오탐 정리)
 FAMN=_famn()  # 모멘텀(성장) 안내 칸은 패밀리 칸 수에서 제외
 REPOS=["globalinvestpartner-com","intelcore-kr","bizauto-co-kr","policyfund-co-kr","bojo24","kidsmoneyai-kr","newsengineai-com","matgimai-com","baroapp-kr","fingame-kr","gipax-kr","gipguard-kr","gip-reserve"]
 port={r:8930+i for i,r in enumerate(REPOS)}
@@ -85,7 +86,7 @@ def main():
             R[20]=not miss
             R[21]=len(m['fam'])>=24
             R[22]=not m['http']
-            R[23]=m['gmh']; R[24]=m['fb'] in (24,FAMN); R[25]=m['g2c']>=2; R[26]=m['csd']
+            R[23]=m['gmh']; R[24]=m['fb'] in (24,FAMN,FAMN-1); R[25]=m['g2c']>=2; R[26]=m['csd']
             R[27]=not m['sup']; R[28]=(key not in FIN) or m['disc']; R[29]=m['op']
             rb=os.path.join(repo,'robots.txt'); sm=os.path.join(repo,'sitemap.xml')
             loc=CANON[key].rstrip('/')
