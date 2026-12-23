@@ -20,12 +20,16 @@ function doGet() { return out_({ ok: true }); }
 function doPost(e) {
   try {
     var raw = e && e.postData && e.postData.contents || '';
-    if (!raw || raw.length > MAX * 3) return out_({ success: false, message: '내용이 너무 깁니다.' });
+    var big = raw.length > MAX * 3;
+    if (!raw || raw.length > 15e6 || (big && raw.indexOf('"_files":[') < 0)) return out_({ success: false, message: '내용이 너무 깁니다.' });
     var d = JSON.parse(raw);
     if (!d || typeof d !== 'object' || Array.isArray(d)) return out_({ success: false });
     if (d._honey) return out_({ success: true });
     var body = Object.keys(d).slice(0, 40).filter(function (k) { return k.charAt(0) !== '_'; })
       .map(function (k) { return txt_(k, 60) + ': ' + txt_(typeof d[k] === 'object' ? JSON.stringify(d[k]) : d[k], 3000); }).join('\n').slice(0, MAX);
+    var files = files_(d._files);
+    if (files === null) return out_({ success: false, message: '받을 수 없는 파일입니다. PDF, 한글, 워드, 사진 파일로 보내 주세요.' });
+    if (big && !files.length) return out_({ success: false, message: '내용이 너무 깁니다.' });
     if (body.length < 5) return out_({ success: false, message: '내용이 비어 있습니다.' });
     var c = CacheService.getScriptCache(), key = 'm' + Math.floor(Date.now() / 60000), n = Number(c.get(key) || 0);
     if (n >= PER_MIN) return out_({ success: false, message: '잠시 뒤 다시 보내 주세요.' });
@@ -40,13 +44,34 @@ function doPost(e) {
       s.appendRow([Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss'), id, title, who, tel, body, pick_(d, ['접수 페이지', '접수한 홈', 'page']), '새 접수', ''].map(function (v) { return cell_(String(v)); }));
       clean_(s);
     } finally { lock.releaseLock(); }
+    var mailed = false;
     try {
       var o = { name: 'GIP 상담 접수' }, m = tel.match(/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/);
       if (m) o.replyTo = m[0];
-      if (MailApp.getRemainingDailyQuota() > 0) MailApp.sendEmail('chochanwoo7114@gmail.com', title, body, o);
+      if (files.length) o.attachments = files;
+      if (MailApp.getRemainingDailyQuota() > 0) { MailApp.sendEmail('chochanwoo7114@gmail.com', title, body, o); mailed = true; }
     } catch (x) { console.error('메일 실패'); }
-    return out_({ success: true, id: id });
+    if (files.length && !mailed) return out_({ success: false, message: '서류를 보내지 못했습니다.' });
+    return out_({ success: true, id: id, files: files.length });
   } catch (x) { console.error(String(x && x.message)); return out_({ success: false, message: '접수하지 못했습니다.' }); }
+}
+
+/* 지역 본부장 서류: 정해진 형식 4개까지만 메일에 붙입니다. 파일 머리글이 형식과 다르면 받지 않습니다. */
+function files_(a) {
+  if (a == null) return [];
+  if (!Array.isArray(a) || a.length > 4) return null;
+  var T = { pdf: ['application/pdf', '25504446'], jpg: ['image/jpeg', 'ffd8ff'], jpeg: ['image/jpeg', 'ffd8ff'], png: ['image/png', '89504e47'],
+    hwp: ['application/x-hwp', 'd0cf11e0'], hwpx: ['application/hwp+zip', '504b0304'], docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', '504b0304'] }, r = [], sum = 0;
+  for (var i = 0; i < a.length; i++) {
+    var f = a[i] || {}, n = txt_(f.name, 90).replace(/[\\\/:*?"<>|\r\n]/g, '_'), t = T[(n.split('.').pop() || '').toLowerCase()];
+    if (!t) return null;
+    var b; try { b = Utilities.base64Decode(String(f.b64 || '')); } catch (x) { return null; }
+    var h = b.slice(0, 4).map(function (v) { return ('0' + (v & 255).toString(16)).slice(-2); }).join('');
+    sum += b.length;
+    if (h.indexOf(t[1]) !== 0 || sum > 10.5e6) return null;
+    r.push(Utilities.newBlob(b, t[0], n));
+  }
+  return r;
 }
 
 /* 끝난 날을 적고 1년이 지난 줄은 지웁니다. */
