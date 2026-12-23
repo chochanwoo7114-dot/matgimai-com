@@ -1,0 +1,36 @@
+name: 관제 — 멈춘 작업 찾아 다시 돌리기
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gip-control
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 살피고 고치기
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/chochanwoo7114-dot/matgimai-com/main/ops/control/watch.py -o /tmp/watch.py
+          python3 /tmp/watch.py
+      - name: 기록
+        run: |
+          git config user.name GIP-관제; git config user.email news@dailypress.co.kr
+          git add ops/control/status.json
+          git diff --cached --quiet && exit 0
+          python3 - <<'P' || exit 0
+          import json,subprocess,sys
+          a=json.load(open('ops/control/status.json'));
+          try: b=json.loads(subprocess.run(['git','show','HEAD:ops/control/status.json'],capture_output=True,text=True).stdout)
+          except Exception: sys.exit(0)
+          k=lambda x:[(i['file'],i.get('state'),i.get('did')) for i in x['items']]
+          sys.exit(1 if k(a)==k(b) and a['at'][:10]==b['at'][:10] else 0)
+          P
+          git commit -qm "관제 기록 [skip ci]"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
