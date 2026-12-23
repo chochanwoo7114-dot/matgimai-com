@@ -1,0 +1,32 @@
+name: 정상 가동 100 — 날마다 두 번
+on:
+  schedule:
+    - cron: '20 21,9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gip-health
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - name: 저장소 받기
+        run: |
+          mkdir -p base out; for r in gipax-kr baroapp-kr matgimai-com gipguard-kr intelcore-kr globalinvestpartner-com bizauto-co-kr policyfund-co-kr newsengineai-com kidsmoneyai-kr bojo24 ceo100portal-com gip-reserve hellolaw-kr fingame-kr; do git clone -q --depth 1 https://github.com/${{ github.repository_owner }}/$r base/$r || echo "::warning::$r 못 받음"; done
+          sudo apt-get install -yq fonts-noto-cjk >/dev/null; pip install -q playwright pillow && python3 -m playwright install --with-deps chromium >/dev/null
+      - name: 100가지 점검
+        env: {BASE: '${{ github.workspace }}/base', N: '8'}
+        run: cd base/matgimai-com/ops/guard2 && python3 health100.py ${{ github.workspace }}/out
+      - name: 기록
+        env: {GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          cd out; python3 - <<'P'
+          import json
+          j=json.load(open('health.json'));import urllib.request
+          H={'www.gipax.kr':'gipax-kr','gipax.kr':'gipax-kr','baroapp.kr':'baroapp-kr','matgimai.com':'matgimai-com','gipguard.kr':'gipguard-kr','intelcore.kr':'intelcore-kr','globalinvestpartner.com':'globalinvestpartner-com','bizauto.co.kr':'bizauto-co-kr','policyfund.co.kr':'policyfund-co-kr','newsengineai.com':'newsengineai-com','kidsmoneyai.com':'kidsmoneyai-kr','bojo24.co.kr':'bojo24','www.fingame.kr':'fingame-kr','hellolaw.kr':'hellolaw-kr'}
+          s={H.get(u.split('/')[2]) for u,v in j['fail'].items() if '//' in u and any(x[1] in(201,203) for x in v)}-{None}
+          open('rebuild.txt','w').write(''.join(x+'\n' for x in sorted(s)))
+          P
+          mkdir r; cp health.json rebuild.txt r/; cd r; git init -qb health; git add .; git -c user.name=GIP-점검 -c user.email=news@dailypress.co.kr commit -qm "정상 가동 100 기록"; git push -qf https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }} health
