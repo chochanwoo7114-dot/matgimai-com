@@ -1,0 +1,32 @@
+{
+ "at": "2026-12-23 09:45",
+ "repo": "chochanwoo7114-dot/matgimai-com",
+ "items": [
+  {
+   "name": "indexnow",
+   "file": "indexnow.yml",
+   "last": "12/22 17:55",
+   "state": "실패",
+   "why": "로그를 읽지 못함",
+   "who": "자동",
+   "act": "다시 실행",
+   "step": "HTTPError",
+   "did": "다시 실행함"
+  },
+  {
+   "name": "threads-post",
+   "file": "threads-post.yml",
+   "last": "12/23 09:36",
+   "state": "정상"
+  }
+ ],
+ "log": [
+  {
+   "at": "2026-12-23 09:45",
+   "name": "indexnow",
+   "state": "실패",
+   "why": "로그를 읽지 못함",
+   "did": "다시 실행함"
+  }
+ ]
+}
