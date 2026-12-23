@@ -1,6 +1,7 @@
-"""여러 채널 예약 게시 — GitHub Actions에서 하루 2번(오전·저녁 8시 KST) 실행.
+"""여러 채널 예약 게시 — GitHub Actions 가 낮 동안 30분마다 실행. 때가 된 글을 한 번에 1개만 올림.
 
-- queue.json 에서 오늘 날짜·시간대(am/pm)에 맞는 글 1개를 찾아 채널마다 올림.
+- queue.json 에서 예정 시각이 된 글을 골라 채널마다 올리고 ledger.json(송출 장부)에 결과를 남김.
+- 장부에 있는 글은 다시 올리지 않음. 예정보다 5시간 넘게 늦은 글은 올리지 않고 '시간 지남'으로 남김.
 - 채널: 스레드(THREADS_TOKEN), 텔레그램(TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT),
   페이스북 페이지(FB_PAGE_ID + FB_PAGE_TOKEN). 열쇠가 없는 채널은 건너뜀.
 - 열쇠는 GitHub 비밀 보관함에서만 읽음(파일에 적지 않음). 한 채널이 실패해도 나머지는 올림.
@@ -38,26 +39,49 @@ def why(e):
 
 
 def with_utm(text, source):
+    """주소에 유입 표시를 붙임. #위치는 주소 맨 뒤에 그대로 둠(붙이는 자리를 잘못 잡으면 그 화면으로 안 감)."""
     def add(m):
         u = m.group(0)
-        return u + ("&" if "?" in u else "?") + f"utm_source={source}&utm_medium=social"
-    return re.sub(r"https?://(?!thedailymoney)[^\s]+", add, text)
+        if "utm_source=" in u:
+            return u
+        base, _, frag = u.partition("#")
+        base += ("&" if "?" in base else "?") + f"utm_source={source}&utm_medium=social"
+        return base + ("#" + frag if frag else "")
+    return re.sub(r"https?://(?!(?:www\.)?thedailymoney)[^\s]+", add, text)
+
+
+def fit(text, n):
+    """글자 수 한도에 맞춤 — 해시태그 줄부터 빼고, 그래도 길면 올리지 않음."""
+    if len(text) <= n:
+        return text
+    t = "\n".join(l for l in text.split("\n") if not l.strip().startswith("#"))
+    if len(t) > n:
+        raise ValueError(f"{n}자 초과")
+    return t
 
 
 # ---- 채널별 ----
-def threads(text):
+def threads(text, media=()):
     tok = env("THREADS_TOKEN")
     if not tok:
         return "열쇠 없음 — 건너뜀"
     api = "https://graph.threads.net/v1.0"
     if DRY:
         return "연결 확인: " + str(get(f"{api}/me", {"fields": "username", "access_token": tok}).get("username"))
-    made = post(f"{api}/me/threads", {"media_type": "TEXT", "text": with_utm(text, "threads"), "access_token": tok})
+    body = fit(with_utm(text, "threads"), 500)
+    if len(media) > 1:
+        kids = [post(f"{api}/me/threads", {"media_type": "IMAGE", "image_url": u, "is_carousel_item": "true", "access_token": tok})["id"] for u in media[:10]]
+        time.sleep(15)
+        made = post(f"{api}/me/threads", {"media_type": "CAROUSEL", "children": ",".join(kids), "text": body, "access_token": tok})
+    elif media:
+        made = post(f"{api}/me/threads", {"media_type": "IMAGE", "image_url": media[0], "text": body, "access_token": tok})
+    else:
+        made = post(f"{api}/me/threads", {"media_type": "TEXT", "text": body, "access_token": tok})
     time.sleep(15)
     return "게시 " + str(post(f"{api}/me/threads_publish", {"creation_id": made["id"], "access_token": tok}).get("id"))
 
 
-def telegram(text):
+def telegram(text, media=()):
     raw, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT")
     m = re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", raw)  # 붙여넣기 때 섞인 글자·줄바꿈 제거
     tok = m.group(0) if m else ""
@@ -73,7 +97,7 @@ def telegram(text):
     return "게시 " + str(r.get("result", {}).get("message_id"))
 
 
-def facebook(text):
+def facebook(text, media=()):
     """FB_USER_TOKEN(사용자 장기 열쇠)으로 페이지 열쇠를 그때그때 받아 게시. FB_PAGE_TOKEN이 있으면 그것을 씀."""
     api = "https://graph.facebook.com/v25.0"
     page, tok = env("FB_PAGE_ID"), env("FB_PAGE_TOKEN")
@@ -91,7 +115,9 @@ def facebook(text):
         return "열쇠 없음 — 건너뜀"
     if DRY:
         return "연결 확인: " + str(get(f"{api}/{page}", {"fields": "name", "access_token": tok}).get("name"))
-    body = with_utm(text, "facebook") + "\n팔로우하시면 「조찬우의 직설」을 매일 받아 보실 수 있습니다"
+    body = with_utm(text, "facebook")
+    if "팔로우하시면" not in body:
+        body += "\n팔로우하시면 「조찬우의 직설」을 매일 받아 보실 수 있습니다"
     return "게시 " + str(post(f"{api}/{page}/feed", {"message": body, "access_token": tok}).get("id"))
 
 
@@ -115,8 +141,8 @@ def _fb_page():
     return p["id"], p["access_token"], (p.get("instagram_business_account") or {}).get("id")
 
 
-def instagram(text, card=""):
-    """인스타그램(프로페셔널 계정, 페이스북 페이지에 연결) — 카드 이미지 + 캡션."""
+def instagram(text, media=()):
+    """인스타그램(프로페셔널 계정, 페이스북 페이지에 연결) — 카드 이미지 1장 또는 여러 장 + 캡션."""
     info = _fb_page()
     if not info:
         return "열쇠 없음 — 건너뜀"
@@ -126,51 +152,101 @@ def instagram(text, card=""):
     api = "https://graph.facebook.com/v25.0"
     if DRY:
         return "연결 확인: " + str(get(f"{api}/{ig}", {"fields": "username", "access_token": tok}).get("username"))
-    if not card:
+    if not media:
         return "카드 이미지 없음 — 건너뜀"
+
+    def ready(cid):
+        for _ in range(12):  # 이미지 처리 대기(최대 약 1분)
+            time.sleep(5)
+            if get(f"{api}/{cid}", {"fields": "status_code", "access_token": tok}).get("status_code") == "FINISHED":
+                return
     cap = with_utm(text, "instagram").replace("https://", "")  # 캡션 링크는 눌리지 않으므로 주소만 표시
-    made = post(f"{api}/{ig}/media", {"image_url": card, "caption": cap, "access_token": tok})
-    for _ in range(12):  # 이미지 처리 대기(최대 약 1분)
-        time.sleep(5)
-        if get(f"{api}/{made['id']}", {"fields": "status_code", "access_token": tok}).get("status_code") == "FINISHED":
-            break
+    if len(media) > 1:
+        kids = [post(f"{api}/{ig}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})["id"] for u in media[:10]]
+        for k in kids:
+            ready(k)
+        made = post(f"{api}/{ig}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": cap, "access_token": tok})
+    else:
+        made = post(f"{api}/{ig}/media", {"image_url": media[0], "caption": cap, "access_token": tok})
+    ready(made["id"])
     return "게시 " + str(post(f"{api}/{ig}/media_publish", {"creation_id": made["id"], "access_token": tok}).get("id"))
 
 
 CHANNELS = [("스레드", threads), ("텔레그램", telegram), ("페이스북", facebook), ("인스타그램", instagram)]
 CARD_BASE = "https://matgimai.com/cards/"
+SLOT_AT = {"am": "08:00", "pm": "20:00"}
+LATE_H = 5        # 예정보다 이만큼 늦으면 올리지 않고 '시간 지남'으로 기록
+GAP_MIN = 50      # 글 사이 최소 간격
+OPEN, CLOSE = 7, 22  # 이 시간대에만 올림(KST)
+HERE = os.path.dirname(os.path.abspath(__file__))
+LEDGER = os.path.join(HERE, "ledger.json")
+
+
+def item_id(q):
+    return q.get("id") or f"{q['date']}-{q['slot']}"
+
+
+def due_at(q):
+    return datetime.strptime(f"{q['date']} {q.get('at') or SLOT_AT[q['slot']]}", "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+
+
+def pick(queue, ledger, now):
+    """지금 올릴 글 1개. 장부에 있는 글은 다시 올리지 않으므로 실행이 겹치거나 늦어도 두 번 나가지 않음."""
+    late = [q for q in queue if item_id(q) not in ledger and due_at(q) + timedelta(hours=LATE_H) < now]
+    ready = sorted((q for q in queue if item_id(q) not in ledger and due_at(q) <= now <= due_at(q) + timedelta(hours=LATE_H)), key=due_at)
+    if not OPEN <= now.hour < CLOSE:
+        return late, None, "쉬는 시간(밤)"
+    last = max((v["at"] for v in ledger.values() if v.get("status") == "게시"), default="")
+    if last and now - datetime.strptime(last, "%Y-%m-%d %H:%M").replace(tzinfo=KST) < timedelta(minutes=GAP_MIN):
+        return late, None, "앞 글과 간격 부족"
+    return late, (ready[0] if ready else None), "" if ready else "올릴 글 없음"
 
 
 def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    queue = json.load(open(os.path.join(here, "queue.json"), encoding="utf-8"))
+    queue = json.load(open(os.path.join(HERE, "queue.json"), encoding="utf-8"))
+    try:
+        ledger = json.load(open(LEDGER, encoding="utf-8"))
+    except FileNotFoundError:
+        ledger = {}
     now = datetime.now(KST)
-    slot = env("SLOT") or ("am" if now.hour < 14 else "pm")
-    day = env("DAY") or now.strftime("%Y-%m-%d")
-    items = [q for q in queue if q["date"] == day and q["slot"] == slot]
-    if not items:
-        print(f"{day} {slot}: 올릴 글 없음")
-        if not DRY:
-            return 0
-        text = queue[0]["text"]
-    else:
-        text = items[0]["text"]
-    if len(text) > 500:
-        print("500자 초과 — 올리지 않음")
-        return 1
     if DRY:
-        print(f"[미리보기] {day} {slot}\n{text}\n")
+        for name, fn in CHANNELS:
+            try:
+                print(f"{name}: {fn('연결 확인', [])}")
+            except Exception as e:
+                print(f"{name}: 실패 {why(e) if isinstance(e, urllib.error.HTTPError) else type(e).__name__}")
+        return 0
+    late, q, note = pick(queue, ledger, now)
+    for x in late:
+        ledger[item_id(x)] = {"at": now.strftime("%Y-%m-%d %H:%M"), "due": due_at(x).strftime("%Y-%m-%d %H:%M"), "src": x.get("src", "글 대기열"), "status": "시간 지남"}
     failed = 0
-    card = f"{CARD_BASE}{day}-{slot}.png" if items else ""
-    for name, fn in CHANNELS:
-        try:
-            print(f"{name}: {fn(text, card) if fn is instagram else fn(text)}")
-        except urllib.error.HTTPError as e:
-            failed += 1
-            print(f"{name}: 실패 {why(e)}")
-        except Exception as e:  # 네트워크 등
-            failed += 1
-            print(f"{name}: 실패 {type(e).__name__} {e if isinstance(e, ValueError) else ''}")
+    if q:
+        media = q.get("media")
+        if media is None:
+            media = [f"{CARD_BASE}{q['date']}-{q['slot']}.png"] if q.get("slot") else []
+        res = {}
+        print(f"[{item_id(q)}] {q['text'].splitlines()[0]}")
+        for name, fn in CHANNELS:
+            try:
+                res[name] = fn(q["text"], media)
+            except urllib.error.HTTPError as e:
+                res[name] = "실패 " + why(e)
+            except Exception as e:  # 네트워크 등
+                res[name] = f"실패 {type(e).__name__} {e if isinstance(e, ValueError) else ''}".strip()
+            print(f"{name}: {res[name]}")
+        failed = sum(v.startswith("실패") for v in res.values())
+        ok = any(v.startswith("게시") for v in res.values())
+        # 한 곳이라도 올라갔으면 다시 올리지 않음(중복 방지). 모두 실패면 3번까지 다시 시도.
+        tries = ledger.get("_try", {}).get(item_id(q), 0) + 1
+        if ok or tries >= 3:
+            ledger[item_id(q)] = {"at": now.strftime("%Y-%m-%d %H:%M"), "due": due_at(q).strftime("%Y-%m-%d %H:%M"), "src": q.get("src", "글 대기열"),
+                                  "head": q["text"].splitlines()[0][:60], "status": "게시" if ok else "실패", "res": res}
+            ledger.get("_try", {}).pop(item_id(q), None)
+        else:
+            ledger.setdefault("_try", {"status": ""})[item_id(q)] = tries
+    else:
+        print(note)
+    json.dump(ledger, open(LEDGER, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 1 if failed else 0
 
 

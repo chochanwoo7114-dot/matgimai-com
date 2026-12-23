@@ -35,7 +35,8 @@ def wrap(draw, text, f, width):
 
 def split(text):
     body = [l for l in text.split("\n") if l.strip()]
-    body = [l for l in body if not l.startswith("더 자세한 기사는") and not l.startswith("http")]
+    body = [re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]", "", l).strip() for l in body]  # 글꼴에 없는 그림 글자 제거
+    body = [l for l in body if l and not l.startswith("더 자세한 기사는") and "http" not in l and not l.startswith(("(광고", "※", "팔로우하시면"))]
     tag = next((l for l in body if l.startswith("#")), "")
     body = [l for l in body if not l.startswith("#")]
     return body[0], body[1:3], tag
@@ -77,6 +78,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     queue = json.load(open(os.path.join(HERE, "queue.json"), encoding="utf-8"))
     for q in queue:
+        if not q.get("slot"):
+            continue
         p = os.path.join(OUT, f"{q['date']}-{q['slot']}.png")
         card(q, p)
         print("만듦", os.path.relpath(p, os.path.join(HERE, "..", "..")))
