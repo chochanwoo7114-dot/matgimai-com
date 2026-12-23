@@ -19,11 +19,23 @@ WHY = [  # (로그에서 찾을 말, 이유, 누가, 할 일)
  (r"✗|불합격|FAIL|실패", "검사 항목 미통과", "클로드", "걸린 항목 수정")]
 
 
+class NoRedir(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a): return None
+
+
+OP = urllib.request.build_opener(NoRedir)
+
+
 def api(path, method="GET", body=None, raw=False):
     r = urllib.request.Request(path if path.startswith("http") else API + path, method=method, data=json.dumps(body).encode() if body is not None else None,
                                headers={"Authorization": f"Bearer {TOK}", "Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(r, timeout=60) as f:
-        b = f.read()
+    try:
+        with (OP.open(r, timeout=60)) as f:
+            b = f.read()
+    except urllib.error.HTTPError as e:   # 로그는 다른 주소로 넘겨 주는데, 열쇠를 떼고 받아야 함
+        if e.code not in (301, 302, 307): raise
+        with urllib.request.urlopen(e.headers["Location"], timeout=60) as f:
+            b = f.read()
     return b if raw else (json.loads(b) if b else {})
 
 
