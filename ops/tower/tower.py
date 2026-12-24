@@ -3,6 +3,8 @@
   python3 tower.py seal  in.json    tower.json   잠근다
   python3 tower.py add   mk.json    day.json     하루 기록을 더하고 mk.json 을 다시 잠근다
 열쇠와 푼 내용은 이 저장소에 올리지 않는다. day.json = {"day":{d,sum,ch,run,ideas,note,next},"home":{코드:{v,u,f,s,d,span}},"orders":{코드:[주문 수, 매출 원]},"b2b":[{"id":접수번호,"d":신청한 날,"seg":0~5,"pk":0~35(31~35 는 자치단체 100·200·300·400·500종),"st":0 신청/1 제안서 보냄/2 상담 중/3 계약/4 성사 안 됨,"won":계약 금액(부가세 뺀 원),"c":계약한 날}],"loc":{"경기도 가평군":[0 준비됨/1 보냄/2 답 받음/3 계약, 날짜]}}
+  python3 tower.py prop  mk.json    prop.json    제안·계약 기록(deal, day)을 확인하고 mk.json 에 넣는다. prop.json = {"deal":[{"id","s":0~13,"n":기관,"ev":[{"t":0 준비/1 보냄/2 연락 옴/3 답 보냄/4 계약/5 성사 안 됨,"d":날짜,"m":내용,"w":계약 금액}]}],"day":[{"d","h","m"}]}
+  python3 tower.py id    분야번호    기관이름     그 기관의 기록 번호
   python3 tower.py split 통합mk.json 타워mk.json 번호   통합 기록에서 그 타워 몫과 전체 합계를 옮긴다"""
 import sys,os,re,json,gzip,base64,secrets
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -43,7 +45,26 @@ def add(mk,x):
     for k,v in x.get('loc',{}).items():N1[k][3:]=v
     mk['days']=sorted([d for d in mk['days'] if d['d']!=D['d']]+[D],key=lambda d:d['d'])[-400:];mk['home'].update(x.get('home',{}))
     mk['sd']=sorted([d for d in mk.get('sd',[]) if d['d']!=D['d']]+[{'d':D['d'],'h':H}],key=lambda d:d['d'])[-400:];return mk
+def did(s,n):
+    h=2166136261
+    for c in ' '.join(n.split()):h=((h^ord(c))*16777619)&0xffffffff
+    r=''
+    while h:h,k=divmod(h,36);r='0123456789abcdefghijklmnopqrstuvwxyz'[k]+r
+    return f'{s}-{r or 0}'
+def prop(mk,x):
+    err=[];dt=lambda d:re.fullmatch(r'\d{4}-\d\d-\d\d',str(d))
+    for r in x['deal']:
+        if r.get('s') not in range(14) or not r.get('n') or r['id']!=did(r['s'],r['n']) or not r.get('ev'):err.append(str(r.get('n')))
+        for v in r.get('ev',[]):
+            if v.get('t') not in range(6) or not dt(v.get('d')) or v['t']==4 and not v.get('w'):err.append(f"{r.get('n')} {v.get('d')}")
+            if re.search(r'01\d[- .]?\d{3,4}[- .]?\d{4}|[\w.]+@[\w.]+|\d{6}-\d{7}',str(v.get('m',''))):err.append(f"{r.get('n')} 내용에 연락처")
+    if any(not dt(d.get('d')) for d in x.get('day',[])):err.append('day')
+    if err:raise SystemExit('고칠 것: '+', '.join(err[:8]))
+    mk['prop']={'deal':[{k:r[k] for k in('id','s','n','ev')} for r in x['deal']],'day':sorted(x.get('day',[]),key=lambda d:d['d'],reverse=True)[:30]};return mk
 if __name__=='__main__':
+    if sys.argv[1]=='id':print(did(int(sys.argv[2]),sys.argv[3]));raise SystemExit
+    if sys.argv[1]=='prop':
+        M=prop(unseal(json.load(open(sys.argv[2],encoding='utf8'))),json.load(open(sys.argv[3],encoding='utf8')));json.dump(seal(M),open(sys.argv[2],'w',encoding='utf8'),separators=(',',':'));print('기관',len(M['prop']['deal']));raise SystemExit
     if sys.argv[1]=='split':   # python3 tower.py split 통합mk.json 타워mk.json 1~5   (TOWER_KEY=통합 열쇠, TOWER_KEY2=그 타워 열쇠)
         a,c,n=sys.argv[2:5];M=unseal(json.load(open(a,encoding='utf8')));os.environ['TOWER_KEY']=os.environ['TOWER_KEY2'];X=unseal(json.load(open(c,encoding='utf8')));X.update(part(M,int(n)-1));json.dump(seal(X),open(c,'w',encoding='utf8'),separators=(',',':'));print('타워',n,'홈',len(X['home']),'날',len(X['sd']));raise SystemExit
     m,i,o=sys.argv[1:4];d=json.load(open(i,encoding='utf8'))
