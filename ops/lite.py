@@ -189,11 +189,36 @@ def faq_tap44(s):
     h = s.find('</head>')
     return s[:h] + TAP44 + s[h:] if h >= 0 else s
 
+GHOST_AA = '<style id="upg-ghost-aa">.upg-btn.ghost{color:color-mix(in srgb,var(--upg-accent) 78%,#000)}</style>'
+
+def _lum(h):
+    h = h.lstrip('#')
+    if len(h) == 3: h = ''.join(c * 2 for c in h)
+    v = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    v = [c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4 for c in v]
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+
+def ghost_aa(s):
+    """G07 색 대비 4.5:1: 공통 테두리 단추(.upg-btn.ghost)는 대표 색을 글자색으로 쓰는데, 대표 색이 밝으면
+    밝은 바탕(#f8f8f6)에서 대비가 4.5 미만(주식도장 4.42). 그런 페이지에만 글자색을 22% 어둡게(2026-12-25 협의체).
+    대표 색이 충분히 진한 페이지는 글자 하나 바뀌지 않음. 여러 번 실행해도 결과 같음."""
+    m = re.search(r'<style id="upg(?:-lite)?-css">:root\{--upg-accent:(#[0-9A-Fa-f]{3,6});', s)
+    need = False
+    if m and 'upg-btn ghost' in s:
+        need = (_lum("#f8f8f6") + .05) / (_lum(m.group(1)) + .05) < 4.5
+    if GHOST_AA in s:
+        return s if need else s.replace(GHOST_AA, '')
+    if not need:
+        return s
+    h = s.find('</head>')
+    return s[:h] + GHOST_AA + s[h:] if h >= 0 else s
+
 def maintain(s):
     """매일 유지 단계: 제목 순서·FAQ 검색·첫 화면 흔들림."""
     s = fix_gmh_heading(s)
     s = hook_top_fix(s)
     s = faq_tap44(s)
+    s = ghost_aa(s)
     if 'upg-lite' in s:
         s = add_faq_search(s)
     s = early_gap_css(s)

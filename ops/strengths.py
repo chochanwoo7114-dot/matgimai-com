@@ -256,6 +256,12 @@ def _keep_paper(old, new):
     if old and 'var(--gip-paper' in old:
         return re.sub(r'(?<![-\w])(background|color):#fff(?=[;}"])', r'\1:var(--gip-paper,#fbfaf7)', new)
     return new
+def _hide_cta(b):
+    """숨김 상태(hidden)인 추천 단추가 .gst .cta 의 display 규칙 때문에 보이던 문제 방지(2026-12-25, 멱등).
+    hidden 단추가 있는 블록에만 한 줄 규칙을 넣어 다른 페이지는 글자 하나 바뀌지 않음."""
+    if 'class="cta gst-go" hidden' in b and '.gst .cta[hidden]' not in b:
+        b = b.replace('.gst .cta{', '.gst .cta[hidden]{display:none!important}.gst .cta{', 1)
+    return b
 def add_strength(s):
     _m = re.search(r'<!--gip-strength-->.*?<!--/gip-strength-->', s, flags=re.S)
     _old = _m.group(0) if _m else ''
@@ -266,6 +272,7 @@ def add_strength(s):
     b = ('<!--gip-strength--><style id="gst-css">' + CSS + '</style>' + ''.join(part(d) for d in items)
          + '<script id="gst-js">' + JS + '</script><!--/gip-strength-->')
     b = _keep_paper(_old, b)
+    b = _hide_cta(b)
     for mark in ('<!--gip-cross-->', '<!--gip-fambanner-->', '<section id="gip-fambanner"', '<footer'):
         i = s.find(mark)
         if i >= 0:
