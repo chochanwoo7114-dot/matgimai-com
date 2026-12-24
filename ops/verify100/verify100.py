@@ -209,8 +209,9 @@ def site50(site, h, p, txt, live):
     host = urlparse(site['url']).netloc
     r(5, 'canonical 주소가 이 홈 도메인', (urlparse(canon).netloc.replace('www.', '') == host.replace('www.', '')) if canon else False, canon, na=site.get('hash_page', False) or not canon)
     # 6~25 핵심 키워드 20개 노출 (지정 없으면 페이지가 선언한 meta keywords 를 본문에서 확인)
-    if not site['kw']:
-        site = dict(site, kw=[k.strip() for k in p.meta.get('keywords', '').split(',') if k.strip()][:20])
+    # 지정 핵심어가 20개 미만이면 페이지가 선언한 meta keywords 로 나머지를 채움(2026-12-25: 에이전트가 핵심어를 1개씩 더해도 기존 확인 범위가 줄지 않게)
+    mk = [k.strip() for k in p.meta.get('keywords', '').split(',') if k.strip()]
+    site = dict(site, kw=list(dict.fromkeys(site['kw'] + mk))[:20])
     for i, k in enumerate((site['kw'] + [''] * 20)[:20]):
         r(6 + i, f'핵심어 노출: {k}' if k else '핵심어(미지정)', (k in txt) if k else True, na=not k, warn=True)
     # 26~35 필수 구역 10개
