@@ -1,0 +1,32 @@
+From 270995857c45c1f232126d29927bccb40c51f579 Mon Sep 17 00:00:00 2001
+From: gip-sales-engine <actions@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 05:22:47 +0900
+Subject: [PATCH] =?UTF-8?q?=EC=B2=B4=ED=81=AC=EB=A6=AC=EC=8A=A4=ED=8A=B810?=
+ =?UTF-8?q?0=20Q26:=20=EA=B3=A0=EA=B0=9D=20=EB=AC=B8=EC=9D=98=20=EC=B0=BD?=
+ =?UTF-8?q?=20=EC=B6=94=EA=B0=80?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01PmEmGmK2Q66abxuM7JDBCm
+---
+ index.html | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/index.html b/index.html
+index e5efaa5..540ebf2 100644
+--- a/index.html
++++ b/index.html
+@@ -1603,6 +1603,8 @@ btn&&btn.addEventListener("click",function(){
+ <li class="on"><span class="n">#23</span><a class="h" href="https://gipguard.kr/" target="_top" rel="noopener">GIP 보안관</a><em>중소기업 보안 지킴이</em><p>중소기업 홈페이지·메일·PC 보안을 점검하고 지켜, 40곳 손님 회사의 신뢰를 함께 높입니다</p><small>함께 잇는 곳: BIZAUTO 비즈오토 · GIP-AITX · 맡김AI</small></li>
+ <li><span class="n">#24</span><a class="h" href="https://bizauto.co.kr/#webmall" target="_top" rel="noopener">AI 웹스튜디오</a><em>홈페이지·광고 제작</em><p>사진 한 장으로 홈페이지와 광고를 만들어, 40곳 손님 회사가 바로 온라인 창구를 갖게 합니다</p><small>함께 잇는 곳: BIZAUTO 비즈오토 · CONTENT FACTORY 콘텐츠팩토리 · GIP 보안관</small></li>
+ </ol></details><p class="sy-f">준비 중인 홈페이지는 사전 예약 센터로 연결됩니다. 투자 관련 서비스는 교육·정보 제공 목적이며 투자 권유가 아닙니다.</p></div></section>
++<style id="csd-sec-css">.csd-sec{max-width:1100px;margin:48px auto;padding:0 16px;box-sizing:border-box}.csd-sec .csd-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:20px;background:#EEF2FF;border:1px solid #C7D2FE}.csd-sec h2{margin:0 0 4px;font-size:clamp(20px,2.6vw,26px);font-weight:900;color:#1E1B4B}.csd-sec .csd-sub{font-size:15px;color:#334155;line-height:1.5;word-break:keep-all}.csd-sec .csd-open{display:inline-block;border:0;border-radius:999px;background:#1E1B4B;color:#fff;font-weight:800;font-size:15px;padding:13px 20px;text-decoration:none}.csd-sec .csd-open.alt{background:#F59E0B;color:#1E1B4B}</style>
++<section class="csd-sec" id="customer-desk" aria-labelledby="csd-h"><div class="csd-card"><div><h2 id="csd-h">고객 문의 창</h2><div class="csd-sub">궁금한 점은 전화나 이메일로 남겨 주세요. 대표 전화 02-783-3114 · news@dailypress.co.kr</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="csd-open" href="tel:027833114">전화 문의</a> <a class="csd-open alt" href="mailto:news@dailypress.co.kr">이메일 문의</a></div></div></section>
+ <footer class="gip-footer" data-corner="footer">
+   <div class="u-wrap">
+     <div class="u-cols">
+-- 
+2.43.0
+
