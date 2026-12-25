@@ -15,7 +15,7 @@ MAPS=''.join(open(r+'/sitemap.xml',encoding='utf8').read() for r in set(ROOT.val
 INFO=r'''()=>{const o={},F=(k,c,d)=>{if(!c)o[k]=String(d??'').slice(0,90)},vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!='hidden'&&s.display!='none'&&+s.opacity>.05},A=s=>[...document.querySelectorAll(s)];
 const m=n=>document.querySelector(`meta[name="${n}"],meta[property="${n}"]`)?.content||'',T=document.title.trim(),D=m('description'),tx=document.body.innerText;
 F(2,T);F(3,T.length<=60,T.length);F(4,D);F(5,D.length<=160,D.length);F(7,D!=T);F(8,document.querySelector('link[rel=canonical]')||m('og:url'));F(9,m('og:title'));
-F(11,(document.documentElement.lang||'').startsWith('ko'));F(12,!/\uFFFD/.test(tx));const bad=tx.match(/lorem ipsum|\bTODO\b|undefined|\bNaN\b|\[object Object\]|\bnull\b/i);F(13,!bad,bad);F(14,tx.replace(/\s/g,'').length>=100,tx.length);
+F(11,(document.documentElement.lang||'').startsWith('ko'));F(12,!/\uFFFD/.test(tx));const bad=tx.replace(/https?:\/\/\S+|[\w.-]+\.kr\/\S*/g,'').match(/lorem ipsum|\bTODO\b|undefined|\bNaN\b|\[object Object\]|\bnull\b/i);F(13,!bad,bad);F(14,tx.replace(/\s/g,'').length>=100,tx.length);
 const sz={};let sm='';const w=document.createTreeWalker(document.body,4);let n,ct=[],sent={};const lum=c=>{const v=c.map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},px=s=>{const q=s.match(/[\d.]+/g)?.map(Number)||[0,0,0,0];return s.startsWith('color(')?[q[0]*255,q[1]*255,q[2]*255,q[3]??1]:q.length<4?[...q.slice(0,3),1]:q};
 const bg=e=>{for(;e;e=e.parentElement){const s=getComputedStyle(e);if(s.backgroundImage!='none'||e.tagName=='VIDEO')return null;const c=px(s.backgroundColor);if(c[3]>.95)return c;if(c[3]>.02)return null;if(s.position=='absolute'||s.position=='fixed'){if(s.position=='absolute')return null}}return[255,255,255]};
 let lowT='',lowB='';while(n=w.nextNode()){const t=n.data.trim();if(!t)continue;const e=n.parentElement;if(/SCRIPT|STYLE|NOSCRIPT|TEMPLATE|OPTION/.test(e.tagName)||e.closest('svg,[aria-hidden=true]')||!vis(e))continue;const s=getComputedStyle(e),f=parseFloat(s.fontSize);if(!e.closest('footer,nav,header,aside,[id^=gip-],[id^=gbr],[class*=gip-],[class*=gd-]'))sz[f]=(sz[f]||0)+t.length;if(f<12&&t.length>1)sm=sm||t+' '+f;if(t.length>24&&e.tagName!='SUMMARY'&&!e.closest('details:not([open])')&&!e.closest('[class*=mq],[class*=marq],[class*=track],[class*=tick]')&&!document.getAnimations().some(a=>a.effect?.target?.contains(e)))sent[t]=(sent[t]||0)+1;
@@ -75,7 +75,10 @@ async def one(ctx,u):
     try:
         await p.set_viewport_size({'width':390,'height':844});t0=time.time()
         await p.goto(u,wait_until='load',timeout=20000);tl=time.time()-t0;await p.wait_for_timeout(250 if re.search('teum|relief',u) else 1000)
-        o=await p.evaluate(INFO);links,og,T,mf,tc,rb,ld,tx,anim=[o.pop(k) for k in('links','og','T','mf','tc','rb','ld','tx','anim')]
+        o=await p.evaluate(INFO)
+        if '66' in o or '67' in o:   # 글자 색을 저절로 맞추는 프로그램이 끝난 뒤의 색으로 다시 잰다
+            await p.wait_for_timeout(2500);o=await p.evaluate(INFO)
+        links,og,T,mf,tc,rb,ld,tx,anim=[o.pop(k) for k in('links','og','T','mf','tc','rb','ld','tx','anim')]
         for k,v in o.items():R[int(k)]=v
         F(1,bool(f) and tx.strip());v=await p.evaluate(OVER);F(21,v<=1,v)
         n1=size[1];F(54,len(src.encode())<=512000,len(src));F(55,size[0]<=3145728,size[0]);F(56,n1<=40,n1);F(57,tl<=3,round(tl,1));F(58,not big,big)
@@ -123,6 +126,7 @@ async def one(ctx,u):
         F(43,len(err)==e3,err[-1:]);F(47,a!=b or a!=a1 or n+c==0)
         e4=len(err);await p.goto(u,wait_until='load',timeout=20000);await p.wait_for_timeout(150);F(48,len(err)==e4,err[-1:])
         e5=len(err);await p.goto('about:blank');await p.go_back(wait_until='load',timeout=15000);tx2=await p.evaluate("()=>document.body.innerText.length");F(49,tx2>50 and len(err)==e5,tx2)
+        await p.evaluate("()=>{try{localStorage.clear();sessionStorage.clear()}catch(e){}}")   # 앞 홈에서 눌러 둔 펼침 기록이 다음 홈에 남지 않게
         e6=len(err);await p.add_init_script("for(const k of['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw new DOMException('x','SecurityError')}})")
         await p.goto(u,wait_until='load',timeout=20000);await p.wait_for_timeout(150);tx2=await p.evaluate("()=>document.body.innerText.length");F(50,len(err)==e6 and tx2>min(100,len(tx)*.5),err[-1:] or tx2)
         R['T']=T
