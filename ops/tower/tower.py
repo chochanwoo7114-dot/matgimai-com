@@ -4,6 +4,8 @@
   python3 tower.py add   mk.json    day.json     하루 기록을 더하고 mk.json 을 다시 잠근다
 열쇠와 푼 내용은 이 저장소에 올리지 않는다. day.json = {"day":{d,sum,ch,run,ideas,note,next},"home":{코드:{v,u,f,s,d,span}},"orders":{코드:[주문 수, 매출 원]},"b2b":[{"id":접수번호,"d":신청한 날,"seg":0~5,"pk":0~35(31~35 는 자치단체 100·200·300·400·500종),"st":0 신청/1 제안서 보냄/2 상담 중/3 계약/4 성사 안 됨,"won":계약 금액(부가세 뺀 원),"c":계약한 날}],"loc":{"경기도 가평군":[0 준비됨/1 보냄/2 답 받음/3 계약, 날짜]}}
   python3 tower.py prop  mk.json    prop.json    제안·계약 기록(deal, day)을 확인하고 mk.json 에 넣는다. prop.json = {"deal":[{"id","s":0~13,"n":기관,"ev":[{"t":0 준비/1 보냄/2 연락 옴/3 답 보냄/4 계약/5 성사 안 됨,"d":날짜,"m":내용,"w":계약 금액}]}],"day":[{"d","h","m"}]}
+  python3 tower.py glob  mk.json    glob.json    24개국 값·파트너·판매를 확인하고 mk.json 에 넣는다. glob.json = {"price":gprice/cur 문서,"part":[{"id",...}],"sale":[{"id",...}]}
+  python3 tower.py price glob.json  gipax-kr/ops/global/price.json   홈페이지 값 파일을 새로 쓴다. 같으면 '그대로'
   python3 tower.py id    분야번호    기관이름     그 기관의 기록 번호
   python3 tower.py split 통합mk.json 타워mk.json 번호   통합 기록에서 그 타워 몫과 전체 합계를 옮긴다"""
 import sys,os,re,json,gzip,base64,secrets
@@ -61,7 +63,23 @@ def prop(mk,x):
     if any(not dt(d.get('d')) for d in x.get('day',[])):err.append('day')
     if err:raise SystemExit('고칠 것: '+', '.join(err[:8]))
     mk['prop']={'deal':[{k:r[k] for k in('id','s','n','ev')} for r in x['deal']],'day':sorted(x.get('day',[]),key=lambda d:d['d'],reverse=True)[:30]};return mk
+def globc(x):
+    err=[];dt=lambda d:re.fullmatch(r'\d{4}-\d\d-\d\d',str(d));P=x.get('price');ids={r['id'] for r in x['part']}
+    if P and (len(P['pk'])!=5 or P['pk']!=sorted(set(P['pk'])) or not P['pk'][0]<=P['y2']<=P['pk'][4] or not 0<P['app'][0]<=P['app'][1]<P['pk'][0] or not 0<P['fee'][0]<=P['fee'][1] or not 0<P['quota'][0]<P['quota'][1] or any(not 0<=s<=100 for s in P['share'])):err.append('price')
+    for r in x['part']:
+        if not re.fullmatch(r'[A-Z]{2}-\d{3}',r['id']) or r['id'][:2].lower()!=r['c'] or not dt(r['d']) or r['st'] not in(1,2):err.append(r['id'])
+    for r in x['sale']:
+        if not dt(r['d']) or not r['w']>0 or r['t'] not in('판매','환불') or r['st'] not in(0,1,2) or r['p'] and r['p'] not in ids or not 0<=r['sh']<=100:err.append(r['id'])
+    if err:raise SystemExit('고칠 것: '+', '.join(err[:8]))
+    return x
 if __name__=='__main__':
+    if sys.argv[1]=='glob':
+        M=unseal(json.load(open(sys.argv[2],encoding='utf8')));M['glob']=globc(json.load(open(sys.argv[3],encoding='utf8')));json.dump(seal(M),open(sys.argv[2],'w',encoding='utf8'),separators=(',',':'));print('파트너',len(M['glob']['part']),'판매',len(M['glob']['sale']));raise SystemExit
+    if sys.argv[1]=='price':
+        x=globc(json.load(open(sys.argv[2],encoding='utf8')));o=json.load(open(sys.argv[3],encoding='utf8'));n=dict(o,**{k:x['price'][k] for k in('pk','y2','app','fee','quota','share')},co=x['price'].get('co',{})) if x.get('price') else dict(o)
+        n['sold']={};[n['sold'].__setitem__(r['c'],n['sold'].get(r['c'],0)+1) for r in x['part']]
+        if n==o:print('그대로');raise SystemExit
+        import datetime;n['v']=str((datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=9)).date());json.dump(n,open(sys.argv[3],'w',encoding='utf8'),ensure_ascii=False,indent=1);print('바뀜');raise SystemExit
     if sys.argv[1]=='id':print(did(int(sys.argv[2]),sys.argv[3]));raise SystemExit
     if sys.argv[1]=='prop':
         M=prop(unseal(json.load(open(sys.argv[2],encoding='utf8'))),json.load(open(sys.argv[3],encoding='utf8')));json.dump(seal(M),open(sys.argv[2],'w',encoding='utf8'),separators=(',',':'));print('기관',len(M['prop']['deal']));raise SystemExit
