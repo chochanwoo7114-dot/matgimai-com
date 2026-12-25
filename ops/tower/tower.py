@@ -65,7 +65,7 @@ def prop(mk,x):
     mk['prop']={'deal':[{k:r[k] for k in('id','s','n','ev')} for r in x['deal']],'day':sorted(x.get('day',[]),key=lambda d:d['d'],reverse=True)[:30]};return mk
 def globc(x):
     err=[];dt=lambda d:re.fullmatch(r'\d{4}-\d\d-\d\d',str(d));P=x.get('price');ids={r['id'] for r in x['part']}
-    if P and (len(P['pk'])!=5 or P['pk']!=sorted(set(P['pk'])) or not P['pk'][0]<=P['y2']<=P['pk'][4] or not 0<P['app'][0]<=P['app'][1]<P['pk'][0] or not 0<P['fee'][0]<=P['fee'][1] or not 0<P['quota'][0]<P['quota'][1] or any(not 0<=s<=100 for s in P['share'])):err.append('price')
+    if P and (len(P['pk'])!=5 or P['pk']!=sorted(set(P['pk'])) or not P['pk'][0]<=P['y2']<=P['pk'][4] or not 0<P['app'][0]<=P['app'][1]<P['pk'][0] or not 0<P['fee'][0]<=P['fee'][1] or not 0<P['quota'][0]<P['quota'][1] or any(not 0<=s<=100 for s in P['share']) or any(not P['pk'][0]<v<P['pk'][4] for v in P.get('pk2',[]))):err.append('price')
     for r in x['part']:
         if not re.fullmatch(r'[A-Z]{2}-\d{3}',r['id']) or r['id'][:2].lower()!=r['c'] or not dt(r['d']) or r['st'] not in(1,2):err.append(r['id'])
     for r in x['sale']:
@@ -76,7 +76,7 @@ if __name__=='__main__':
     if sys.argv[1]=='glob':
         M=unseal(json.load(open(sys.argv[2],encoding='utf8')));M['glob']=globc(json.load(open(sys.argv[3],encoding='utf8')));json.dump(seal(M),open(sys.argv[2],'w',encoding='utf8'),separators=(',',':'));print('파트너',len(M['glob']['part']),'판매',len(M['glob']['sale']));raise SystemExit
     if sys.argv[1]=='price':
-        x=globc(json.load(open(sys.argv[2],encoding='utf8')));o=json.load(open(sys.argv[3],encoding='utf8'));n=dict(o,**{k:x['price'][k] for k in('pk','y2','app','fee','quota','share')},co=x['price'].get('co',{})) if x.get('price') else dict(o)
+        x=globc(json.load(open(sys.argv[2],encoding='utf8')));o=json.load(open(sys.argv[3],encoding='utf8'));n=dict(o,**{k:x['price'][k] for k in('pk','pk2','y2','app','fee','quota','share') if k in x['price']},co=x['price'].get('co',{})) if x.get('price') else dict(o)
         n['sold']={};[n['sold'].__setitem__(r['c'],n['sold'].get(r['c'],0)+1) for r in x['part']]
         if n==o:print('그대로');raise SystemExit
         import datetime;n['v']=str((datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=9)).date());json.dump(n,open(sys.argv[3],'w',encoding='utf8'),ensure_ascii=False,indent=1);print('바뀜');raise SystemExit
