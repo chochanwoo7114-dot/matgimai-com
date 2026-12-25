@@ -264,7 +264,7 @@ html body #gip-eco p.ge-sub{margin:10px 0 0;font-size:14px;line-height:1.6;color
 #gip-eco .ge-tabs{display:flex;flex-wrap:wrap;gap:6px}
 html body #gip-eco .ge-tab{font:inherit;min-height:32px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;background:#f0f9ff;color:#334155;border:1px solid #bae6fd;transition:background .15s,color .15s}
 html body #gip-eco .ge-tab:hover{background:#e0f2fe;color:#075985}
-html body #gip-eco .ge-tab[aria-pressed="true"]{background:#0369a1;color:var(--gip-paper,#fbfaf7);border-color:#0369a1;font-weight:800}
+html body #gip-eco .ge-tab[aria-pressed="true"]{background:#0369a1;color:#fff;border-color:#0369a1;font-weight:800}
 #gip-eco .ge-live{font-size:12px;font-weight:800;color:#075985;background:#f0f9ff;padding:4px 10px;border-radius:8px;border:1px solid #bae6fd}
 #gip-eco .ge-pillars{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 @media(min-width:640px){#gip-eco .ge-pillars{flex-direction:row}}
@@ -286,29 +286,29 @@ html body #gip-eco p.ge-slog{text-align:center;font-size:13px;line-height:1.6;co
 @container (min-width:860px){#gip-eco .ge-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #gip-eco .ge-grid li{display:flex;margin:0;padding:0}
 html body #gip-eco .ge-card{font:inherit;text-align:left;width:100%;display:flex;flex-direction:column;justify-content:space-between;padding:18px;border-radius:16px;background:rgba(255,255,255,.95);border:1px solid #bae6fd;cursor:pointer;color:#0f172a;transition:transform .15s,box-shadow .15s,border-color .15s}
-html body #gip-eco .ge-card:hover,html body #gip-eco .ge-card:focus-visible{border-color:#0ea5e9;background:var(--gip-paper,#fbfaf7);transform:translateY(-2px);box-shadow:0 10px 15px -3px rgba(12,74,110,.1)}
+html body #gip-eco .ge-card:hover,html body #gip-eco .ge-card:focus-visible{border-color:#0ea5e9;background:#fff;transform:translateY(-2px);box-shadow:0 10px 15px -3px rgba(12,74,110,.1)}
 #gip-eco .ge-ctop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 #gip-eco .ge-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#e0f2fe;color:#075985;font-weight:900;font-size:12px}
-#gip-eco .ge-card:hover .ge-num{background:#0369a1;color:var(--gip-paper,#fbfaf7)}
+#gip-eco .ge-card:hover .ge-num{background:#0369a1;color:#fff}
 #gip-eco .ge-tag{font-size:12px;font-weight:800;padding:2px 10px;border-radius:6px;border:1px solid;white-space:nowrap}
 #gip-eco .t-sky{background:#f0f9ff;color:#075985;border-color:#e0f2fe}#gip-eco .t-blue{background:#eff6ff;color:#1e40af;border-color:#dbeafe}#gip-eco .t-cyan{background:#ecfeff;color:#155e75;border-color:#cffafe}#gip-eco .t-indigo{background:#eef2ff;color:#3730a3;border-color:#e0e7ff}#gip-eco .t-violet{background:#f5f3ff;color:#5b21b6;border-color:#ede9fe}#gip-eco .t-rose{background:#fff1f2;color:#9f1239;border-color:#ffe4e6}#gip-eco .t-amber{background:#fffbeb;color:#92400e;border-color:#fef3c7}#gip-eco .t-teal{background:#f0fdfa;color:#115e59;border-color:#ccfbf1}#gip-eco .t-emerald{background:#ecfdf5;color:#065f46;border-color:#d1fae5}
 #gip-eco .ge-ct{display:block;font-size:15px;font-weight:900;line-height:1.4;color:#1e293b}
 #gip-eco .ge-cd{display:block;margin-top:6px;font-size:12.5px;line-height:1.6;color:#475569}
 #gip-eco .ge-cf{margin-top:14px;padding-top:10px;border-top:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:#075985}
 #gip-eco .ge-arr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#f0f9ff}
-#gip-eco .ge-card:hover .ge-arr{background:#0369a1;color:var(--gip-paper,#fbfaf7)}
+#gip-eco .ge-card:hover .ge-arr{background:#0369a1;color:#fff}
 #gip-eco .ge-tags2{margin-top:28px;padding-top:20px;border-top:1px solid rgba(186,230,253,.8);display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #gip-eco .ge-tags2 span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #bae6fd;font-size:12px;font-weight:700;color:#075985}
 #gip-eco .ge-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 #gip-eco .ge-modal[hidden]{display:none}
-#gip-eco .ge-dlg{width:100%;max-width:672px;max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;background:var(--gip-paper,#fbfaf7);border:1px solid #bae6fd;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);animation:geIn .18s ease-out}
+#gip-eco .ge-dlg{width:100%;max-width:672px;max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;background:#fff;border:1px solid #bae6fd;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);animation:geIn .18s ease-out}
 @keyframes geIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
 @media(prefers-reduced-motion:reduce){#gip-eco .ge-dlg{animation:none}}
-#gip-eco .ge-mh{background:linear-gradient(90deg,#0369a1,#1d4ed8);padding:20px 24px;color:var(--gip-paper,#fbfaf7);display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+#gip-eco .ge-mh{background:linear-gradient(90deg,#0369a1,#1d4ed8);padding:20px 24px;color:#fff;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 #gip-eco .ge-mh .ge-mtag{display:inline-flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-#gip-eco .ge-mh .ge-mtag span{padding:2px 10px;border-radius:6px;background:rgba(255,255,255,.2);font-size:12px;font-weight:800;color:var(--gip-paper,#fbfaf7)}
-html body #gip-eco .ge-mh h3{margin:0;font-size:20px;line-height:1.4;font-weight:900;color:var(--gip-paper,#fbfaf7)}
-html body #gip-eco .ge-x{font:inherit;min-width:36px;min-height:36px;border-radius:12px;background:rgba(255,255,255,.15);border:0;color:var(--gip-paper,#fbfaf7);font-size:20px;cursor:pointer}
+#gip-eco .ge-mh .ge-mtag span{padding:2px 10px;border-radius:6px;background:rgba(255,255,255,.2);font-size:12px;font-weight:800;color:#fff}
+html body #gip-eco .ge-mh h3{margin:0;font-size:20px;line-height:1.4;font-weight:900;color:#fff}
+html body #gip-eco .ge-x{font:inherit;min-width:36px;min-height:36px;border-radius:12px;background:rgba(255,255,255,.15);border:0;color:#fff;font-size:20px;cursor:pointer}
 #gip-eco .ge-mb{padding:24px 28px;display:flex;flex-direction:column;gap:20px}
 html body #gip-eco .ge-mb h4{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.06em;color:#075985}
 html body #gip-eco .ge-mb p{margin:0;font-size:15px;line-height:1.7;color:#334155;max-width:none}
@@ -326,17 +326,17 @@ html body #gip-eco .ge-two p{font-size:14px;font-weight:800;color:#1e293b}
 html body #gip-eco .ge-two div+div p{color:#064e3b}
 #gip-eco .ge-mf{padding:16px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 #gip-eco .ge-nav{display:flex;gap:8px;flex-wrap:wrap}
-html body #gip-eco .ge-mf button,html body #gip-eco .ge-mf a{font:inherit;display:inline-flex;align-items:center;min-height:36px;padding:8px 14px;border-radius:12px;background:var(--gip-paper,#fbfaf7);border:1px solid #e2e8f0;font-size:12.5px;font-weight:800;color:#334155;cursor:pointer;text-decoration:none}
-html body #gip-eco .ge-mf .ge-go{background:#0369a1;border-color:#0369a1;color:var(--gip-paper,#fbfaf7)}
+html body #gip-eco .ge-mf button,html body #gip-eco .ge-mf a{font:inherit;display:inline-flex;align-items:center;min-height:36px;padding:8px 14px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;font-size:12.5px;font-weight:800;color:#334155;cursor:pointer;text-decoration:none}
+html body #gip-eco .ge-mf .ge-go{background:#0369a1;border-color:#0369a1;color:#fff}
 html body #gip-eco,html body #gip-eco *{font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif!important}
 html body #gip-eco h2,html body #gip-eco h3,html body #gip-eco h4{border:0!important;padding-left:0!important;background:none!important;text-wrap:balance}
 html body #gip-eco .ge-head>div,html body #gip-eco .ge-rel,html body #gip-eco .ge-mid,html body #gip-eco .ge-mid>div,html body #gip-eco .ge-card>span{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 html body #gip-eco .ge-box{background:linear-gradient(135deg,#e0f2fe,#eff8ff 50%,#f0f9ff)!important;border:1px solid #bae6fd!important}
 html body #gip-eco .ge-panel,html body #gip-eco .ge-card{background:rgba(255,255,255,.95)!important;border:1px solid #bae6fd!important}
-html body #gip-eco .ge-card:hover,html body #gip-eco .ge-card:focus-visible{border-color:#0ea5e9!important;background:var(--gip-paper,#fbfaf7)!important}
+html body #gip-eco .ge-card:hover,html body #gip-eco .ge-card:focus-visible{border-color:#0ea5e9!important;background:#fff!important}
 html body #gip-eco .ge-mh{background:linear-gradient(90deg,#0369a1,#1d4ed8)!important}
-html body #gip-eco .ge-dlg,html body #gip-eco .ge-mb{background:var(--gip-paper,#fbfaf7)!important}
-html body #gip-eco .ge-mh h3{color:var(--gip-paper,#fbfaf7)!important}
+html body #gip-eco .ge-dlg,html body #gip-eco .ge-mb{background:#fff!important}
+html body #gip-eco .ge-mh h3{color:#fff!important}
 html body #gip-eco h2.ge-title{font-size:24px!important;line-height:1.38!important;font-weight:900!important;color:#0f172a!important;margin:0!important;letter-spacing:-.02em!important}@container (min-width:600px){html body #gip-eco h2.ge-title{font-size:29px!important}}@container (min-width:1100px){html body #gip-eco h2.ge-title{font-size:33px!important}}html body #gip-eco .ge-mh h3{font-size:20px!important;line-height:1.4!important}
 </style>
 <section id="gip-eco" class="g2c-b" aria-labelledby="ge-title">
@@ -390,7 +390,7 @@ html body #gip-eco h2.ge-title{font-size:24px!important;line-height:1.38!importa
 </div>
 <div class="ge-modal" id="ge-modal" hidden>
 <div class="ge-dlg" role="dialog" aria-modal="true" aria-labelledby="ge-m-title" tabindex="-1">
-<div class="ge-mh"><div><div class="ge-mtag"><span id="ge-m-num">SYSTEM 01</span><span id="ge-m-tag"></span></div><h3 id="ge-m-title"></h3></div><button type="button" class="ge-x" data-x aria-label="닫기">×</button></div>
+<div class="ge-mh"><div><div class="ge-mtag"><span id="ge-m-num">SYSTEM 01</span><span id="ge-m-tag"></span></div><h3 id="ge-m-title">안내</h3></div><button type="button" class="ge-x" data-x aria-label="닫기">×</button></div>
 <div class="ge-mb">
 <div><h4>지원 시스템 개요</h4><p id="ge-m-sum"></p></div>
 <div class="ge-feat"><h4>주요 제공 서비스 및 실행 항목</h4><ul id="ge-m-feat"></ul></div>
