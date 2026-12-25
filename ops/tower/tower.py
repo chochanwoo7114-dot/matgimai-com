@@ -76,7 +76,7 @@ if __name__=='__main__':
     if sys.argv[1]=='glob':
         M=unseal(json.load(open(sys.argv[2],encoding='utf8')));M['glob']=globc(json.load(open(sys.argv[3],encoding='utf8')));json.dump(seal(M),open(sys.argv[2],'w',encoding='utf8'),separators=(',',':'));print('파트너',len(M['glob']['part']),'판매',len(M['glob']['sale']));raise SystemExit
     if sys.argv[1]=='price':
-        x=globc(json.load(open(sys.argv[2],encoding='utf8')));o=json.load(open(sys.argv[3],encoding='utf8'));n=dict(o,**{k:x['price'][k] for k in('pk','pk2','y2','app','fee','quota','share','cof','free','dn') if k in x['price']},co=x['price'].get('co',{})) if x.get('price') else dict(o)
+        x=globc(json.load(open(sys.argv[2],encoding='utf8')));o=json.load(open(sys.argv[3],encoding='utf8'));n=dict(o,**{k:x['price'][k] for k in('pk','pk2','y2','app','fee','quota','share','cof','free','dn','mo') if k in x['price']},co=x['price'].get('co',{})) if x.get('price') else dict(o)
         n['sold']={};[n['sold'].__setitem__(r['c'],n['sold'].get(r['c'],0)+1) for r in x['part'] if not r.get('fr')]
         if n==o:print('그대로');raise SystemExit
         import datetime;n['v']=str((datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=9)).date());json.dump(n,open(sys.argv[3],'w',encoding='utf8'),ensure_ascii=False,indent=1);print('바뀜');raise SystemExit
