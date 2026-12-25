@@ -80,7 +80,7 @@ def esc(s):
 def head_block(cfg):
     ld = [
         {"@context":"https://schema.org","@type":"WebSite","name":cfg['name'],"alternateName":cfg['alt'],"url":cfg['url'],"inLanguage":"ko-KR","description":cfg['desc']},
-        {"@context":"https://schema.org","@type":"Organization","name":"국회일보사","url":cfg['url'],"telephone":"+82-2-783-3114",
+        {"@context":"https://schema.org","@type":"Organization","name":"지팍스(GIPAX)","url":cfg['url'],"telephone":"+82-2-783-3114",
          "address":{"@type":"PostalAddress","streetAddress":"강남대로92길 31 6층 107","addressLocality":"서울특별시 강남구","addressCountry":"KR"}},
         {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in cfg['faq']]},
     ]

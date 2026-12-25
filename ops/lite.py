@@ -256,7 +256,7 @@ def apply_lite(s, url_fallback, is_reserve=False, acc=None):
     if 'twitter:card' not in s:
         head += '<meta name="twitter:card" content="summary_large_image">'
     if 'ld+json' not in s:
-        ld = {"@context": "https://schema.org", "@type": "Organization", "name": "국회일보사", "url": url,
+        ld = {"@context": "https://schema.org", "@type": "Organization", "name": "지팍스(GIPAX)", "url": url,
               "telephone": "+82-2-783-3114",
               "address": {"@type": "PostalAddress", "streetAddress": "강남대로92길 31 6층 107",
                           "addressLocality": "서울특별시 강남구", "addressCountry": "KR"}}

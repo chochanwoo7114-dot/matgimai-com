@@ -48,7 +48,7 @@ def run(prod_path):
         if not os.path.exists(p):
             out[home] = {"pass": 0, "fails": {"0": "파일 없음 " + p}}; bad += 1; continue
         raw = open(p, encoding='utf-8', errors='ignore').read(); txt = strip(raw); R, why = {}, {}
-        R[1] = bool(re.search(r'국회일보사', raw)) and bool(re.search(r'868-15-02223', raw)) and bool(re.search(r'조찬우', raw))
+        R[1] = bool(re.search(r'국회일보사', raw)) and bool(re.search(r'882-01-04477', raw)) and bool(re.search(r'조찬우', raw))
         R[2] = '02-783-3114' in raw
         R[3] = bool(re.search(r'강남대로\s?92길\s?31', raw))
         R[4] = bool(re.search(r'환불|청약철회|해지', raw))

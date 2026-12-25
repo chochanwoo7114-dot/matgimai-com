@@ -96,7 +96,7 @@ def block(items):
             '<span>온라인 결제는 준비 중이며 지금은 <a class="gc-l" href="https://chochanwoo7114-dot.github.io/gip-reserve/">사전 예약</a>으로 먼저 신청받습니다.</span>'
             '<span>기업·기관은 계좌 이체·세금계산서로 진행할 수 있습니다.</span>'
             '<span>문의 <a class="gc-l" href="tel:027833114">02-783-3114</a></span>'
-            '<span>운영: 국회일보사(데일리머니·경제투데이 발행)</span></p>'
+            '<span>운영: 지팍스(GIPAX), 대표 조광진</span></p>'
             '</section><!--/gip-cross-->')
 
 def _keep_paper(old, new):

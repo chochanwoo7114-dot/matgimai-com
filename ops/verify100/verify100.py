@@ -133,8 +133,8 @@ def common50(site, h, p, txt, live):
     r('C30', '개인정보 처리방침 안내', bool(re.search(r'개인정보', h)) or 'gip-shared.js' in h, warn=True)
     # D. 표기·준법 12
     r('C31', '대표전화 02-783-3114', '02-783-3114' in txt or '02-783-3114' in h, na=site.get('shared_desk', False) and '02-783-3114' not in h, warn=True)
-    r('C32', '운영사 국회일보사 표기', '국회일보사' in h, warn=True)
-    r('C33', '사업자등록번호 표기', '868-15-02223' in h, warn=True)
+    r('C32', '운영사 지팍스(GIPAX) 표기', '국회일보사' in h, warn=True)
+    r('C33', '사업자등록번호 표기', '882-01-04477' in h, warn=True)
     found = []
     for w in BANNED:
         for m in re.finditer(re.escape(w), txt):
