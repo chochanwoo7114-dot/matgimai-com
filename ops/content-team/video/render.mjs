@@ -10,6 +10,6 @@ for (const s of sites) {
   const id = 'P' + s.id.replace(/[^0-9a-z]/gi, '');
   const composition = await selectComposition({serveUrl, id, inputProps:{s}, browserExecutable});
   if (process.env.STILL) { await renderStill({composition, serveUrl, output:`out/${s.id}.png`, frame:+process.env.STILL, inputProps:{s}, browserExecutable}); continue; }
-  await renderMedia({composition, serveUrl, codec:'h264', outputLocation:`out/GIP_${s.id}_소개영상.mp4`, inputProps:{s}, browserExecutable, concurrency:2, crf:23, x264Preset:'veryfast', chromiumOptions:{gl:'swangle'}});
+  await renderMedia({composition, serveUrl, codec:'h264', outputLocation:`out/GIP_${s.id}_소개영상.mp4`, inputProps:{s}, browserExecutable, concurrency:2, crf:18, x264Preset:'veryfast', chromiumOptions:{gl:'swangle'}});
   console.log('done', s.id);
 }
