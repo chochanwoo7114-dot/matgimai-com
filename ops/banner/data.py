@@ -54,7 +54,7 @@ X=[(AI,'GIP 슈퍼 홈','SUPER HOME','앱과 안내를 한 집에 모은 곳','h
 (F,'집·이웃 100','JIP 100','요금, 난방, 층간 소음, 고장 도구','jip/','draw:jip'),
 (F,'나라별 불편 해소 앱','LOCAL 95','한국어로 읽고 그 나라 말로 보내기','local/','draw:local'),
 (F,'조용한 재즈','GIPAX MUSIC','일하고 책 읽을 때 듣는 AI 음원','music/','draw:music'),
-(F,'삶의 신호','SALMUI SINHO','AI 사주, 운세, 타로','lifesignal/','lifesignal/mark.png'),
+(F,'삶의 신호','LIFE SIGNAL','AI 사주, 운세, 타로','lifesignal/','lifesignal/mark.png'),
 (E,'인생 한 권','ONE LIFE BOOK','질문에 답하면 완성되는 맞춤 책','onelifebook.html','olb-mark-512.png'),
 (M,'신차 부대비용 계산','NEW CAR COST','취득세와 보험까지 실제 총액','car7/','car7/mark-512.png'),
 (M,'구매 방식·보조금 비교','BUY WAY COMPARE','일시불, 할부, 리스, 렌트 총비용','car8/','car8/mark-512.png'),

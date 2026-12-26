@@ -31,14 +31,14 @@ def norm(im,box=300):
     o=Image.new('RGB',(box,box),'white');o.paste(g,((box-g.width)//2,(box-g.height)//2));return o
 esc=html.escape
 CSS='''*{box-sizing:border-box}body{margin:0;background:#fff;word-break:keep-all;font-family:"Noto Sans CJK KR"}
-.b{width:1200px;height:400px;background:#fff;border:3px solid #cfd6e3;display:flex;align-items:center;gap:44px;padding:0 40px 0 44px;overflow:hidden}
-.b img{width:290px;height:290px;flex:none}.t{min-width:0;flex:1}.e{color:#D7263D;font-weight:900;font-size:44px;line-height:1.15;letter-spacing:.01em}.k{color:#0F2A6B;font-weight:900;font-size:86px;line-height:1.16;letter-spacing:-.03em;margin:6px 0 12px}.d{color:#111;font-weight:700;font-size:46px;line-height:1.35}'''
+.b{width:1500px;height:300px;background:#fff;border:3px solid #cfd6e3;display:flex;align-items:center;gap:42px;padding:0 40px 0 36px;overflow:hidden}
+.b img{width:240px;height:240px;flex:none}.t{min-width:0;flex:1}.e{color:#D7263D;font-weight:900;font-size:38px;line-height:1.15;letter-spacing:.01em}.k{color:#0F2A6B;font-weight:900;font-size:82px;line-height:1.14;letter-spacing:-.03em;margin:2px 0 6px}.d{color:#111;font-weight:700;font-size:46px;line-height:1.35}'''
 bad=re.compile(r'[\\/:*?"<>|]')
 for i,x in enumerate(A,1):
     x['i']=i;x['f']=f"{i:03d} {bad.sub(' ',x['n'])}.png"
 shutil.rmtree('b',ignore_errors=True);os.makedirs('b')
 with sync_playwright() as pw:
-    br=pw.chromium.launch();pg=br.new_page(viewport=dict(width=1200,height=400))
+    br=pw.chromium.launch();pg=br.new_page(viewport=dict(width=1500,height=300))
     for x in A:
         s=x['src'];o=f"m/{x['i']:03d}.png"
         if s.startswith('draw') or s.endswith('.svg'):
@@ -54,14 +54,14 @@ with sync_playwright() as pw:
         r_=pg.evaluate('''async()=>{await document.fonts.ready;const k=document.querySelector('.k'),e=document.querySelector('.e'),d=document.querySelector('.d'),t=document.querySelector('.t');
         const L=q=>Math.round(q.getBoundingClientRect().height/parseFloat(getComputedStyle(q).lineHeight));
         const one=(q,s,m)=>{while((L(q)>1||q.scrollWidth>t.clientWidth)&&s>m){s-=2;q.style.fontSize=s+'px'}return L(q)};
-        const a=[one(e,44,30),one(k,86,58),one(d,46,40)];return [a,t.getBoundingClientRect().height,t.scrollWidth-t.clientWidth]}''')
-        if r_[1]>370 or r_[2]>0 or max(r_[0])>2: print('!!',x['n'],r_)
+        const a=[one(e,38,30),one(k,82,60),one(d,46,40)];return [a,t.getBoundingClientRect().height,t.scrollWidth-t.clientWidth]}''')
+        if r_[1]>285 or r_[2]>0 or max(r_[0])>1: print('!!',x['n'],r_)
         Image.open(io.BytesIO(pg.screenshot())).convert('RGB').save('b/'+x['f'])
     br.close()
 # 한 장
-W=Image.new('RGB',(5*620+20,37*(207+20)+20),'white')
+W=Image.new('RGB',(5*770+20,37*170+20),'white')
 for x in A:
-    k=x['i']-1;W.paste(Image.open('b/'+x['f']).convert('RGB').resize((600,200),Image.LANCZOS),(20+k%5*620,20+k//5*227))
+    k=x['i']-1;W.paste(Image.open('b/'+x['f']).convert('RGB').resize((750,150),Image.LANCZOS),(20+k%5*770,20+k//5*170))
 W.save('sheet.png')
 # 마크 묶음
 S=Image.new('RGB',(14*150,14*150),'white')
