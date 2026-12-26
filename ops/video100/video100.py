@@ -83,13 +83,15 @@ def check(f,shots=None,n=None):
     if 'crf' in e:add('T1','화질을 묶지 않음',e['crf']<=20 and (not mx or mx>=need),f"crf {e['crf']:g}(20 이하), 최고 {'제한 없음' if not mx else f'{mx:.0f}kbps(적어도 {need:.0f})'}, 실제 {br:.0f}kbps")
     else:add('T1','화질을 묶지 않음',max(ab,br)>=need,f'만든 값을 읽지 못해 실제 {br:.0f}kbps 로 봄(적어도 {need:.0f})')
     F=frames(f,dur,n);small=[];low=[];cov=[];src=[];need_h=S*.036
+    def later(t,b):
+        r=sh('ffmpeg','-v','error','-ss',f'{min(dur-.1,t+.7):.2f}','-i',f,'-frames:v','1','-f','image2pipe','-c:v','png','-').stdout;return contrast(cv2.imdecode(np.frombuffer(r,np.uint8),1),b) if r else 0  # 나타나는 중인 글자는 0.7초 뒤에 다시 봄
     for t,im in F:
         ws=words(im);src.append(ws)
         for b in ws:
             h=ink(im,b);ko=re.search('[가-힣]',b[0])
             if ko and h<need_h:small.append((h,b[0],round(t,1)))
             c=contrast(im,b)
-            if c<4.5:low.append((round(float(c),1),b[0],round(t,1)))
+            if c<4.5 and later(t,b)<4.5:low.append((round(float(c),1),b[0],round(t,1)))
             if H>W:
                 _,x,y,w,hh=b
                 if y+hh>H*.81 or (x+w>W*.885 and y>H*.46):cov.append((b[0],round(t,1)))
