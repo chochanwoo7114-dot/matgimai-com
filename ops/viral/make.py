@@ -12,10 +12,20 @@ W,H,FPS=1080,1920,30;f=lambda w,z:ImageFont.truetype(f'/usr/share/fonts/opentype
 sys.path.insert(0,os.environ.get('TTS','/home/claude/tts'));import say,soundfile as sf
 # 1. 목소리
 T=say.make();V=[];tm=[];t=0
-for s in J['scenes']:
-    say.say(T,s.get('read',s['say']),O+'/t.wav',sid=J.get('voice',4),speed=1.08);y,sr=sf.read(O+'/t.wav');q=np.where(np.abs(y)>.012)[0];y=y[max(0,q[0]-int(.03*sr)):q[-1]+int(.09*sr)];g=.22;V+=[y,np.zeros(int(sr*g))];n=len(y)/sr+g;tm.append((t,t+n));t+=n
-D=round(t+.25,2);tm[-1]=(tm[-1][0],D);sf.write(O+'/v.wav',np.concatenate(V),sr)
+for s in ([] if '--shots' in A else J['scenes']):
+    say.say(T,s.get('read',s['say']),O+'/t.wav',sid=J.get('voice',4),speed=1.08);y,sr=sf.read(O+'/t.wav');q=np.where(np.abs(y)>.012)[0];V.append(y[max(0,q[0]-int(.03*sr)):q[-1]+int(.09*sr)])
+if V:  # 15초보다 짧으면 장면 사이 쉼을 고르게 늘린다
+    g=max(.22,(15.3-sum(map(len,V))/sr)/len(V))
+    for y in V:n=len(y)/sr+g;tm.append((t,t+n));t+=n
+    D=round(t+.05,2);tm[-1]=(tm[-1][0],D);sf.write(O+'/v.wav',np.concatenate([z for y in V for z in(y,np.zeros(int(sr*g)))]),sr)
 # 2. 화면 찍기
+CUT="""()=>{document.querySelectorAll('.zz').forEach(e=>e.remove());const H=innerHeight,w=document.createTreeWalker(document.body,4),out=[];let n;const put=(r,e)=>{if(r.height&&(r.top<0&&r.bottom>0||r.top<H&&r.bottom>H)){let c='#fff';for(;e;e=e.parentElement){const b=getComputedStyle(e).backgroundColor;if(b!='rgba(0, 0, 0, 0)'&&b!='transparent'){c=b;break}}out.push([r,c])}};
+while(n=w.nextNode())if(n.data.trim()&&!/SCRIPT|STYLE/.test(n.parentElement.tagName)){const g=document.createRange();g.selectNodeContents(n);for(const r of g.getClientRects())put(r,n.parentElement)}
+document.querySelectorAll('input,select,textarea').forEach(e=>{const r=e.getBoundingClientRect(),m=(r.top+r.bottom)/2;if(r.top<H&&m+9>H||r.bottom>0&&m-9<0)out.push([{left:r.left+4,top:r.top+3,width:r.width-8,height:r.height-6},'#fff'])});
+for(const [r,c] of out){const d=document.createElement('div');d.className='zz';d.style.cssText=`position:fixed;z-index:99999;left:${r.left-1}px;top:${r.top-1}px;width:${r.width+2}px;height:${r.height+2}px;background:${c}`;document.body.append(d)}}"""
+def snap(g):
+    if J.get('trim'):g.evaluate(CUT)
+    return g.screenshot()
 BX,BY,BW,BH=60,520,880,980;SH=[]
 with sync_playwright() as p:
     b=p.chromium.launch();g=None
@@ -31,9 +41,13 @@ with sync_playwright() as p:
             elif k=='js':g.evaluate(x)
             elif k=='click':g.click(x)
             elif k=='wait':g.wait_for_timeout(int(x))
-            elif k=='shot':sh.append(g.screenshot())
-        sh.append(g.screenshot());SH.append([Image.open(io.BytesIO(z)).convert('RGB').resize((BW,round(BW*vh/vw)),Image.LANCZOS) for z in sh])
+            elif k=='shot':sh.append(snap(g))
+        sh.append(snap(g));z=[Image.open(io.BytesIO(z)).convert('RGB') for z in sh];SH.append([x.resize((BW,round(BW*x.height/x.width)),Image.LANCZOS) for x in z])
     b.close()
+if '--shots' in A:
+    L=[z for x in SH if x for z in x];w=Image.new('RGB',(300*len(L),340),'#888')
+    for k,z in enumerate(L):w.paste(z.resize((290,round(290*z.height/z.width))),(300*k,0))
+    w.save(O+'/shots.png');sys.exit()
 # 3. 얹기
 def fit(d,t,z,mw,w='Black'):
     while d.textlength(t,font=f(w,z))>mw:z-=4

@@ -1,0 +1,88 @@
+{
+ "id": "payslip-1",
+ "trim": 1,
+ "title": "월급은 보냈는데, 명세서도 주셨나요?",
+ "desc": "기본급과 일한 시간을 넣으면 연장수당과 공제액을 어림하고 임금명세서를 만들어 줍니다. 화면 속 이름과 금액은 예시이며, 실제 공제액은 공단이 알려 준 금액을 쓰세요.",
+ "tags": [
+  "임금명세서",
+  "월급날",
+  "사장님",
+  "급여",
+  "소상공인"
+ ],
+ "color": "#ffe0cb",
+ "ink": "#1f2c4d",
+ "accent": "#a8380b",
+ "thumb": [
+  "월급명세서",
+  "주셨나요?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/payslip 화면",
+   "date": "2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "월급날 명세서도",
+    "주셨나요?"
+   ],
+   "say": "월급은 보냈는데, 명세서도 주셨나요?",
+   "do": [
+    "goto /payslip/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "기본급과 시간을",
+    "넣으면"
+   ],
+   "say": "기본급과 일한 시간을 넣으면,",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-base\").getBoundingClientRect().top+scrollY+(-44))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-mh\").getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "cap": [
+    "연장수당까지",
+    "계산합니다"
+   ],
+   "say": "연장수당과 공제액까지 계산합니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "명세서 한 장이",
+    "나옵니다"
+   ],
+   "say": "직원에게 줄 명세서 한 장이 나옵니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(-10))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(150))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "만들어 보세요"
+   ],
+   "url": "gipax.kr/payslip",
+   "say": "무료로 만들어 보세요. 지팍스 임금명세서."
+  }
+ ]
+}

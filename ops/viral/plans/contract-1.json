@@ -1,0 +1,88 @@
+{
+ "id": "contract-1",
+ "trim": 1,
+ "title": "첫 출근 날, 근로계약서 쓰셨나요?",
+ "desc": "일하는 시간과 월급을 넣으면 꼭 적을 항목이 담긴 근로계약서 초안이 나옵니다. 쉬는 시간과 최저임금 기준도 함께 살핍니다. 화면 속 이름과 금액은 예시이며, 초안은 회사 사정에 맞게 확인하고 쓰세요.",
+ "tags": [
+  "근로계약서",
+  "사장님",
+  "알바",
+  "첫출근",
+  "소상공인"
+ ],
+ "color": "#e3ede4",
+ "ink": "#142d20",
+ "accent": "#17603a",
+ "thumb": [
+  "근로계약서",
+  "쓰셨나요?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/contract 화면",
+   "date": "2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "첫 출근 날",
+    "계약서 쓰셨나요?"
+   ],
+   "say": "첫 출근 날, 근로계약서 쓰셨나요?",
+   "do": [
+    "goto /contract/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "시간과 월급을",
+    "넣으면"
+   ],
+   "say": "일하는 시간과 월급을 넣으면,",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-a\").getBoundingClientRect().top+scrollY+(-44))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-pay\").getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "cap": [
+    "쉬는 시간까지",
+    "살펴 줍니다"
+   ],
+   "say": "쉬는 시간과 최저임금까지 살펴 줍니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "초안이 바로",
+    "나옵니다"
+   ],
+   "say": "꼭 적을 항목이 담긴 초안이 바로 나옵니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(-10))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(150))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "먼저 써 보세요"
+   ],
+   "url": "gipax.kr/contract",
+   "say": "무료로 먼저 써 보세요. 지팍스 근로계약서."
+  }
+ ]
+}

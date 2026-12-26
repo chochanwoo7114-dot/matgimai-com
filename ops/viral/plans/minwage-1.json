@@ -1,0 +1,89 @@
+{
+ "id": "minwage-1",
+ "trim": 1,
+ "title": "2027년 시급 10,700원, 우리 월급은 괜찮을까요?",
+ "desc": "2027년 1월 1일부터 최저임금은 시간당 10,700원입니다(고용노동부 2026년 8월 5일 고시). 기본급과 매달 주는 수당, 일하는 시간을 넣으면 모자라는지, 얼마를 더 줘야 하는지 계산합니다. 화면 속 금액은 예시이며 참고용입니다.",
+ "tags": [
+  "최저임금",
+  "2027최저임금",
+  "사장님",
+  "월급계산",
+  "소상공인"
+ ],
+ "color": "#f7e3cf",
+ "ink": "#2f1722",
+ "accent": "#9c2f12",
+ "thumb": [
+  "월급 220만 원",
+  "모자랍니다"
+ ],
+ "sources": [
+  {
+   "value": "2027년 최저임금 시간급 10,700원, 월 2,236,300원",
+   "source": "고용노동부 보도자료 https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19744",
+   "date": "2026-08-05"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "월급 220만 원,",
+    "내년에도 될까요?"
+   ],
+   "say": "월급 220만 원, 내년에도 괜찮을까요?",
+   "do": [
+    "goto /minwage/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#fm\").getBoundingClientRect().top+scrollY+(10))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "1월부터 시급",
+    "10,700원입니다"
+   ],
+   "say": "1월부터 최저 시급은 10,700원입니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(0))"
+   ],
+   "read": "일월부터 최저 시급은 만 칠백 원입니다."
+  },
+  {
+   "cap": [
+    "한 달에 36,300원",
+    "모자랍니다"
+   ],
+   "say": "이 월급은 한 달에 36,300원이 모자랍니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "read": "이 월급은 한 달에 삼만 육천삼백 원이 모자랍니다."
+  },
+  {
+   "cap": [
+    "월급과 시간만",
+    "넣어 보세요"
+   ],
+   "say": "월급과 일하는 시간만 넣으면 바로 나옵니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#fm\").getBoundingClientRect().top+scrollY+(60))",
+    "shot x",
+    "js (e=>{e.value=\"2150000\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(\"#f-base\"))",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "먼저 확인하세요"
+   ],
+   "url": "gipax.kr/minwage",
+   "say": "무료로 먼저 확인하세요. 지팍스 최저임금 안심 확인."
+  }
+ ]
+}

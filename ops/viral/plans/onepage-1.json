@@ -1,0 +1,89 @@
+{
+ "id": "onepage-1",
+ "trim": 1,
+ "title": "명함만 건네고 끝내셨나요?",
+ "desc": "회사 이름과 하는 일, 자랑할 사실 세 가지를 넣으면 거래처에 보낼 한 장 소개서를 만들어 줍니다. 화면 속 회사는 지어낸 예시입니다.",
+ "tags": [
+  "회사소개서",
+  "영업",
+  "사장님",
+  "거래처",
+  "중소기업"
+ ],
+ "color": "#efdce8",
+ "ink": "#0c1433",
+ "accent": "#7c1f5c",
+ "thumb": [
+  "명함만",
+  "주셨나요?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/onepage 화면",
+   "date": "2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "명함만 건네고",
+    "끝내셨나요?"
+   ],
+   "say": "명함만 건네고 끝내셨나요?",
+   "do": [
+    "goto /onepage/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js (e=>{e.value=\"특허 2건\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(\"#f-p3\"))",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "우리가 하는 일과",
+    "자랑 세 가지"
+   ],
+   "say": "우리가 하는 일과 자랑 세 가지를 적으면,",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-pb\").getBoundingClientRect().top+scrollY+(-44))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-p1\").getBoundingClientRect().top+scrollY+(-44))"
+   ]
+  },
+  {
+   "cap": [
+    "한 장 소개서가",
+    "나옵니다"
+   ],
+   "say": "거래처에 보낼 한 장 소개서가 나옵니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(-10))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(150))"
+   ]
+  },
+  {
+   "cap": [
+    "자랑에는",
+    "사실만 적으세요"
+   ],
+   "say": "자랑에는 사실만 적으세요. 그래야 믿습니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-p2\").getBoundingClientRect().top+scrollY+(-34))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "만들어 보세요"
+   ],
+   "url": "gipax.kr/onepage",
+   "say": "무료로 만들어 보세요. 지팍스 한 장 소개서."
+  }
+ ]
+}

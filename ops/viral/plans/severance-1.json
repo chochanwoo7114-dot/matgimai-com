@@ -1,0 +1,87 @@
+{
+ "id": "severance-1",
+ "trim": 1,
+ "title": "직원이 그만두면 퇴직금은 얼마일까요?",
+ "desc": "입사일과 퇴사일, 최근 석 달 임금을 넣으면 퇴직금과 주어야 할 날짜를 어림합니다. 매달 모아 둘 금액도 나옵니다. 화면 속 이름과 금액은 예시이며 참고용입니다.",
+ "tags": [
+  "퇴직금",
+  "퇴직금계산",
+  "사장님",
+  "퇴사",
+  "소상공인"
+ ],
+ "color": "#fbe0d3",
+ "ink": "#23263a",
+ "accent": "#a33a12",
+ "thumb": [
+  "퇴직금",
+  "얼마일까요?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/severance 화면",
+   "date": "2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "직원이 그만두면",
+    "퇴직금은 얼마?"
+   ],
+   "say": "직원이 그만두면 퇴직금은 얼마일까요?",
+   "do": [
+    "goto /severance/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.querySelectorAll(\"input[type=date]\").forEach(e=>{var v=e.value.split(\"-\").map(Number);e.type=\"text\";e.value=v[0]+\". \"+v[1]+\". \"+v[2]+\".\"})",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-st\").getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "날짜와 임금을",
+    "넣으면"
+   ],
+   "say": "입사일과 퇴사일, 석 달 임금을 넣으면,",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-en\").getBoundingClientRect().top+scrollY+(-44))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-m3\").getBoundingClientRect().top+scrollY+(-44))"
+   ]
+  },
+  {
+   "cap": [
+    "퇴직금과 줄 날짜가",
+    "나옵니다"
+   ],
+   "say": "퇴직금과 주어야 할 날짜가 나옵니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "매달 모을 돈도",
+    "알려 줍니다"
+   ],
+   "say": "매달 모아 둘 돈도 미리 알려 줍니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(330))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "미리 계산하세요"
+   ],
+   "url": "gipax.kr/severance",
+   "say": "무료로 미리 계산하세요. 지팍스 퇴직금 미리보기."
+  }
+ ]
+}
