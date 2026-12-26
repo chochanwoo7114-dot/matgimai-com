@@ -213,6 +213,37 @@ def ghost_aa(s):
     h = s.find('</head>')
     return s[:h] + GHOST_AA + s[h:] if h >= 0 else s
 
+GBW_GO = '<span class="go">바로가기 →</span>'
+GBW_HERE = '<span class="go">지금 보고 계신 곳</span><span class="now">HERE</span>'
+def _norm_url(u):
+    u = (u or '').strip().lower().split('#')[0].split('?')[0]
+    u = re.sub(r'^https?://(www\.)?', '', u)
+    u = re.sub(r'(/index)?\.html$', '', u)
+    return u.rstrip('/')
+
+def gbw_here(s):
+    """GIP 패밀리 배너(.gbw)의 '지금 보고 계신 곳' 표시를 이 페이지 주소(canonical)에 맞춤(2026-12-27 협의체).
+    맞는 칸이 없으면 손대지 않음. 여러 번 실행해도 결과 같음."""
+    m = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', s) or re.search(r'<link[^>]*href="([^"]+)"[^>]*rel="canonical"', s)
+    if not m:
+        return s
+    me = _norm_url(m.group(1))
+    secs = re.findall(r'<section class="gbw[^"]*"[^>]*>.*?</section>', s, flags=re.S)
+    if not any(_norm_url(h) == me for b in secs for h in re.findall(r'<a href="([^"]+)"', b)):
+        return s
+    def sec(ms):
+        body = ms.group(0)
+        def one(x):
+            href, attrs, inner = x.group(1), x.group(2), x.group(3)
+            attrs = attrs.replace(' aria-current="page"', '')
+            inner = inner.replace(GBW_HERE, GBW_GO)
+            if _norm_url(href) == me:
+                attrs += ' aria-current="page"'
+                inner = inner.replace(GBW_GO, GBW_HERE)
+            return f'<a href="{href}"{attrs}>{inner}</a>'
+        return re.sub(r'<a href="([^"]+)"([^>]*)>(.*?)</a>', one, body, flags=re.S)
+    return re.sub(r'<section class="gbw[^"]*"[^>]*>.*?</section>', sec, s, flags=re.S)
+
 def maintain(s):
     """매일 유지 단계: 제목 순서·FAQ 검색·첫 화면 흔들림."""
     s = fix_gmh_heading(s)
@@ -223,6 +254,7 @@ def maintain(s):
         s = add_faq_search(s)
     s = early_gap_css(s)
     s = add_dailymoney(s)
+    s = gbw_here(s)
     try:
         from cross import add_cross  # 24개 홈 교차 추천 띠(2026-12-11 판매 마스터 매뉴얼)
         s = add_cross(s)
