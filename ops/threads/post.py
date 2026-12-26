@@ -276,6 +276,8 @@ def main():
         res = {}
         print(f"[{item_id(q)}] {q['text'].splitlines()[0]}")
         for name, fn in CHANNELS:
+            if q.get("only") and name not in q["only"]:   # 채널을 정해 둔 글은 그 채널에만
+                continue
             try:
                 res[name] = fn(q["text"], media)
             except urllib.error.HTTPError as e:
