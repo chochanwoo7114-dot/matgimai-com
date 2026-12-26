@@ -1,0 +1,11366 @@
+{
+"at": "2026-12-26 11:05",
+"homes": 2578,
+"screens": 4177,
+"files": 6595,
+"min": 46,
+"fail": {
+"https://baroapp.kr/": [
+[
+29,
+328,
+"첫 화면에 큰 제목이 보인다",
+"1742.71875"
+]
+],
+"https://bojo24.co.kr/": [
+[
+29,
+328,
+"첫 화면에 큰 제목이 보인다",
+"2839.78125"
+]
+],
+"https://bizauto.co.kr/#webmall": [
+[
+29,
+328,
+"첫 화면에 큰 제목이 보인다",
+"13594.90234375"
+],
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"5592"
+],
+[
+56,
+366,
+"글자와 바탕이 뚜렷이 구분된다",
+"경쟁력 10 4.39"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"501196"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"5.7"
+]
+],
+"https://gipguard.kr/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"5401"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"3.2"
+]
+],
+"https://intelcore.kr/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"6494"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"571001"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"4.5"
+],
+[
+5,
+205,
+"http로 들어와도 안전한 주소로 옮겨 준다",
+"200"
+]
+],
+"https://bizauto.co.kr/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"7809"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"501196"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"4.8"
+]
+],
+"https://intelcore.kr/qlens": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"6367"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"533274"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"3.5"
+]
+],
+"https://globalinvestpartner.com/": [
+[
+29,
+328,
+"첫 화면에 큰 제목이 보인다",
+"6581.8681640625"
+],
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"7664"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"488989"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"4.5"
+],
+[
+5,
+205,
+"http로 들어와도 안전한 주소로 옮겨 준다",
+"200"
+]
+],
+"https://kidsmoneyai.com/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"5758"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"3.7"
+],
+[
+5,
+205,
+"http로 들어와도 안전한 주소로 옮겨 준다",
+"200"
+]
+],
+"https://matgimai.com/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"5519"
+]
+],
+"https://newsengineai.com/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"6074"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"520755"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"3.7"
+],
+[
+5,
+205,
+"http로 들어와도 안전한 주소로 옮겨 준다",
+"200"
+]
+],
+"https://policyfund.co.kr/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"6189"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"3.3"
+],
+[
+5,
+205,
+"http로 들어와도 안전한 주소로 옮겨 준다",
+"200"
+]
+],
+"https://intelcore.kr/solo/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"8781"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"565515"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"6.8"
+]
+],
+"https://www.gipax.kr/": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"13197"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"932248"
+],
+[
+50,
+355,
+"모두 합쳐 3MB를 넘지 않는다",
+"4286981"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"9.4"
+]
+],
+"https://www.gipax.kr/calldesk/": [
+[
+31,
+330,
+"폭 320px 휴대폰에서도 넘치지 않는다",
+"3"
+]
+],
+"https://www.gipax.kr/agentbuild": [
+[
+29,
+328,
+"첫 화면에 큰 제목이 보인다",
+"2195.9990234375"
+],
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"6645"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"485980"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"3.7"
+]
+],
+"https://www.gipax.kr/content": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"6936"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"504945"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"5.0"
+]
+],
+"https://www.gipax.kr/creator": [
+[
+52,
+359,
+"화면 조각이 5,000개를 넘지 않는다",
+"6805"
+],
+[
+49,
+354,
+"화면 파일이 500KB를 넘지 않는다",
+"493212"
+],
+[
+51,
+357,
+"3초 안에 열린다",
+"4.9"
+]
+],
+"https://www.gipax.kr/kbeauty": [
+[
+34,
+335,
+"그림이 찌그러지지 않는다",
+"https://www.gipax.kr/kbeauty-ci.svg"
+]
+],
+"https://www.gipax.kr/kwave/": [
+[
+29,
+328,
+"첫 화면에 큰 제목이 보인다",
+"1280.453125"
+],
+[
+50,
+355,
+"모두 합쳐 3MB를 넘지 않는다",
+"4372455"
+]
+],
+"https://www.gipax.kr/tax/": [
+[
+29,
+328,
+"첫 화면에 큰 제목이 보인다",
+"1026.765625"
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/homes/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/salim/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/jip/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/call-note/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/parking-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/transit-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/power-save/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/food-waste/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/nurse-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/claim-bills/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/after-class/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/kid-saving/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/rent-change/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/landlord-fix/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/neighbor-pact/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/move-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/house-budget/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/delivery-net/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/local-resume/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/farm-diary/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/city/r/return-farm/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/in/once/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/in/trash/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/in/fix/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/sa-cash-days/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ar-age/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ccc/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-loan-room/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-discount-early/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-fixed-cut/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sale-mix/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-price-floor/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bonus-pool/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-invest-back/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-lease-buy/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bank-visit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-month-goal/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-delay-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-invest-split/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-refund-cash/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-partner-split/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-insure-need/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-crisis-30/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-vat-set/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-owner-pay/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tax-year/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-receipt-miss/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ent-limit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-depr/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-car-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-einvoice/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-withhold/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-corp-tax/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bad-debt/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tax-audit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-close-month/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sole-corp/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-loan-owner/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-keep-tax/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-invest-credit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cash-receipt/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-new-biz-tax/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tax-ask/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tax-late/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-hire-day/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-idle-pay/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-leave-day/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-parent-leave/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-raise-plan/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-flex-week/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-turnover/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-interview-score/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-offer/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-warn/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-harass/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-senior-hire/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-disabled/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-notice-staff/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ot-check/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-training-refund/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-first-90/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-wage-table/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-gap-cover/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-one-on-one/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-demand-1/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-demand-2/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cert-mail/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-time-limit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-court-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sub-60/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-index-price/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-contract-read/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-nda/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-mou/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-late-penalty/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-client-risk/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-guarantee/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tech-ask/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-partial-pay/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cancel/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-accept/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-objection/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-contract-end/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-receipt-money/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-quote-win/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-quote-follow/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-visit-plan/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-customer-one/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cold-mail/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-expo/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-price-3/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sorry/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-commission/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-lost-client/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bid-price/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-meeting-note/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-min-order/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-reply-speed/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-export-first/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-region-test/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-review-ask/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-warranty-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-raise-letter/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-new-client/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-buy-compare/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-dead-stock/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-safe-stock/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-order-size/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-stock-count/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-abc/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-pallet/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-dim-weight/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-truck/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-pack-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-po/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-vendor-score/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-two-vendor/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-import-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-warehouse/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-expire/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-receive/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-route/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-short-claim/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-share-buy/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-oee/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-takt/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bottleneck/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-defect-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-pareto/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-5why/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-work-std/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sample/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cpk/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-machine-hour/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-setup/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-make-buy/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-lead/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-yield/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-maint/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-complaint/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-5s/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-energy/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-plan-week/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-rework/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-risk/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-safety-edu/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-accident/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-serious/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-heat/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cold/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-msds/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ladder/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-duty-year/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-confined/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-fire/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-noise/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-lift-weight/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-privacy/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-safety-talk/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-contractor/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-near-miss/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-subsidy-safe/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-night-work/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-inspect-come/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-shop-net/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ad-budget/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-detail/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-shop-law/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-refund-rule/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-photo-list/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-news/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-insta-week/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-review-rate/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-faq/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-coupon/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-channel/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-live-stock/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-notice-delay/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ad-claim/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-repeat/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-gov-shop/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-catalog/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-search-word/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-event/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-first/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-save/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-rule/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-ask/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-30/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-check/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-data-ready/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-auto-find/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sw-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-hack/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-support-fit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-plan-1/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-dash/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-week-goal/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-succession/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-know-how/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-meeting-cut/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-grow-hire/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-file-name/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-year-plan/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-rpm/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-turn-time/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-mill-time/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-drill/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-tap-hole/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-power/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-rough/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-taper/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-tool-life/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-cycle-quote/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-shear/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-bend-force/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-flat/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-nest/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-clear/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-laser/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-draw/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-stroke/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-coil/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-press-start/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-weld-rod/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-heat-input/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-preheat/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-weld-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-fillet/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-torque/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-gas/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-weld-defect/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-wps/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-assy/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-cast-weight/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-shrink/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-melt-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-cool-cast/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-forge-cut/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-furnace/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-hard/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-cast-defect/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-heat-batch/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-heat-order/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-plate-time/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-area/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-plate-quote/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-rinse/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-dragout/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-bath-add/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-plate-defect/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-line/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-plate-env/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-paint/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-mold-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-mold-quote/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-clamp/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-cooling/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-mold-shrink/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-mold-card/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-mold-keep/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-mold-plan/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-trial/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-cavity/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-weight/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-bar-cut/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-scrap/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-alt/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-small-lot/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-sub-check/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-steel-rise/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-quote-note/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-weld-frame/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-stock-steel/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-stack/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-it/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-fit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-temp-size/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-inch/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-first-check/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-drawing/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-calib/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-screw/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-report/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-coolant/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-air-leak/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-air-size/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-motor/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-pulley/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-cylinder/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-tool-crib/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-breakdown/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-retire/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-move/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-light-curtain/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-sling/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-grind-wheel/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-hood/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-loto/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-forklift/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-crane/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-waste/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-carbon/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s0-weld-safe/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cycle/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-clamp/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cool/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-shrink/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-shot/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-dry/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cavity/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-quote/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-defect/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-start/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-film-w/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-roll-d/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-extrude/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-pipe/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-gauge/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-vacuum/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-sheet-cut/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-bag/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-change/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-ext-check/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-cure/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-phr/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-rub-sg/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-oring/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-spring/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-mix-fill/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-rub-shelf/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-rub-quote/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-rub-pick/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-roll-safe/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-blend/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-master/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-regrind/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-density/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-resin-price/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-bigbag/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-moist/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-carbon/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-recycle-say/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-resin-in/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-dilute/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-mix-two/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-molar/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-neutral/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-scaleup/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-tank/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-visc/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-heat/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-density-l/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-batch/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-cost/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-date/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-label/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-allergen/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-ad/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-micro/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-hlb/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-stable/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-fill/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-cos-export/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-tab-weight/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-tab-batch/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-md-class/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-potency/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-gmp-renew/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-clean-room/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-steril/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-lot-trace/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-md-label/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-deviation/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-kreach/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-dg-qty/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-ate/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-ghs/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-msds-16/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-separate/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-plastic-levy/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-chem-year/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-msds-ask/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-chem-permit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-tensile/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-mfi/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-color-de/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-peel/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-aging/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-leak/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-warp/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-aql/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-coa/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-mold-first/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-vent/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-lel/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-glove/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-static/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-voc/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-spill/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-eye/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-energy/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-fire-chem/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-burn/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/visit/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/perks/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/desk/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/desk/notice/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+85,
+19,
+"저장이나 복사",
+""
+]
+],
+"https://www.gipax.kr/proof/": [
+[
+77,
+11,
+"이어지는 다른 홈",
+""
+],
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/dapmoa/": [
+[
+73,
+7,
+"가격이나 무료 표시",
+""
+],
+[
+84,
+18,
+"AI 질문 창",
+""
+]
+],
+"https://www.gipax.kr/ten/": [
+[
+84,
+18,
+"AI 질문 창",
+""
+],
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/music/": [
+[
+85,
+19,
+"저장이나 복사",
+""
+]
+],
+"https://www.gipax.kr/sme/s1-eye/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-film-w/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-fire-chem/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-gauge/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-ghs/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-glove/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-gmp-renew/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-heat/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-kreach/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-leak/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-lel/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-lot-trace/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-master/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-md-class/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-md-label/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-mfi/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-mix-fill/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-mix-two/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-moist/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-molar/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-mold-first/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-msds-16/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-msds-ask/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-neutral/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-oring/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-peel/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-phr/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-pipe/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-plastic-levy/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-potency/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-quote/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-recycle-say/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-regrind/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-resin-in/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-resin-price/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-roll-d/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-roll-safe/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-rub-pick/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-rub-quote/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-rub-sg/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-rub-shelf/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-scaleup/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-separate/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-sheet-cut/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-shot/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-shrink/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-spill/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-spring/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-start/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-static/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-steril/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-tab-batch/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-tab-weight/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-tank/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-tensile/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-vacuum/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-vent/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-visc/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-voc/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/s1-warp/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-5s/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-5why/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-abc/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-accept/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-accident/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ad-budget/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ad-claim/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-30/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-ask/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-check/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-first/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-rule/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ai-save/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ar-age/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-auto-find/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bad-debt/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bank-visit/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bid-price/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bonus-pool/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-bottleneck/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-buy-compare/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cancel/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-car-cost/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cash-days/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cash-receipt/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-catalog/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ccc/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cert-mail/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-channel/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-client-risk/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-close-month/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cold-mail/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cold/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-commission/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-complaint/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-confined/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-contract-end/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-contract-read/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-contractor/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-corp-tax/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-coupon/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-court-cost/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-cpk/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-crisis-30/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-customer-one/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-dash/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-data-ready/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-dead-stock/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-defect-cost/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-delay-cost/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-demand-1/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-demand-2/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-depr/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-detail/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-dim-weight/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-disabled/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-discount-early/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-duty-year/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-einvoice/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-energy/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ent-limit/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-event/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-expire/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-expo/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-export-first/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-faq/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-file-name/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-fire/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-first-90/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-fixed-cut/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-flex-week/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-gap-cover/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-gov-shop/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-grow-hire/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-guarantee/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-hack/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-harass/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-heat/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-hire-day/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-idle-pay/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-import-cost/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-index-price/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-inspect-come/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-insta-week/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-insure-need/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-interview-score/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-invest-back/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-invest-credit/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-invest-split/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-keep-tax/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-know-how/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ladder/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-late-penalty/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-lead/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-lease-buy/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-leave-day/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-lift-weight/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-live-stock/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-loan-owner/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-loan-room/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-lost-client/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-machine-hour/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-maint/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-make-buy/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-meeting-cut/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-meeting-note/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-min-order/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-month-goal/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-mou/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-msds/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-nda/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-near-miss/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-new-biz-tax/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-new-client/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-news/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-night-work/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-noise/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-notice-delay/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-notice-staff/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-objection/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-oee/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-offer/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-one-on-one/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-order-size/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-ot-check/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-owner-pay/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-pack-cost/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-pallet/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-parent-leave/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-pareto/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-partial-pay/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-partner-split/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-photo-list/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-plan-1/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-plan-week/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-po/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-price-3/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-price-floor/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-privacy/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-quote-follow/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-quote-win/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-raise-letter/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-raise-plan/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-receipt-miss/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-receipt-money/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-receive/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-refund-cash/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-refund-rule/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-region-test/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-repeat/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-reply-speed/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-review-ask/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-review-rate/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-rework/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-risk/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-route/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-safe-stock/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-safety-edu/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-safety-talk/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sale-mix/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sample/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-search-word/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-senior-hire/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-serious/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-setup/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-share-buy/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-shop-law/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-shop-net/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-short-claim/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sole-corp/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sorry/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-stock-count/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sub-60/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-subsidy-safe/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-succession/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-support-fit/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-sw-cost/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-takt/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tax-ask/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tax-audit/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tax-late/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tax-year/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-tech-ask/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-time-limit/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-training-refund/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-truck/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-turnover/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-two-vendor/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-vat-set/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-vendor-score/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-visit-plan/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-wage-table/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-warehouse/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-warn/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-warranty-cost/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-week-goal/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-withhold/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-work-std/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-year-plan/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/sa-yield/a.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sme/work/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/solutioncheck/app.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/solutioncheck/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/solutioncheck/send.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/spend/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/stock/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/stock/renew.html": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/story/en/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/story/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/stylistpay/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/sub/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/subcontract/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/subcut/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/tax/pro/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/tax/renew.html": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/tax/self/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/tax/shop/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/ten/app.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/ten/send.js": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/1/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/10/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/100/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/1000/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/101/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/102/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/103/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/104/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/105/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/106/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/107/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/108/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/109/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/11/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/110/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/111/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/112/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/113/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/114/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/115/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/116/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/117/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/118/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/119/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/12/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/120/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/121/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/122/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/123/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/124/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/125/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/126/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/127/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/128/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/129/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/13/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/130/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/131/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/132/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/133/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/134/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/135/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/136/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/137/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/138/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/139/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/14/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/140/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/141/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/142/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/143/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/144/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/145/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/146/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/147/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/148/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/149/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/15/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/150/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/151/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/152/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/153/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/154/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/155/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/156/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/157/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/158/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/159/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/16/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/160/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/161/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/162/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/163/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/164/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/165/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/166/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/167/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/168/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/169/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/17/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/170/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/171/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/172/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/173/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/174/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/175/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/176/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/177/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/178/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/179/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/18/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/180/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/181/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/182/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/183/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/184/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/185/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/186/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/187/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/188/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/189/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/19/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/190/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/191/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/192/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/193/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/194/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/195/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/196/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/197/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/198/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/199/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/2/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/20/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/200/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/201/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/202/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/203/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/204/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/205/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/206/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/207/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/208/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/209/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/21/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/210/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/211/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/212/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/213/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/214/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/215/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/216/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/217/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/218/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/219/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/22/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/220/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/221/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/222/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/223/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/224/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/225/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/226/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/227/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/228/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/229/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/23/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/230/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/231/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/232/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/233/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/234/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/235/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/236/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/237/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/238/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/239/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/24/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/240/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/241/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/242/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/243/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/244/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/245/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/246/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/247/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/248/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/249/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/25/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/250/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/251/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/252/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/253/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/254/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/255/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/256/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/257/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/258/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/259/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/26/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/260/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/261/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/262/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/263/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/264/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/265/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/266/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/267/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/268/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/269/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/27/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/270/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/271/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/272/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/273/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/274/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/275/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/276/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/277/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/278/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/279/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/28/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/280/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/281/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/282/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/283/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/284/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/285/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/286/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/287/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/288/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/289/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/29/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/290/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/291/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/292/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/293/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/294/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/295/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/296/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/297/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/298/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/299/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/3/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/30/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/300/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/301/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/302/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/303/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/304/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/305/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/306/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/307/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/308/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/309/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/31/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/310/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/311/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/312/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/313/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/314/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/315/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/316/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/317/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/318/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/319/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/32/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/320/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/321/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/322/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/323/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/324/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/325/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/326/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/327/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/328/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/329/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/33/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/330/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/331/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/332/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/333/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/334/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/335/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/336/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/337/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/338/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/339/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/34/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/340/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/341/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/342/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/343/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/344/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/345/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/346/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/347/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/348/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/349/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/35/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/350/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/351/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/352/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/353/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/354/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/355/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/356/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/357/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/358/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/359/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/36/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/360/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/361/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/362/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/363/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/364/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/365/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/366/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/367/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/368/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/369/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/37/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/370/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/371/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/372/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/373/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/374/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/375/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/376/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/377/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/378/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/379/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/38/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/380/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/381/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/382/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/383/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/384/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/385/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/386/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/387/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/388/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/389/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/39/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/390/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/391/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/392/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/393/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/394/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/395/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/396/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/397/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/398/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/399/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/4/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/40/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/400/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/401/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/402/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/403/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/404/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/405/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/406/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/407/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/408/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/409/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/41/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/410/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/411/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/412/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/413/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/414/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/415/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/416/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/417/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/418/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/419/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/42/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/420/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/421/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/422/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/423/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/424/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/425/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/426/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/427/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/428/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/429/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/43/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/430/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/431/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/432/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/433/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/434/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/435/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/436/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/437/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/438/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/439/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/44/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/440/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/441/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/442/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/443/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/444/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/445/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/446/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/447/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/448/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/449/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/45/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/450/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/451/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/452/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/453/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/454/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/455/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/456/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/457/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/458/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/459/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/46/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/460/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/461/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/462/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/463/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/464/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/465/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/466/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/467/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/468/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/469/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/47/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/470/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/471/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/472/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/473/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/474/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/475/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/476/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/477/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/478/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/479/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/48/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/480/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/481/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/482/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/483/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/484/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/485/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/486/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/487/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/488/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/489/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/49/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/490/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/491/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/492/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/493/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/494/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/495/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/496/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/497/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/498/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/499/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/5/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/50/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/500/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/501/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/502/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/503/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/504/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/505/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/506/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/507/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/508/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/509/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+],
+"https://www.gipax.kr/teum/51/": [
+[
+1,
+201,
+"주소를 열면 바로 나온다",
+"429"
+]
+]
+},
+"sha": {
+"bizauto-co-kr": "73dfe5e5798cba04faf34f1646a751af3b2460b2",
+"intelcore-kr": "6120f36bbfa44a161c2dce4102d478dfbd70442e",
+"globalinvestpartner-com": "74fe0ee84730c5523e9db1bb784116d86b5ae618",
+"matgimai-com": "690e0c2968144aaafd2428cadc4977319a09a75f",
+"gipax-kr": "0889e183caeec47ae50bea8ecfa382c42e1796b7",
+"policyfund-co-kr": "7ab3c5329f14c43891c7533e4a8bef4981579649",
+"bojo24": "574a4151ff53cbeac348207e8ee3a09230abf231",
+"fingame-kr": "bc6ee2fdd83b88368fa614abd2c8e0a8b4cd6068",
+"newsengineai-com": "a096e070e1aedc85b551daed48da6ae8f30518fc",
+"kidsmoneyai-kr": "d781a45ab61e88df4ed8a2d92f4ea0df4c1feb79",
+"ceo100portal-com": "d1203664768ca32e5cd912e38dfe282846d6ebaf",
+"gipguard-kr": "a393b70c2e5aade74a22ac42b1279dac19f82c2d",
+"baroapp-kr": "5ba3716b7550e3c279c75ebaa98a37ffcbbd7015",
+"hellolaw-kr": "e8ca59a7bae7ee8d1580c30b4a83c2542c6d00f3"
+},
+"hard": 1000
+}
