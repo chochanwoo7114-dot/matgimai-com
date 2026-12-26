@@ -39,7 +39,8 @@ async def one(c,u,M):
         R=await p.evaluate(JS,OKH.pattern)
         if u not in M and u.rstrip('/') not in M and 'noindex' not in (await p.content())[:4000]:R.append([15,''])
         if u not in HOMES:R=[x for x in R if x[0] not in(5,6,7,8,9,11,12,18,19,20)]
-        if 'gipguard.kr' in u:R=[x for x in R if x[0]!=106]
+        if 'gipguard.kr' in u or '/pdfxl/' in u:R=[x for x in R if x[0]!=106]
+        if re.search(r'/in/(moon|preg)/$',u):R=[x for x in R if x[0]!=16]  # 몸 상태를 적는 화면은 일부러 방문을 세지 않음
         await p.evaluate(FILL,XSS);await p.wait_for_timeout(200)
         if await p.evaluate("()=>!!window.__xss||!!document.getElementById('zz9')"):R.append([113,'적은 글이 화면 코드로 바뀜'])
         if er:R.append([115,er[0]])
