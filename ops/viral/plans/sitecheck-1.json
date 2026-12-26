@@ -1,0 +1,90 @@
+{
+ "id": "sitecheck-1",
+ "title": "우리 기관 홈페이지, 주민번호가 떠 있다면?",
+ "desc": "기관 홈페이지를 처음부터 끝까지 살펴 드러난 개인정보, 끊긴 링크, 깨진 화면을 찾아 드립니다. 고치는 법까지 적은 보고서 견본을 먼저 보세요. 화면 속 기관은 지어낸 곳입니다. 담당자가 허락한 홈페이지만 봅니다.",
+ "tags": [
+  "공공기관",
+  "홈페이지관리",
+  "개인정보보호",
+  "웹접근성",
+  "전산담당자"
+ ],
+ "color": "#e9f0f7",
+ "ink": "#121a24",
+ "accent": "#a80f27",
+ "thumb": [
+  "주민번호가",
+  "떠 있다면?"
+ ],
+ "sources": [
+  {
+   "value": "문제 15가지",
+   "source": "gipax.kr/sitecheck 견본 시험",
+   "date": "2026-12-26"
+  }
+ ],
+ "category": "SCIENCE_TECHNOLOGY",
+ "scenes": [
+  {
+   "cap": [
+    "홈페이지에 주민번호가",
+    "떠 있다면?"
+   ],
+   "say": "우리 기관 홈페이지에 주민번호가 떠 있다면?",
+   "view": [
+    320,
+    356
+   ],
+   "do": [
+    "goto /sitecheck/",
+    "js document.body.style.zoom=1.24;var t=document.querySelector(\"tbody th\");t.parentNode.scrollIntoView();scrollBy(0,-14)"
+   ]
+  },
+  {
+   "cap": [
+    "깨진 곳을 찾아",
+    "빨간 네모를 칩니다"
+   ],
+   "say": "처음부터 끝까지 살펴 깨진 곳에 빨간 네모를 칩니다.",
+   "do": [
+    "js document.body.style.zoom=1;[].forEach.call(document.querySelectorAll(\".look>div:first-child\"),e=>e.style.display=\"none\")",
+    "js var q=document.querySelector(\".ph\");q.style.cssText=\"width:290px;height:320px;margin:0\";document.querySelector(\".look\").style.padding=\"0 10px\";document.querySelector(\".ph img\").style.cssText=\"width:178%;max-width:none;margin:-250px 0 0 -10px\";q.scrollIntoView();scrollBy(0,-14)",
+    "shot x",
+    "js document.querySelector(\"[data-k=link-name]\").click()",
+    "wait 400",
+    "js var q=document.querySelector(\".ph\");q.style.cssText=\"width:290px;height:320px;margin:0\";document.querySelector(\".look\").style.padding=\"0 10px\";document.querySelector(\".ph img\").style.cssText=\"width:178%;max-width:none;margin:-130px 0 0 -10px\";q.scrollIntoView();scrollBy(0,-14)"
+   ]
+  },
+  {
+   "cap": [
+    "고칠 순서를",
+    "보고서로 드려요"
+   ],
+   "say": "무엇부터 고칠지 쉬운 말로 보고서에 적어 드립니다.",
+   "do": [
+    "js var i=document.querySelectorAll(\".doc img\")[0];i.loading=\"eager\";i.parentNode.style.cssText=\"display:block;height:330px;overflow:hidden;width:300px\";i.style.cssText=\"width:292%;max-width:none;margin:-362px 0 0 -68px\";i.parentNode.scrollIntoView();scrollBy(0,-10)",
+    "wait 700"
+   ]
+  },
+  {
+   "cap": [
+    "다음 달에는",
+    "달라진 것만"
+   ],
+   "say": "다음 달에는 고쳐진 것과 새로 생긴 것만 견줍니다.",
+   "do": [
+    "js var i=document.querySelectorAll(\".doc img\")[1];i.loading=\"eager\";i.parentNode.style.cssText=\"display:block;height:330px;overflow:hidden;width:300px\";i.style.cssText=\"width:330%;max-width:none;margin:-62px 0 0 -72px\";i.parentNode.scrollIntoView();scrollBy(0,-10)",
+    "wait 700"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "한 번 무료로",
+    "봐 드립니다"
+   ],
+   "url": "gipax.kr/sitecheck",
+   "say": "한 번은 무료로 봐 드립니다. 지팍스 홈페이지 점검."
+  }
+ ]
+}

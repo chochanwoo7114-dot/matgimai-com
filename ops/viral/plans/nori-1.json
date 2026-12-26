@@ -1,0 +1,113 @@
+{
+ "id": "nori-1",
+ "title": "어르신께 먼저 여쭤보세요. 오늘 뭐 하실래요?",
+ "desc": "주야간보호센터와 요양원 거실의 큰 화면에서 바로 여는 놀이 세 가지입니다. 윷놀이, 장보기, 속담 잇기. 끝나면 활동 기록 초안이 나옵니다. 무료이고 가입이 없습니다. 돈을 걸지 않으며 치료용이 아닙니다.",
+ "tags": [
+  "주간보호센터",
+  "요양원",
+  "사회복지사",
+  "어르신놀이",
+  "윷놀이"
+ ],
+ "color": "#f2c14e",
+ "ink": "#1b1a2e",
+ "accent": "#8f1522",
+ "thumb": [
+  "오늘 뭐",
+  "하실래요?"
+ ],
+ "sources": [
+  {
+   "value": "기록 다섯 가지",
+   "source": "2026년 주야간보호 평가 매뉴얼",
+   "date": "2025-12"
+  }
+ ],
+ "category": "PEOPLE_BLOGS",
+ "scenes": [
+  {
+   "cap": [
+    "어르신,",
+    "오늘 뭐 하실래요?"
+   ],
+   "say": "어르신, 오늘 뭐 하실래요?",
+   "view": [
+    372,
+    414
+   ],
+   "do": [
+    "goto /nori/",
+    "js names.value=\"김보기, 이보기, 박보기\";voice.checked=false;document.querySelector(\".top\").style.display=\"none\";document.querySelector(\".three\").scrollIntoView();scrollBy(0,-14)"
+   ]
+  },
+  {
+   "cap": [
+    "단추 하나로",
+    "윷이 날아갑니다"
+   ],
+   "say": "큰 단추 하나를 누르면 윷이 날아갑니다.",
+   "do": [
+    "click [data-g=yut]",
+    "js NORI_FORCE=0;document.querySelector(\"#stage\").scrollTop=62",
+    "shot x",
+    "js document.querySelector(\".go\").click()",
+    "wait 260",
+    "js document.querySelector(\"#stage\").scrollTop=400",
+    "shot x",
+    "wait 1500",
+    "js document.querySelector(\"#stage\").scrollTop=400"
+   ]
+  },
+  {
+   "cap": [
+    "장도 보고",
+    "돈도 냅니다"
+   ],
+   "say": "장보기 쪽지를 보고 골라 담고, 돈도 내 봅니다.",
+   "do": [
+    "js NORI.start(\"shop\")",
+    "wait 200",
+    "js document.querySelector(\"#stage\").scrollTop=150"
+   ]
+  },
+  {
+   "cap": [
+    "속담을 잇다 보면",
+    "옛이야기가 나와요"
+   ],
+   "say": "속담을 잇다 보면 옛이야기가 나옵니다.",
+   "do": [
+    "js NORI.start(\"sok\")",
+    "wait 200",
+    "js document.querySelector(\"#stage\").scrollTop=60",
+    "shot x",
+    "js [...document.querySelectorAll(\".pick button\")].pop().click()",
+    "wait 300",
+    "js document.querySelector(\"#stage\").scrollTop=60"
+   ]
+  },
+  {
+   "cap": [
+    "끝나면 활동 기록",
+    "초안까지"
+   ],
+   "say": "끝나면 활동 기록 초안까지 나옵니다.",
+   "do": [
+    "js [...document.querySelectorAll(\"#stage button\")].find(b=>/기록/.test(b.textContent)).click()",
+    "wait 400",
+    "js document.body.style.zoom=1.15;document.querySelector(\".floor\").style.display=\"none\";document.querySelector(\"#r-m\").scrollIntoView({block:\"center\"})",
+    "shot x",
+    "js document.querySelector(\"#r-t\").scrollIntoView({block:\"center\"})"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료입니다",
+    "거실에서 써 보세요"
+   ],
+   "url": "gipax.kr/nori",
+   "say": "무료입니다. 우리 센터 거실에서 써 보세요. 지팍스 놀이판."
+  }
+ ]
+}
