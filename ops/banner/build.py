@@ -40,7 +40,7 @@ shutil.rmtree('b',ignore_errors=True);os.makedirs('b')
 with sync_playwright() as pw:
     br=pw.chromium.launch();pg=br.new_page(viewport=dict(width=1500,height=300))
     for x in A:
-        s=x['src'];o=f"m/{x['i']:03d}.png"
+        pg.set_viewport_size(dict(width=1500,height=420));s=x['src'];o=f"m/{x['i']:03d}.png"
         if s.startswith('draw') or s.endswith('.svg'):
             t=sv(DR[s[5:]]) if s.startswith('draw') else open(s).read()
             b=base64.b64encode(t.encode()).decode()
@@ -48,6 +48,7 @@ with sync_playwright() as pw:
             im=Image.open(io.BytesIO(pg.screenshot(clip=dict(x=0,y=0,width=400,height=400))))
         else: im=Image.open(s)
         norm(im).save(o)
+    pg.set_viewport_size(dict(width=1500,height=300))
     for x in A:
         b=base64.b64encode(open(f"m/{x['i']:03d}.png",'rb').read()).decode()
         pg.set_content(f'<style>{CSS}</style><div class="b"><img src="data:image/png;base64,{b}"><div class="t"><div class="e">{esc(x["e"])}</div><div class="k">{esc(x["n"])}</div><div class="d">{esc(x["d"])}</div></div></div>')
@@ -59,13 +60,13 @@ with sync_playwright() as pw:
         Image.open(io.BytesIO(pg.screenshot())).convert('RGB').save('b/'+x['f'])
     br.close()
 # 한 장
-W=Image.new('RGB',(5*770+20,37*170+20),'white')
+W=Image.new('RGB',(5*770+20,-(-len(A)//5)*170+20),'white')
 for x in A:
     k=x['i']-1;W.paste(Image.open('b/'+x['f']).convert('RGB').resize((750,150),Image.LANCZOS),(20+k%5*770,20+k//5*170))
 W.save('sheet.png')
 # 마크 묶음
-S=Image.new('RGB',(14*150,14*150),'white')
+S=Image.new('RGB',(15*150,15*150),'white')
 for x in A:
-    k=x['i']-1;S.paste(Image.open(f"m/{x['i']:03d}.png").resize((150,150),Image.LANCZOS),(k%14*150,k//14*150))
+    k=x['i']-1;S.paste(Image.open(f"m/{x['i']:03d}.png").resize((150,150),Image.LANCZOS),(k%15*150,k//15*150))
 S.save('sprite.webp',quality=88,method=6)
 json.dump([{k:x[k] for k in('i','c','n','e','d','u','f')}|{'new':x.get('new',0)} for x in A],open('list.json','w'),ensure_ascii=False)

@@ -1,6 +1,6 @@
 import json,os
 G='/home/claude/gipax-kr/';BA='/home/claude/chochanwoo7114-dot/baroapp-kr/'
-A=[x for x in json.load(open('/tmp/all2.json')) if x['n']!='핀게임']
+A=[x for x in json.load(open('/home/claude/bnr/all2.json')) if x['n']!='핀게임']
 for x in A:
     s=x.pop('src'); x['src']=s if s.startswith('/home/claude/ch') or s.startswith('/home/claude/bnr') else os.path.normpath(G+s)
 fix={'남는장사':G+'margin/mark-240.webp','함께사요':G+'together/mark-240.webp','보조24':BA+'brand/family/bojo24.webp'}
@@ -59,7 +59,12 @@ X=[(AI,'GIP 슈퍼 홈','SUPER HOME','앱과 안내를 한 집에 모은 곳','h
 (M,'신차 부대비용 계산','NEW CAR COST','취득세와 보험까지 실제 총액','car7/','car7/mark-512.png'),
 (M,'구매 방식·보조금 비교','BUY WAY COMPARE','일시불, 할부, 리스, 렌트 총비용','car8/','car8/mark-512.png'),
 (M,'사업자·법인 차량 도우미','BIZ CAR HELPER','비용처리 한도와 여러 대 견적','car9/','car9/mark-512.png')]
-for c,n,e,d,p,s in X: A.append(dict(c=c,n=n,e=e,d=d,u=u+p,src=s if s.startswith('draw') else G+s,new=1))
+C14=dict(supplier=L,staffguide=F,townguide=F,safepack=L,historybook=E,subpack=L,parentcare=F,shopaid=M,newcomer=F,elderguide=F,leasecheck=LA,memberforms=L,memberhr=L,memberaid=M)
+import sys;sys.path.insert(0,G+'ops/home14')
+import importlib.util as _u
+_s=_u.spec_from_file_location('h14',G+'ops/home14/data.py');_m=_u.module_from_spec(_s);_s.loader.exec_module(_m)
+Z=[(C14[h['s']],h['n'],h['e'],h['d'],h['s']+'/',h['s']+'/mark.svg') for h in _m.H]+[(AI,'지팍스 200홈','GIPAX 200','200곳을 한 화면에서 찾는 홈','200/','200/mark.svg')]
+for c,n,e,d,p,s in X+Z: A.append(dict(c=c,n=n,e=e,d=d,u=u+p,src=s if s.startswith('draw') else G+s,new=int((c,n,e,d,p,s) in Z)))
 for x in A:
     x['e']=x['e'].upper()
 assert len({x['u'] for x in A})==len(A)==len({x['n'] for x in A}),len(A)

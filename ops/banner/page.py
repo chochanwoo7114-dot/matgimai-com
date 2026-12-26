@@ -19,7 +19,7 @@ ul{list-style:none;margin:0;padding:12px;display:grid;grid-template-columns:repe
 li{position:relative;background:#fff;border:1px solid #cfd6e3;border-radius:4px}
 li:hover{border-color:#0F2A6B;box-shadow:0 0 0 1px #0F2A6B}
 a{display:flex;align-items:center;gap:12px;padding:8px 10px;height:100%;text-decoration:none;color:#111}
-i{flex:none;width:64px;height:64px;background-image:url(data:image/webp;base64,'''+sp+''');background-size:896px 896px}
+i{flex:none;width:64px;height:64px;background-image:url(data:image/webp;base64,'''+sp+''');background-size:960px 960px}
 .e{display:block;padding-right:52px;color:#C81E35;font-weight:800;font-size:11px;line-height:1.25;overflow-wrap:anywhere}.k{display:block;color:#0F2A6B;font-weight:800;font-size:17px;line-height:1.25;margin:2px 0 3px}.d{display:block;font-size:13.5px;font-weight:600;line-height:1.35}
 .s{position:absolute;right:4px;top:4px;min-height:32px;font-size:12px;padding:0 8px;border-color:#cfd6e3;color:#0F2A6B}
 @media(max-width:560px){header{position:static}}
@@ -40,7 +40,7 @@ async function save(url,name,x){if(!dl){o.textContent='아직 저장할 준비�
  o.textContent='준비하고 있습니다.';try{const r=await fetch(url);if(!r.ok)throw 0;await dl.save({filename:name,data:x?new Blob([(await r.arrayBuffer()).slice(x.o,x.o+x.z)],{type:'image/png'}):await r.blob()});o.textContent='저장했습니다: '+name}
  catch(e){o.textContent=e&&e.code==='declined'?'저장을 취소했습니다.':'저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}}
 for(const x of D){const l=el('li'),a=el('a'),m=el('i'),t=el('span'),k=x.i-1;a.href=x.u;a.target='_blank';a.rel='noopener';
- m.style.backgroundPosition=-(k%14*64)+'px '+-(Math.floor(k/14)*64)+'px';const e=el('span','e',x.e);e.lang='en';t.append(e,el('span','k',x.n),el('span','d',x.d));a.append(m,t);l.append(a);
+ m.style.backgroundPosition=-(k%15*64)+'px '+-(Math.floor(k/15)*64)+'px';const e=el('span','e',x.e);e.lang='en';t.append(e,el('span','k',x.n),el('span','d',x.d));a.append(m,t);l.append(a);
  if(!local){const b=el('button','s','저장');b.type='button';b.setAttribute('aria-label',x.n+' 배너 그림 저장');b.onclick=()=>save('all.zip',clean(x.n+' 배너')+'.png',x);l.append(b)}else e.style.paddingRight='0';
  x.l=l;u.append(l)}
 const go=()=>{const s=q.value.replace(/\\s/g,'').toLowerCase();let n=0;for(const x of D){const v=(!c.value||(c.value==='new'?x.new:x.c===c.value))&&(x.n+x.e+x.d).replace(/\\s/g,'').toLowerCase().includes(s);x.l.hidden=!v;n+=v}document.getElementById('no').hidden=n>0};
