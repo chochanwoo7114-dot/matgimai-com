@@ -1,29 +1,29 @@
 {
- "at": "2026-12-26 12:09",
+ "at": "2026-12-27 01:54",
  "repo": "chochanwoo7114-dot/matgimai-com",
  "items": [
   {
    "name": "자동 복구 — 고장 난 화면을 마지막 정상본으로",
    "file": "gip-heal.yml",
-   "last": "12/26 07:56",
+   "last": "12/26 23:35",
    "state": "정상"
   },
   {
    "name": "정상 가동 100 — 날마다 두 번",
    "file": "gip-health.yml",
-   "last": "12/26 10:19",
+   "last": "12/27 00:45",
    "state": "정상"
   },
   {
    "name": "indexnow",
    "file": "indexnow.yml",
-   "last": "12/25 18:01",
+   "last": "12/26 17:40",
    "state": "정상"
   },
   {
    "name": "threads-post",
    "file": "threads-post.yml",
-   "last": "12/26 11:14",
+   "last": "12/26 21:51",
    "state": "실패",
    "why": "SNS 열쇠가 만료됐거나 잘못됨",
    "who": "대표",
