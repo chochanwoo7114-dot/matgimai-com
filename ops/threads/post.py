@@ -135,6 +135,11 @@ def telegram(text, media=()):
                                          [{"text": "더 자세한 내용은 지팍스로 이동 ▶", "url": link}]]}, ensure_ascii=False)
     if is_video(media):
         r = post(f"{api}/sendVideo", {"chat_id": chat, "video": media[0], "caption": body, "supports_streaming": "true", "reply_markup": kb})
+    elif len(media) > 1:                                 # 캐러셀: 사진 묶음(묶음에는 단추를 달 수 없어 주소는 글에 있음)
+        body, _ = tail(text, "telegram", 1024)
+        g = [{"type": "photo", "media": u, **({"caption": body} if i == 0 else {})} for i, u in enumerate(media[:10])]
+        r = post(f"{api}/sendMediaGroup", {"chat_id": chat, "media": json.dumps(g, ensure_ascii=False)})
+        return "게시 " + str((r.get("result") or [{}])[0].get("message_id"))
     else:
         r = post(f"{api}/sendMessage", {"chat_id": chat, "text": body, "reply_markup": kb})
     return "게시 " + str(r.get("result", {}).get("message_id"))
@@ -163,6 +168,13 @@ def facebook(text, media=()):
         body += "\n팔로우하시면 「조찬우의 직설」을 매일 받아 보실 수 있습니다"
     if is_video(media):
         return "게시 " + str(post(f"{api}/{page}/videos", {"file_url": media[0], "description": body, "access_token": tok}).get("id"))
+    if len(media) > 1:                                   # 캐러셀: 사진을 먼저 숨겨 올리고 한 글에 묶음. 사진이 안 되면 글만 올림
+        try:
+            ids = [post(f"{api}/{page}/photos", {"url": u, "published": "false", "access_token": tok})["id"] for u in media[:10]]
+        except urllib.error.HTTPError as e:
+            print("페이스북 사진 묶음 실패, 글만 올림", why(e))
+        else:
+            return "게시 " + str(post(f"{api}/{page}/feed", {"message": body, "access_token": tok, **{f"attached_media[{i}]": json.dumps({"media_fbid": x}) for i, x in enumerate(ids)}}).get("id")) + f" 사진 {len(ids)}장"
     return "게시 " + str(post(f"{api}/{page}/feed", {"message": body, "access_token": tok}).get("id"))
 
 
