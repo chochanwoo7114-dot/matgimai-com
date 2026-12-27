@@ -1,6 +1,6 @@
 name: threads-post
 # 회의 결과 모으기 → 검사 → 스레드·텔레그램·페이스북·인스타그램 게시 → 송출 장부 저장.
-# GitHub 예약은 몇 시간씩 늦을 수 있어 낮 동안 30분마다 돌리고, 장부로 중복을 막음. queue.json 이 바뀌면 바로 실행.
+# GitHub 예약은 몇 시간씩 늦을 수 있어 낮 동안 30분마다 돌리고, 장부로 중복을 막음. 켜진 뒤 4시간 안에 올릴 글이 있으면 기다렸다가 제때 올림. queue.json 이 바뀌면 바로 실행.
 on:
   schedule:
     - cron: "7,37 22,23 * * *"
@@ -21,16 +21,14 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - name: 글꼴·Pillow
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk >/dev/null
           pip -q install pillow --break-system-packages
-      - name: 회의 결과·송출함 모으기
-        run: python3 ops/threads/relay.py
-      - name: 때가 된 글 게시
+      - name: 모으기, 게시, 장부 저장 (4시간 안에 올릴 글이 있으면 기다렸다 되풀이)
         id: post
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
@@ -40,14 +38,25 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
-        run: python3 ops/threads/post.py
-      - name: 송출 장부 저장
-        if: always()
         run: |
           git config user.name "gip-sns"
           git config user.email "actions@users.noreply.github.com"
-          git add ops/threads/queue.json ops/threads/ledger.json ops/threads/rejected.json cards
-          git diff --cached --quiet && exit 0
-          git commit -qm "송출 장부 $(TZ=Asia/Seoul date '+%F %H:%M')"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*7)); done
-          exit 1
+          BAD=0
+          for n in 1 2 3 4 5; do
+            python3 ops/threads/relay.py
+            python3 ops/threads/post.py && R=0 || R=1
+            [ "$R" = 1 ] && BAD=1
+            git add ops/threads/queue.json ops/threads/ledger.json ops/threads/rejected.json cards
+            if ! git diff --cached --quiet; then
+              git commit -qm "송출 장부 $(TZ=Asia/Seoul date '+%F %H:%M')"
+              OK=0; for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && OK=1 && break; sleep $((i*7)); done
+              [ "$OK" = 1 ] || { echo "장부를 저장하지 못해 여기서 멈춤(중복 게시 방지)"; exit 1; }
+            fi
+            [ "$DRY_RUN" = 1 ] && break
+            S=$(python3 ops/threads/post.py --wait); echo "다음 글까지 ${S}초"
+            [ "$S" -gt 0 ] || break
+            [ $((SECONDS+S)) -lt 19000 ] || break
+            sleep "$S"
+            git pull --rebase -q origin main || true
+          done
+          exit $BAD

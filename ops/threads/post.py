@@ -225,6 +225,7 @@ CHANNELS = [("스레드", threads), ("텔레그램", telegram), ("페이스북",
 CARD_BASE = "https://matgimai.com/cards/"
 SLOT_AT = {"am": "08:00", "pm": "20:00"}
 LATE_H = 5        # 예정보다 이만큼 늦으면 올리지 않고 '시간 지남'으로 기록
+WAIT_H = 4        # 이 시간 안에 올릴 글이 있으면 기다림
 GAP_MIN = 50      # 글 사이 최소 간격
 OPEN, CLOSE = 7, 22  # 이 시간대에만 올림(KST)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -251,7 +252,22 @@ def pick(queue, ledger, now):
     return late, (ready[0] if ready else None), "" if ready else "올릴 글 없음"
 
 
+def wait_seconds(now=None):
+    """다음 글까지 기다릴 초. GitHub 예약이 몇 시간씩 늦어 제때 못 올리던 것을, 켜진 김에 WAIT_H 안의 글까지 기다렸다 올려 막음. 없으면 0."""
+    now = now or datetime.now(KST)
+    queue = json.load(open(os.path.join(HERE, "queue.json"), encoding="utf-8"))
+    ledger = json.load(open(LEDGER, encoding="utf-8"))
+    last = max((v["at"] for v in ledger.values() if v.get("status") == "게시"), default="")
+    free = datetime.strptime(last, "%Y-%m-%d %H:%M").replace(tzinfo=KST) + timedelta(minutes=GAP_MIN) if last else now
+    t = [max(due_at(q), free) for q in queue if item_id(q) not in ledger and due_at(q) + timedelta(hours=LATE_H) > now]
+    t = [x for x in t if x <= now + timedelta(hours=WAIT_H) and OPEN <= x.hour < CLOSE]
+    return max(60, int((min(t) - now).total_seconds()) + 30) if t else 0
+
+
 def main():
+    if "--wait" in sys.argv:
+        print(wait_seconds())
+        return 0
     queue = json.load(open(os.path.join(HERE, "queue.json"), encoding="utf-8"))
     try:
         ledger = json.load(open(LEDGER, encoding="utf-8"))
@@ -279,14 +295,27 @@ def main():
             if q.get("only") and name not in q["only"]:   # 채널을 정해 둔 글은 그 채널에만
                 continue
             try:
-                res[name] = fn(q["text"], media)
+                try:
+                    res[name] = fn(q["text"], media)
+                except urllib.error.URLError as e:      # 접속이 잠깐 끊긴 것만 한 번 더(답을 기다리다 끊긴 것은 이미 올라갔을 수 있어 다시 안 함)
+                    if isinstance(e, urllib.error.HTTPError) or "timed out" in str(e):
+                        raise
+                    time.sleep(15)
+                    res[name] = fn(q["text"], media)
             except urllib.error.HTTPError as e:
                 res[name] = "실패 " + why(e)
             except Exception as e:  # 네트워크 등
                 res[name] = f"실패 {type(e).__name__} {e if isinstance(e, ValueError) else ''}".strip()
             print(f"{name}: {res[name]}")
-        failed = sum(v.startswith("실패") for v in res.values())
         ok = any(v.startswith("게시") for v in res.values())
+        # 채널마다 언제부터 막혔는지 _down 에 남김(지휘 점검이 읽음). 한 곳이라도 올라갔으면 작업은 성공으로 끝냄.
+        down = ledger.setdefault("_down", {"status": ""})
+        for name, v in res.items():
+            if v.startswith("실패"):
+                down.setdefault(name, {"since": now.strftime("%Y-%m-%d %H:%M"), "why": v})["last"] = now.strftime("%Y-%m-%d %H:%M")
+            elif v.startswith("게시"):
+                down.pop(name, None)
+        failed = 0 if ok else 1
         # 한 곳이라도 올라갔으면 다시 올리지 않음(중복 방지). 모두 실패면 3번까지 다시 시도.
         tries = ledger.get("_try", {}).get(item_id(q), 0) + 1
         if ok or tries >= 3:
