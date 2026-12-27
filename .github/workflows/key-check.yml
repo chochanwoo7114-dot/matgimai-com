@@ -1,0 +1,21 @@
+name: key-check
+# 송출 열쇠가 살아 있는지만 본다. 글은 올리지 않고, 열쇠 값은 찍지 않는다. threads-post 가 기다리는 중에도 바로 돌아간다.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+          DRY_RUN: "1"
+        run: python3 ops/threads/post.py
