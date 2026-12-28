@@ -1,23 +1,23 @@
 {
- "at": "2026-12-28 10:24",
+ "at": "2026-12-28 18:59",
  "repo": "chochanwoo7114-dot/matgimai-com",
  "items": [
   {
    "name": "자동 복구 — 고장 난 화면을 마지막 정상본으로",
    "file": "gip-heal.yml",
-   "last": "12/28 10:08",
+   "last": "12/28 18:58",
    "state": "정상"
   },
   {
    "name": "정상 가동 100 — 날마다 두 번",
    "file": "gip-health.yml",
    "last": "12/28 10:20",
-   "state": "가동 중"
+   "state": "정상"
   },
   {
    "name": "indexnow",
    "file": "indexnow.yml",
-   "last": "12/27 17:50",
+   "last": "12/28 18:50",
    "state": "정상"
   },
   {
@@ -29,8 +29,8 @@
   {
    "name": "threads-post",
    "file": "threads-post.yml",
-   "last": "12/28 09:48",
-   "state": "가동 중"
+   "last": "12/28 15:06",
+   "state": "멈춤 의심"
   }
  ],
  "log": [
