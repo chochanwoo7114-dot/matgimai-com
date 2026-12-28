@@ -28,3 +28,4 @@ claude plugin marketplace add jarrodwatts/claude-hud && claude plugin install cl
 1. `python3 gipax-kr/ops/top100/apply.py` (빠진 것 채우기)
 2. `python3 gipax-kr/ops/top100/q100.py --web --only 내가_만든_주소` (100가지로 재기)
 를 돌리고, 틀린 항목을 고친 뒤 올린다. 기준은 `ops/top100/items.json`, 상품은 `ops/top100/REVENUE.md` 를 따른다. 기준을 느슨하게 해서 통과시키지 않는다.
+새 홈, 앱, 상품을 기획할 때는 강점 300(`gipax-kr/ops/s300/STRENGTHS.md`)의 열두 갈래에서 하나씩 골라 넣는다: `python3 gipax-kr/ops/s300/build.py --pick S`
