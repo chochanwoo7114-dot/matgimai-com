@@ -1,0 +1,94 @@
+{
+ "id": "annual-1",
+ "trim": 1,
+ "title": "남은 연차 9일, 돈으로는 얼마일까요?",
+ "desc": "입사일과 쓴 날만 넣으면 남은 연차와 수당을 어림하고, 연차 사용 권유를 보낼 날짜까지 알려 줍니다(상시 5명 이상 사업장 기준). 화면 속 이름과 금액은 예시이며 참고용입니다.",
+ "tags": [
+  "연차",
+  "연차수당",
+  "직장인",
+  "사장님",
+  "중소기업"
+ ],
+ "color": "#ffd9b0",
+ "ink": "#0f3a44",
+ "accent": "#a3340a",
+ "thumb": [
+  "연차 9일",
+  "얼마일까?"
+ ],
+ "sources": [
+  {
+   "value": "연차유급휴가(근로기준법 제60조)",
+   "source": "https://www.law.go.kr/법령/근로기준법",
+   "date": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "남은 연차 9일",
+    "얼마일까요?"
+   ],
+   "say": "남은 연차 9일, 돈으로는 얼마일까요?",
+   "do": [
+    "goto /annual/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>#or *{font-weight:700!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    320
+   ],
+   "read": "남은 연차 구 일, 돈으로는 얼마일까요?"
+  },
+  {
+   "cap": [
+    "하루 10만 원이면",
+    "90만 원"
+   ],
+   "say": "하루 통상임금이 10만 원이면 90만 원입니다.",
+   "do": [
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>#fm button{display:none!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-wg\").getBoundingClientRect().top+scrollY+(-44))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(250))"
+   ],
+   "read": "하루 통상임금이 십만 원이면 구십만 원입니다."
+  },
+  {
+   "cap": [
+    "입사일과",
+    "쓴 날만"
+   ],
+   "say": "입사일과 쓴 날만 넣으면 됩니다.",
+   "do": [
+    "js document.querySelectorAll(\"input[type=date]\").forEach(e=>{var v=e.value.split(\"-\").map(Number);e.type=\"text\";e.value=v[0]+\". \"+v[1]+\". \"+v[2]+\".\"})",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-st\").getBoundingClientRect().top+scrollY+(-44))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-us\").getBoundingClientRect().top+scrollY+(-44))"
+   ]
+  },
+  {
+   "cap": [
+    "권유서도",
+    "써 줍니다"
+   ],
+   "say": "쉬라고 알리는 권유서도 써 줍니다.",
+   "do": [
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>#doc,#doc *{font-size:18px!important;font-weight:700!important}</style>\")",
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"연차 사용 권유서\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-14));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "며칠 남았나요?"
+   ],
+   "url": "gipax.kr/annual",
+   "say": "며칠 남았는지 무료로 보세요. 지팍스 연차 계산소."
+  }
+ ]
+}

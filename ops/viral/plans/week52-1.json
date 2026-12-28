@@ -1,0 +1,90 @@
+{
+ "id": "week52-1",
+ "trim": 1,
+ "title": "토요일에 두 시간만 더, 괜찮을까요?",
+ "desc": "요일마다 일한 시간을 넣으면 한 주 합계와 남은 연장 시간을 보여 줍니다. 주 40시간에 연장 12시간까지가 한도입니다(근로기준법 제53조, 상시 5명 이상 사업장). 화면 속 이름과 시간은 예시이며 참고용입니다.",
+ "tags": [
+  "주52시간",
+  "근무표",
+  "연장근로",
+  "사장님",
+  "중소기업"
+ ],
+ "color": "#c9efec",
+ "ink": "#141a4d",
+ "accent": "#a3123f",
+ "thumb": [
+  "두 시간만",
+  "더?"
+ ],
+ "sources": [
+  {
+   "value": "연장근로 주 12시간 한도(근로기준법 제53조)",
+   "source": "https://www.law.go.kr/법령/근로기준법",
+   "date": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "토요일 두 시간만",
+    "더 부탁할까요?"
+   ],
+   "say": "토요일에 두 시간만 더 부탁해도 될까요?",
+   "do": [
+    "goto /week52/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-d6\").getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "지금은 51시간",
+    "아직 괜찮아요"
+   ],
+   "say": "지금은 51시간, 아직 괜찮습니다.",
+   "do": [
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>#or *{font-weight:700!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "read": "지금은 오십일 시간, 아직 괜찮습니다."
+  },
+  {
+   "cap": [
+    "두 시간 더하면",
+    "53시간"
+   ],
+   "say": "두 시간을 더하면 53시간. 넘습니다.",
+   "do": [
+    "js (e=>{e.value=\"6\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(\"#f-d6\"))",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "read": "두 시간을 더하면 오십삼 시간. 넘습니다."
+  },
+  {
+   "cap": [
+    "근무표도",
+    "바로 나옵니다"
+   ],
+   "say": "고친 근무표도 바로 나옵니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(-10))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(120))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "부탁하기 전에"
+   ],
+   "url": "gipax.kr/week52",
+   "say": "부탁하기 전에 무료로 넣어 보세요. 지팍스 주 52시간 지킴표."
+  }
+ ]
+}

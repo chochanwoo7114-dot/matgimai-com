@@ -1,0 +1,85 @@
+{
+ "id": "reorder-1",
+ "trim": 1,
+ "title": "우유가 이틀 뒤면 떨어집니다",
+ "desc": "품목마다 지금 재고, 하루에 나가는 양, 배송 날짜를 적으면 오늘 주문할 것과 개수를 어림합니다. 거래처에 보낼 주문서도 나옵니다. 화면 속 품목과 숫자는 예시입니다.",
+ "tags": [
+  "발주",
+  "재고관리",
+  "카페사장님",
+  "식당",
+  "소상공인"
+ ],
+ "color": "#d9e8f2",
+ "ink": "#14303f",
+ "accent": "#a33a12",
+ "thumb": [
+  "우유가",
+  "이틀치뿐"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/reorder 화면",
+   "date": "2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "우유 20개",
+    "며칠 갈까요?"
+   ],
+   "say": "우유 스무 개, 며칠이나 갈까요? 이틀입니다.",
+   "do": [
+    "goto /reorder/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js (e=>{e.value=\"7\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(\"#f-cy\"))",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(96))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "오늘 주문할 것",
+    "2가지"
+   ],
+   "say": "오늘 주문할 것은 원두와 우유, 두 가지.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "재고와 하루 양만",
+    "적으면"
+   ],
+   "say": "재고와 하루에 나가는 양만 적으면,",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-ls\").getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "cap": [
+    "주문서까지",
+    "써 드립니다"
+   ],
+   "say": "거래처에 보낼 주문서까지 써 드립니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(-10))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "오늘 재고부터"
+   ],
+   "url": "gipax.kr/reorder",
+   "say": "무료로 오늘 재고부터 넣어 보세요. 지팍스 발주 타이밍."
+  }
+ ]
+}

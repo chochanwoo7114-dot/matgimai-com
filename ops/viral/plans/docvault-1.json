@@ -1,0 +1,86 @@
+{
+ "id": "docvault-1",
+ "trim": 1,
+ "title": "3년 전 그만둔 직원 계약서, 버려도 될까요?",
+ "desc": "서류 종류와 날짜를 고르면 언제까지 보관해야 하는지, 근거가 되는 법 조항까지 보여 줍니다. 다툼이나 조사가 진행 중이면 끝날 때까지 두세요. 화면 속 서류는 예시이며 참고용입니다.",
+ "tags": [
+  "서류정리",
+  "근로계약서",
+  "보관기한",
+  "사무실",
+  "중소기업"
+ ],
+ "color": "#cfe6f5",
+ "ink": "#1d2036",
+ "accent": "#0f5c86",
+ "thumb": [
+  "버려도 될까?"
+ ],
+ "sources": [
+  {
+   "value": "근로계약서 등 3년 보존(근로기준법 제42조)",
+   "source": "https://www.law.go.kr/법령/근로기준법",
+   "date": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "3년 전 나간 직원",
+    "계약서 버릴까요?"
+   ],
+   "say": "3년 전 그만둔 직원 계약서, 버려도 될까요?",
+   "do": [
+    "goto /docvault/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.querySelectorAll(\"input[type=date]\").forEach(e=>{var v=e.value.split(\"-\").map(Number);e.type=\"text\";e.value=v[0]+\". \"+v[1]+\". \"+v[2]+\".\"})",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-tp\").getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    320
+   ],
+   "read": "삼 년 전 그만둔 직원 계약서, 버려도 될까요?"
+  },
+  {
+   "cap": [
+    "보관 기한이",
+    "지났습니다"
+   ],
+   "say": "법으로 정한 보관 기한이 지났습니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "퇴사한 날부터",
+    "3년"
+   ],
+   "say": "근로계약서는 퇴사한 날부터 3년입니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(-10))"
+   ],
+   "read": "근로계약서는 퇴사한 날부터 삼 년입니다."
+  },
+  {
+   "cap": [
+    "다툼이 있으면",
+    "더 두세요"
+   ],
+   "say": "다툼이나 조사가 있으면 끝날 때까지 두세요.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(44))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "버리기 전에"
+   ],
+   "url": "gipax.kr/docvault",
+   "say": "버리기 전에 무료로 확인하세요. 지팍스 서류 보관 기한."
+  }
+ ]
+}

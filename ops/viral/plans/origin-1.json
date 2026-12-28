@@ -1,0 +1,84 @@
+{
+ "id": "origin-1",
+ "trim": 1,
+ "title": "김치에 적을 원산지, 하나일까요 둘일까요?",
+ "desc": "메뉴에 쓰는 재료와 나라를 적으면 원산지를 표시할 재료를 골라 주고 벽에 붙일 표시판을 만들어 줍니다. 표시 대상은 바뀔 수 있으니 국립농산물품질관리원에서 다시 확인하세요. 화면 속 가게는 예시입니다.",
+ "tags": [
+  "원산지표시",
+  "식당사장님",
+  "메뉴판",
+  "자영업",
+  "소상공인"
+ ],
+ "color": "#f8d9a0",
+ "ink": "#17351f",
+ "accent": "#8a2f0a",
+ "thumb": [
+  "김치 하나에",
+  "둘입니다"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/origin 화면",
+   "date": "2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "김치에 적을 원산지",
+    "하나일까요?"
+   ],
+   "say": "김치에 적을 원산지, 하나일까요?",
+   "do": [
+    "goto /origin/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-ls\").getBoundingClientRect().top+scrollY+(-60))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "배추 따로",
+    "고춧가루 따로"
+   ],
+   "say": "배추 따로, 고춧가루 따로, 두 가지를 적습니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(40))"
+   ]
+  },
+  {
+   "cap": [
+    "재료 여섯 개 중",
+    "다섯 가지"
+   ],
+   "say": "이 식당은 표시할 재료가 다섯 가지입니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "벽에 붙일",
+    "표시판까지"
+   ],
+   "say": "벽에 붙일 표시판까지 만들어 줍니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(-10))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "재료만 적으세요"
+   ],
+   "url": "gipax.kr/origin",
+   "say": "무료입니다. 재료만 적어 보세요. 지팍스 원산지 표시판."
+  }
+ ]
+}

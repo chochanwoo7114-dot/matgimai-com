@@ -34,3 +34,9 @@
 - 이틀 뒤 누른 비율과 평균 본 시간을 적어 채널 평균보다 나아졌는지 본다. 읽지 못하면 읽지 못했다고 적는다.
 - 투자, 법률, 건강 이야기를 AI 목소리나 AI 인물이 전문가처럼 말하는 영상은 만들지 않는다. 유튜브 수익 정책(2026년 7월)에서 수익 대상이 아니다. 도구를 쓰는 화면 안내는 괜찮다.
 - 같은 틀에 글자만 바꾼 영상을 이어 올리지 않는다.
+
+## 예약 기록
+- 2027-01-01~03: noshow, onepage, severance / 01-04~10: adproof, reorder, withdraw, docvault, origin, week52, annual (week0104.py)
+- 이미 쓴 상품: nori, pdfxl, sitecheck, minwage, contract, payslip, noshow, onepage, severance, adproof, reorder, withdraw, docvault, origin, week52, annual
+- 유튜브 설정: 새 영상에 투자 태그 다섯 개가 저절로 들어가니 지우고 상품 태그를 넣는다. ctrl+a 는 태그 칸에 글자 a 로 들어가니 쓰지 않는다.
+- 광고 말(최고, 1위, 100%)은 대본과 설명에 쓰지 않는다. '한도 안입니다'처럼 귀로 들으면 뜻이 뒤집히는 말도 피한다.

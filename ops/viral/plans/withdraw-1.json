@@ -1,0 +1,86 @@
+{
+ "id": "withdraw-1",
+ "trim": 1,
+ "title": "하루 늦은 반품, 받아 줘야 할까요?",
+ "desc": "물건 받은 날과 반품 이유를 넣으면 반품 마지막 날과 배송비를 누가 내는지, 손님에게 보낼 답장까지 나옵니다. 마음이 바뀐 온라인 반품은 보통 받은 날부터 7일이 기준입니다(전자상거래법 제17조). 화면 속 쇼핑몰과 날짜는 예시이며 참고용입니다.",
+ "tags": [
+  "반품",
+  "환불",
+  "스마트스토어",
+  "쇼핑몰사장님",
+  "온라인판매"
+ ],
+ "color": "#e6def5",
+ "ink": "#241a45",
+ "accent": "#7a2a8c",
+ "thumb": [
+  "하루 늦은",
+  "반품은?"
+ ],
+ "sources": [
+  {
+   "value": "받은 날부터 7일 안에 청약철회(전자상거래법 제17조)",
+   "source": "https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률",
+   "date": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "마음 바뀐 반품",
+    "받아 줘야 하나요?"
+   ],
+   "say": "마음이 바뀌었다는 반품, 받아 줘야 하나요?",
+   "do": [
+    "goto /withdraw/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "12월 25일까지는",
+    "네"
+   ],
+   "say": "이 손님은 12월 25일까지는 네.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(-10))"
+   ],
+   "read": "이 손님은 십이월 이십오일까지는 네."
+  },
+  {
+   "cap": [
+    "하루 늦으면",
+    "답이 바뀝니다"
+   ],
+   "say": "하루 늦으면 답이 바뀝니다.",
+   "do": [
+    "js (e=>{e.value=\"2026-12-26\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(\"#f-rq\"))",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "손님께 보낼",
+    "답장도 나옵니다"
+   ],
+   "say": "손님께 보낼 답장도 바로 나옵니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#doc\").getBoundingClientRect().top+scrollY+(-10))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "날짜만 넣으세요"
+   ],
+   "url": "gipax.kr/withdraw",
+   "say": "무료입니다. 날짜만 넣어 보세요. 지팍스 반품 기한 계산."
+  }
+ ]
+}
