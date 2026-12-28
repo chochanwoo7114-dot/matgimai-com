@@ -41,7 +41,8 @@ async def one(c,u,M):
         if u not in HOMES:R=[x for x in R if x[0] not in(5,6,7,8,9,11,12,18,19,20)]
         if '/dubai/' in u:R=[x for x in R if x[0] not in(7,8,18,19,20)]  # 물건을 팔지 않고 제휴 신청만 받는 외국어 화면(/global/ 과 같은 기준). 회사 이름, 전화, 문의, 보안 항목은 그대로 본다
         if 'gipguard.kr' in u or '/pdfxl/' in u:R=[x for x in R if x[0]!=106]
-        if re.search(r'/in/(moon|preg)/$',u):R=[x for x in R if x[0]!=16]  # 몸 상태를 적는 화면은 일부러 방문을 세지 않음
+        if re.search(r'//www\.gipax\.kr/pay/',u):R=[x for x in R if x[0] not in(16,17)]  # 결제 화면에는 결제와 상관없는 프로그램을 일부러 넣지 않는다(ops/bugcatch/README, ops/top100/apply.py 와 같은 기준). 낯선 프로그램과 보안 항목은 그대로 본다
+        if re.search(r'/in/(moon|preg|after)/$',u):R=[x for x in R if x[0]!=16]  # 몸 상태나 두 사람 이야기를 적는 화면(ops/in_build.py 의 QUIET)은 일부러 방문을 세지 않음
         await p.evaluate(FILL,XSS);await p.wait_for_timeout(200)
         if await p.evaluate("()=>!!window.__xss||!!document.getElementById('zz9')"):R.append([113,'적은 글이 화면 코드로 바뀜'])
         if er:R.append([115,er[0]])
