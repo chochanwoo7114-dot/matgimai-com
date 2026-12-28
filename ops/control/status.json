@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28 18:59",
+ "at": "2026-12-29 05:56",
  "repo": "chochanwoo7114-dot/matgimai-com",
  "items": [
   {
@@ -11,8 +11,8 @@
   {
    "name": "정상 가동 100 — 날마다 두 번",
    "file": "gip-health.yml",
-   "last": "12/28 10:20",
-   "state": "정상"
+   "last": "12/29 05:10",
+   "state": "가동 중"
   },
   {
    "name": "indexnow",
@@ -29,11 +29,18 @@
   {
    "name": "threads-post",
    "file": "threads-post.yml",
-   "last": "12/28 15:06",
-   "state": "멈춤 의심"
+   "last": "12/29 01:34",
+   "state": "정상"
   }
  ],
  "log": [
+  {
+   "at": "2026-12-29 05:56",
+   "name": "threads-post",
+   "state": "정상",
+   "why": "",
+   "did": ""
+  },
   {
    "at": "2026-12-28 00:29",
    "name": "threads-post",
