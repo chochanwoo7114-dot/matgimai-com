@@ -19,3 +19,16 @@ jobs:
           FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
           DRY_RUN: "1"
         run: python3 ops/threads/post.py
+      - name: 스레드 열쇠 모양(값은 찍지 않음)
+        env:
+          T: ${{ secrets.THREADS_TOKEN }}
+        run: |
+          python3 - <<'P'
+          import os,re,json,urllib.request,urllib.parse,urllib.error
+          t=os.environ["T"];c=t.strip()
+          print("모양: 길이",len(t),"앞뒤 빈칸",t!=c,"THAA로 시작",c.startswith("THAA"),"THAA 횟수",c.count("THAA"),"가운데 빈칸",bool(re.search(r"\s",c)),"다른 글자",bool(re.search(r"[^A-Za-z0-9_-]",c)))
+          try:urllib.request.urlopen("https://graph.threads.net/v1.0/me?"+urllib.parse.urlencode({"fields":"username","access_token":c}),timeout=30);print("상세: 됨")
+          except urllib.error.HTTPError as e:
+              b=json.loads(e.read() or b"{}").get("error",{});m=str(b.get("message",""))
+              print("상세:",b.get("code"),b.get("error_subcode"),re.sub(r"[A-Za-z0-9_-]{25,}","(가림)",m)[:200])
+          P
