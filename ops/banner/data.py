@@ -9,7 +9,7 @@ for x in A:
     x['d']=D.get(x['n'],x['d']).replace('—','·'); x['src']=fix.get(x['n'],x['src'])
 u='https://www.gipax.kr/'
 M,S,AI,K,L,LA,F,E=['돈·지원금','창업·성장','AI·업무 자동화','마케팅·판로·수출','법·세무·노무·안전','부동산·땅','시니어·가족','경제·책·배움']
-X=[(AI,'GIP 슈퍼 홈','SUPER HOME','앱과 안내를 한 집에 모은 곳','homes/','homes/icon-512.png'),
+X=[(AI,'GIP-슈퍼 앱','SUPER HOME','앱과 안내를 한 집에 모은 곳','homes/','homes/icon-512.png'),
 (AI,'GIP 슈퍼앱','SUPER APP','필요한 지원을 한 앱에서 찾기','app/','app/mark-512.png'),
 (AI,'앱 인 지팍스','APP IN GIPAX','설치 없이 쓰는 생활 앱 모음','in/','in/icon-512.png'),
 (F,'우리 동네 앱','CITY APPS','동네를 고르면 열리는 주민 앱','city/','city/icon.svg'),
