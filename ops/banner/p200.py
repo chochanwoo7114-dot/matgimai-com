@@ -25,17 +25,21 @@ for k,((s,t,c,u,l,r,d),(x,y)) in enumerate(zip(X,pos)):
     for cl,i,dx,dy in(('u',u,0,-1),('l',l,-1,0),('m',c,0,0),('r',r,1,0),('d',d,0,1)):
         h=by[i];cells+=f'<a class="{cl}" href="{e(h["u"])}" data-i="{i}" style="grid-column:{x+dx+2};grid-row:{y+dy+2}"><i style="{bg(i)}"></i><b>{e(h["n"])}</b></a>'
     board+=f'<section class="x" data-s="{SEC.index(s)}" style="--k:{dk};--l:{lt}"><h3 style="grid-column:{x+2};grid-row:{y+2}">{e(t)}</h3>{cells}</section>'
+def left(n): # 묶음 한 줄: 12곳 뒤에 남은 곳이 열 곳이 안 되면 모두 보이고, 넘으면 '더'를 10의 배수로 맞춘다 (2026-12-29 대표 지시)
+    return max(0,n-12)//10*10
+def row(f,name,ids,by,e):
+    k=left(len(ids));return f'<tr><th scope="row"><button type="button" data-f="{f}">{e(name)}<span>{len(ids)}곳</span></button></th><td>'+''.join(f'<a href="{e(by[i]["u"])}">{e(by[i]["n"])}</a>' for i in ids[:len(ids)-k])+(f'<button type="button" class="mo" data-f="{f}">{k}곳 더</button>' if k else '')+'</td></tr>'
 def rows(lst,kind,key_):
     o=''
     for c,name in lst:
         ids=[i for i in range(1,201) if c in G[i][key_]]
-        first=sorted(ids,key=lambda i:(len(G[i][key_]),len(G[i][0]),i))[:12]
-        o+=f'<tr><th scope="row"><button type="button" data-f="{kind}:{c}">{e(name)}<span>{len(ids)}곳</span></button></th><td>'+''.join(f'<a href="{e(by[i]["u"])}">{e(by[i]["n"])}</a>' for i in first)+(f'<button type="button" class="mo" data-f="{kind}:{c}">{len(ids)-12}곳 더</button>' if len(ids)>12 else '')+'</td></tr>'
+        first=sorted(ids,key=lambda i:(len(G[i][key_]),len(G[i][0]),i))
+        o+=row(f'{kind}:{c}',name,first,by,e)
     return f'<table><tbody>{o}</tbody></table>'
 secrow=''
 for k,s in enumerate(SEC):
     ids=[i for x in X if x[0]==s for i in x[2:]]
-    secrow+=f'<tr><th scope="row"><button type="button" data-f="s:{k}">{e(s)}<span>{len(ids)}곳</span></button></th><td>'+''.join(f'<a href="{e(by[i]["u"])}">{e(by[i]["n"])}</a>' for i in ids[:12])+(f'<button type="button" class="mo" data-f="s:{k}">{len(ids)-12}곳 더</button>' if len(ids)>12 else '')+'</td></tr>'
+    secrow+=row(f's:{k}',s,ids,by,e)
 S={i:SEC.index(x[0]) for x in X for i in x[2:]}
 extra={8:'대량 구매',15:'신용등급',66:'민원 AI 도입',68:'홈페이지 오류',116:'민원 제안',145:'민원 개인정보 접근성',179:'층간소음 누수 곰팡이 고장 이사',15:'신용등급',3:'보조금',4:'대출 융자',5:'미수금 외상 떼인 돈',11:'실업급여 육아휴직',35:'보험 거절',117:'협회 조합 소식지',121:'변호사 소송 계약서',127:'서식 양식 엑셀',128:'알바 채용',129:'급여 월급',133:'퇴사',142:'민원 공공기관',162:'월세 임대차',164:'아이 어린이 자녀',167:'요양원 요양병원',170:'치매',173:'민원 불편 층간소음 누수',174:'민원 주민 구청 시청',184:'민원 주민센터',190:'책 전자책',191:'책 자서전',192:'소설 책',197:'AI 교육 강의',198:'AI 교육',49:'교육',45:'교육',81:'AI 교육 부서',61:'AI 교육 전환',199:'책 자서전'}
 data=json.dumps([[h['n'],h['e'],h['d'],h['u'],S[i],''.join(sorted(G[i][0])),' '.join(sorted(G[i][1]|G[i][2])),(KW.get(i,'')+' '+extra.get(i,'')).strip(),low.get(i,0),cnt.get(i,0)] for i,h in ((i,by[i]) for i in range(1,201))],ensure_ascii=False).replace('<','\\u003c')
@@ -51,7 +55,7 @@ open(D+'index.html','w').write(f'''<!DOCTYPE html><html lang="ko"><head><meta ch
 <main><div class="hero"><div class="w"><h1>온 국민 생활에 필요한 앱, 여기 다 모읍니다</h1><p>AI 교육부터 자치단체 민원 개선, 협회와 회사 부서가 쓰는 전용 앱까지. 하고 싶은 일을 그대로 적어 보세요.</p><form id="sf" role="search"><input id="s" type="search" autocomplete="off" placeholder="예: 퇴직금 계산, 부모님 요양원, 민원 줄이기" aria-label="필요한 일이나 상품 찾기"><button>찾기</button></form><div class="who" role="group" aria-label="누가 쓰나요">{who}</div><p class="cnt">지금 열린 홈과 앱 {OPEN:,}곳, 상품 {PN:,}가지, 예약받는 책 {BOOK}종. 홈 5,000곳, 앱 5,000개, 책 1,000권까지 계속 넓혀 갑니다.</p></div></div>
 <div class="w"><section id="res" hidden aria-label="찾은 것"><div class="rh"><h2 id="rt" tabindex="-1"></h2><button type="button" id="cl">처음으로</button></div><div class="two"><div><h3 id="hh"></h3><ul id="hl"></ul><button type="button" class="more" id="hm"></button></div><div><h3 id="ph"></h3><p class="pn">카드 결제는 준비 중입니다. 담아서 주문 요청을 보내 주세요.</p><div class="pf" id="pf" role="group" aria-label="값으로 좁히기"><button type="button" data-m="0" aria-pressed="true">모든 값</button><button type="button" data-m="11000">1만 원대까지</button><button type="button" data-m="100000">10만 원까지</button><button type="button" data-m="-1">10만 원 넘는 것</button></div><ul id="pl"></ul><button type="button" class="more" id="pm"></button></div></div><div id="ab"><h3 id="ah"></h3><ul id="al"></ul><button type="button" class="more" id="am"></button></div></section>
 <section id="sit"><h2>지금 이런 일이 있으세요?</h2><div class="si">{sit}</div></section>
-<section id="group"><h2>묶음으로 찾기</h2><div class="tabs" role="tablist" aria-label="묶는 방법"><button role="tab" id="t0" aria-controls="g0" aria-selected="true">쓰는 곳</button><button role="tab" id="t1" aria-controls="g1" aria-selected="false" tabindex="-1">업종</button><button role="tab" id="t2" aria-controls="g2" aria-selected="false" tabindex="-1">회사 부서</button><button role="tab" id="t3" aria-controls="g3" aria-selected="false" tabindex="-1">하는 일</button></div><div role="tabpanel" id="g0" aria-labelledby="t0">{rows(WHO,'w',0)}</div><div role="tabpanel" id="g1" aria-labelledby="t1" hidden>{rows(IND,'i',2)}</div><div role="tabpanel" id="g2" aria-labelledby="t2" hidden>{rows(DEP,'d',1)}</div><div role="tabpanel" id="g3" aria-labelledby="t3" hidden><table><tbody>{secrow}</tbody></table></div></section>
+<section id="group"><h2>일상생활에 불편한 상황별로 묶음으로 찾아 드립니다</h2><div class="tabs" role="tablist" aria-label="묶는 방법"><button role="tab" id="t0" aria-controls="g0" aria-selected="true">쓰는 곳</button><button role="tab" id="t1" aria-controls="g1" aria-selected="false" tabindex="-1">업종</button><button role="tab" id="t2" aria-controls="g2" aria-selected="false" tabindex="-1">회사 부서</button><button role="tab" id="t3" aria-controls="g3" aria-selected="false" tabindex="-1">하는 일</button></div><div role="tabpanel" id="g0" aria-labelledby="t0">{rows(WHO,'w',0)}</div><div role="tabpanel" id="g1" aria-labelledby="t1" hidden>{rows(IND,'i',2)}</div><div role="tabpanel" id="g2" aria-labelledby="t2" hidden>{rows(DEP,'d',1)}</div><div role="tabpanel" id="g3" aria-labelledby="t3" hidden><table><tbody>{secrow}</tbody></table></div></section>
 <section id="map"><h2>홈에서 홈으로, 십자 연동표</h2><p>십자 하나가 함께 쓰면 일이 끝나는 홈 다섯 곳입니다. 칸을 누르면 그 홈의 위, 아래, 왼쪽, 오른쪽 홈과 상품이 열립니다.</p><p class="sw">옆으로 밀면 다음 십자가 나옵니다.</p><div class="bw"><div id="bd">{board}</div></div></section></div></main>
 <div id="bar" hidden><div class="w"><span id="bt" role="status"></span><button type="button" id="bo">담은 상품 보기</button></div></div>
 <dialog id="hd" aria-labelledby="hn"><button type="button" class="cx" data-x>닫기</button><div class="hc"><div id="cr"></div><div><p class="gt" id="hg"></p><h2 id="hn" tabindex="-1"></h2><p id="hdsc"></p><a class="b" id="hu">이 홈 열기</a><h3 id="hq"></h3><ul id="hp"></ul></div></div></dialog>
