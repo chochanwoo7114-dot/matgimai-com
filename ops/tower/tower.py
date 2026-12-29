@@ -2,7 +2,7 @@
   python3 tower.py open  tower.json out.json     잠긴 파일을 푼다
   python3 tower.py seal  in.json    tower.json   잠근다
   python3 tower.py add   mk.json    day.json     하루 기록을 더하고 mk.json 을 다시 잠근다
-열쇠와 푼 내용은 이 저장소에 올리지 않는다. day.json = {"day":{d,sum,ch,run,ideas,note,next},"home":{코드:{v,u,f,s,d,span}},"orders":{코드:[주문 수, 매출 원]},"b2b":[{"id":접수번호,"d":신청한 날,"seg":0~5,"pk":0~35(31~35 는 자치단체 100·200·300·400·500종),"st":0 신청/1 제안서 보냄/2 상담 중/3 계약/4 성사 안 됨,"won":계약 금액(부가세 뺀 원),"c":계약한 날}],"loc":{"경기도 가평군":[0 준비됨/1 보냄/2 답 받음/3 계약, 날짜]}}
+열쇠와 푼 내용은 이 저장소에 올리지 않는다. day.json = {"day":{d,sum,ch,run,ideas,note,next},"home":{코드:{v,u,f,s,d,span}},"orders":{코드:[주문 수, 매출 원]},"items":{상품 코드:[수량, 받은 돈]}(주문이 있으면 반드시 넣음. 합이 sum.sales 와 같아야 함),"b2b":[{"id":접수번호,"d":신청한 날,"seg":0~5,"pk":0~35(31~35 는 자치단체 100·200·300·400·500종),"st":0 신청/1 제안서 보냄/2 상담 중/3 계약/4 성사 안 됨,"won":계약 금액(부가세 뺀 원),"c":계약한 날}],"loc":{"경기도 가평군":[0 준비됨/1 보냄/2 답 받음/3 계약, 날짜]}}
   python3 tower.py prop  mk.json    prop.json    제안·계약 기록(deal, day)을 확인하고 mk.json 에 넣는다. prop.json = {"deal":[{"id","s":0~13,"n":기관,"ev":[{"t":0 준비/1 보냄/2 연락 옴/3 답 보냄/4 계약/5 성사 안 됨,"d":날짜,"m":내용,"w":계약 금액}]}],"day":[{"d","h","m"}]}
   python3 tower.py glob  mk.json    glob.json    24개국 값·파트너·판매를 확인하고 mk.json 에 넣는다. glob.json = {"price":gprice/cur 문서,"part":[{"id",...}],"sale":[{"id",...}]}
   python3 tower.py price glob.json  gipax-kr/ops/global/price.json   홈페이지 값 파일을 새로 쓴다. 같으면 '그대로'
@@ -38,6 +38,9 @@ def add(mk,x):
     if bad:err.append(f'orders: 홈 코드나 숫자 {bad[:5]}')
     if sum(v[0] for v in H.values())!=D['sum']['orders'] or sum(v[1] for v in H.values())!=D['sum']['sales']:err.append('orders: 홈마다 더한 값이 sum.orders, sum.sales 와 다름(어느 홈인지 모르는 주문은 H06-023(지팍스 첫 화면)에 넣는다)')
     if [k for k in x.get('home',{}) if not CODE.match(k)]:err.append('home: 홈 코드')
+    I=x.get('items',{});bad=[k for k,v in I.items() if not re.fullmatch(r'[A-Z0-9-]{3,40}',k) or len(v)!=2]
+    if bad:err.append(f'items: 상품 코드와 [수량, 받은 돈] {bad[:5]}')
+    if sum(v[1] for v in I.values())!=D['sum']['sales']:err.append('items: 상품 코드마다 적은 돈의 합이 sum.sales 와 다름(상품 관제가 이 값으로 순위를 매긴다)')
     B=x.get('b2b',[]);bad=[r.get('id') for r in B if set(r)-{'id','d','seg','pk','st','won','c'} or not re.fullmatch(r'B\d{6}-\d{4}-[A-Z0-9]{1,3}',str(r.get('id'))) or r.get('seg') not in range(6) or r.get('pk') not in range(36) or r.get('st') not in range(5) or not re.fullmatch(r'\d{4}-\d\d-\d\d',str(r.get('d'))) or (r.get('won') or 0)<0 or r['st']==3 and not(r.get('won') and r.get('c'))]
     if bad:err.append(f'b2b: 접수번호·구분·묶음·단계·계약 금액 {bad[:5]} (기관 이름과 연락처는 넣지 않는다)')
     N1={' '.join(q for q in y[:2] if q):y for y in mk.get('loc',[])};bad=[k for k,v in x.get('loc',{}).items() if k not in N1 or len(v)!=2 or v[0] not in range(4) or not re.fullmatch(r'\d{4}-\d\d-\d\d',str(v[1]))]
@@ -46,6 +49,7 @@ def add(mk,x):
     q={r['id']:r for r in mk.get('b2b',[])};[q.setdefault(r['id'],{}).update(r) for r in B];mk['b2b']=sorted(q.values(),key=lambda r:(r['d'],r['id']));mk['b2bd']=D['d']
     for k,v in x.get('loc',{}).items():N1[k][3:]=v
     mk['days']=sorted([d for d in mk['days'] if d['d']!=D['d']]+[D],key=lambda d:d['d'])[-400:];mk['home'].update(x.get('home',{}))
+    if I:mk['pd']=sorted([d for d in mk.get('pd',[]) if d['d']!=D['d']]+[{'d':D['d'],'i':I}],key=lambda d:d['d'])[-400:]
     mk['sd']=sorted([d for d in mk.get('sd',[]) if d['d']!=D['d']]+[{'d':D['d'],'h':H}],key=lambda d:d['d'])[-400:];return mk
 def did(s,n):
     h=2166136261
