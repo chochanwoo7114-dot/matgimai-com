@@ -3,7 +3,8 @@
   python3 dl.py pc   <작업폴더> '파일이름' '갈래' '설명' '컴퓨터 폴더' 크기 [0|1|2]   올리지 않고 어디 있는지만 적는다
   python3 dl.py list <작업폴더>
 작업폴더에는 타워 아티팩트의 dl/cat.json 을 먼저 받아 cat.json 으로 둔다(없으면 새로 만든다). 끝나면 작업폴더의 cat.json 과 새 .bin 을 dl/ 아래에 올린다.
-한 조각은 20MB. 한 번에 64MB, 아티팩트 전체 256MB 까지다. 큰 묶음(60MB 넘는 것)은 pc 로 적고 컴퓨터에만 둔다. 열쇠 파일과 상품 원본은 넣지 않는다."""
+한 조각은 20MB. 한 번에 64MB, 아티팩트 전체 256MB 까지다. 큰 묶음(60MB 넘는 것)은 pc 로 적고 컴퓨터에만 둔다. 열쇠 파일과 상품 원본은 넣지 않는다.
+둘 곳(2026-12-29 대표 승인): 3MB 넘는 영상과 5MB 넘는 묶음은 'GIP 자료 창고 2'(아티팩트 bb6dfee5-ed86-496b-8f31-b28fff2c991e)의 f/ 와 list.json 에 넣고, 타워에는 pc 로 있는 곳만 적는다. 창고가 230MB를 넘으면 창고 3을 같은 모양으로 만든다. 30MB 넘는 영상 원본은 구글 드라이브, 유튜브에 올린 영상은 주소만 적는다. 영상은 .mp4, 나머지는 .bin 이름으로 올린다."""
 import sys,os,json,gzip,base64,hashlib,hmac,secrets,datetime
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 K=hmac.new(base64.b64decode(os.environ['TOWER_KEY']),b'gip-dl',hashlib.sha256).digest();A=AESGCM(K);b=lambda x:base64.b64encode(x).decode();P=20*1024*1024
