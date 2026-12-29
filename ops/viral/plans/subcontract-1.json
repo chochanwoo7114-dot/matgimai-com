@@ -1,0 +1,90 @@
+{
+ "id": "subcontract-1",
+ "trim": 1,
+ "title": "2월에 납품했는데 돈은 5월? 며칠 늦은 걸까요",
+ "desc": "납품일과 대금 받는 날을 넣으면 하도급법에서 정한 마지막 날과 견줘 줍니다. 대금은 물건을 받은 날부터 60일 안으로 정합니다(하도급법 제13조). 회사 크기와 거래에 따라 적용이 다를 수 있습니다. 화면 속 회사와 금액은 예시이며 참고용입니다.",
+ "tags": [
+  "하도급",
+  "납품대금",
+  "제조업",
+  "중소기업",
+  "계약서"
+ ],
+ "color": "#fbe3c8",
+ "ink": "#2a1a10",
+ "accent": "#a3340a",
+ "thumb": [
+  "돈은 5월?",
+  "며칠 늦었나"
+ ],
+ "sources": [
+  {
+   "value": "대금 지급 기한 60일(하도급법 제13조)",
+   "source": "https://www.law.go.kr/법령/하도급거래공정화에관한법률",
+   "date": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "2월에 납품했는데",
+    "돈은 5월?"
+   ],
+   "say": "이월에 납품했는데 돈은 오월, 괜찮을까요?",
+   "do": [
+    "goto /subcontract/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.querySelectorAll(\"input[type=date]\").forEach(e=>{var v=e.value.split(\"-\").map(Number);e.type=\"text\";e.value=v[0]+\". \"+v[1]+\". \"+v[2]+\".\"})",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>#or *{font-weight:700!important}#doc,#doc *{font-size:18px!important;font-weight:700!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-dl\").getBoundingClientRect().top+scrollY+(-44))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-pt\").getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "기한보다",
+    "13일 늦습니다"
+   ],
+   "say": "법으로 정한 날보다 13일 늦습니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "read": "법으로 정한 날보다 십삼 일 늦습니다."
+  },
+  {
+   "cap": [
+    "받은 날부터",
+    "60일 안입니다"
+   ],
+   "say": "대금은 물건을 받은 날부터 60일 안에 주게 되어 있습니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#or\").getBoundingClientRect().top+scrollY+(-10))"
+   ],
+   "read": "대금은 물건을 받은 날부터 육십 일 안에 주게 되어 있습니다."
+  },
+  {
+   "cap": [
+    "계약서 초안도",
+    "바로 나옵니다"
+   ],
+   "say": "빠진 말이 없는지 볼 계약서 초안도 나옵니다.",
+   "do": [
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"하도급 계약서\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-14));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "날짜만 넣으세요"
+   ],
+   "url": "gipax.kr/subcontract",
+   "say": "무료입니다. 날짜만 넣어 보세요. 지팍스 하도급 계약 안심표."
+  }
+ ]
+}

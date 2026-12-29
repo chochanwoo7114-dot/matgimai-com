@@ -1,0 +1,87 @@
+{
+ "id": "entrust-1",
+ "trim": 1,
+ "title": "택배사에 넘긴 고객 주소, 계약서에 이 내용이 있나요?",
+ "desc": "택배, 문자, 예약 프로그램에 고객 정보를 맡길 때 계약서에 넣을 일곱 가지를 점검하고, 홈페이지에 올릴 위탁 안내 글을 만듭니다(개인정보 보호법 제26조). 화면 속 회사는 예시이며 참고용입니다.",
+ "tags": [
+  "개인정보",
+  "쇼핑몰",
+  "택배",
+  "사장님",
+  "온라인판매"
+ ],
+ "color": "#cdeee6",
+ "ink": "#0f2440",
+ "accent": "#12508a",
+ "thumb": [
+  "고객 주소",
+  "그냥 넘겼나요?"
+ ],
+ "sources": [
+  {
+   "value": "업무위탁에 따른 문서와 공개(개인정보 보호법 제26조)",
+   "source": "https://www.law.go.kr/법령/개인정보보호법",
+   "date": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "택배사에 넘긴",
+    "고객 주소"
+   ],
+   "say": "택배사에 넘기는 고객 주소, 계약서는 쓰셨나요?",
+   "do": [
+    "goto /entrust/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>#or *{font-weight:700!important}#doc,#doc *{font-size:18px!important;font-weight:700!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-vd\").getBoundingClientRect().top+scrollY+(-44))",
+    "shot x",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-it\").getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "일곱 가지 중",
+    "다섯 가지가 빠짐"
+   ],
+   "say": "이 예시는 일곱 가지 가운데 다섯 가지가 빠졌습니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "계약서에 있는 것만",
+    "누르면 됩니다"
+   ],
+   "say": "계약서에 있는 내용만 누르면 바로 셉니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-k2\").getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "cap": [
+    "홈페이지에 올릴",
+    "안내 글까지"
+   ],
+   "say": "홈페이지에 올릴 안내 글까지 써 드립니다.",
+   "do": [
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"개인정보 처리 업무 위탁 안내\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-14));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "오늘 점검하세요"
+   ],
+   "url": "gipax.kr/entrust",
+   "say": "무료로 오늘 점검해 보세요. 지팍스 개인정보 위탁 점검."
+  }
+ ]
+}

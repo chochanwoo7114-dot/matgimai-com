@@ -1,0 +1,87 @@
+{
+ "id": "onboard-1",
+ "trim": 1,
+ "title": "신입이 일찍 그만두면 얼마를 잃을까요?",
+ "desc": "채용에 쓴 돈과 월급, 일을 익히는 기간을 넣으면 일찍 그만둘 때 잃는 돈을 어림하고, 첫날부터 30일까지 할 일을 날짜별로 적어 줍니다. 채용에 쓴 돈에 일을 익히는 동안 월급의 절반을 더한 어림값입니다. 화면 속 이름과 금액은 예시입니다.",
+ "tags": [
+  "신입사원",
+  "채용",
+  "사장님",
+  "직원관리",
+  "중소기업"
+ ],
+ "color": "#dff0dc",
+ "ink": "#2b1a10",
+ "accent": "#1f6b35",
+ "thumb": [
+  "신입 퇴사",
+  "얼마일까?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/onboard 화면",
+   "date": "2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "신입이 그만두면",
+    "얼마를 잃을까요?"
+   ],
+   "say": "신입이 일찍 그만두면, 얼마를 잃을까요?",
+   "do": [
+    "goto /onboard/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.querySelectorAll(\"input[type=date]\").forEach(e=>{var v=e.value.split(\"-\").map(Number);e.type=\"text\";e.value=v[0]+\". \"+v[1]+\". \"+v[2]+\".\"})",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>#or *{font-weight:700!important}#doc,#doc *{font-size:18px!important;font-weight:700!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-ad\").getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "이 회사는",
+    "약 280만 원"
+   ],
+   "say": "이 예시로는 한 사람에 약 280만 원입니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "read": "이 예시로는 한 사람에 약 이백팔십만 원입니다."
+  },
+  {
+   "cap": [
+    "첫날은",
+    "함께 점심"
+   ],
+   "say": "첫날은 자리 준비와 함께 먹는 점심부터.",
+   "do": [
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"자리·계정·연락처\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-50));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "cap": [
+    "첫 주에는",
+    "이야기 15분"
+   ],
+   "say": "첫 주에는 어려운 점을 묻는 이야기 십오 분.",
+   "do": [
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"첫 주 이야기\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-50));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "30일 할 일 받기"
+   ],
+   "url": "gipax.kr/onboard",
+   "say": "날짜별로 무료로 적어 드립니다. 지팍스 신입 삼십 일 정착표."
+  }
+ ]
+}

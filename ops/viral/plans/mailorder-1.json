@@ -1,0 +1,88 @@
+{
+ "id": "mailorder-1",
+ "trim": 1,
+ "title": "인스타에서 몇 번 팔았는데, 신고해야 할까요?",
+ "desc": "사업자 상태와 판매 횟수를 고르면 통신판매업 신고가 필요한지, 무엇을 어떤 순서로 하는지 알려 줍니다. 지난해 거래가 50회 미만이거나 간이과세자이면 신고 면제 기준에 들 수 있습니다(공정거래위원회 고시). 화면 속 내용은 예시이며 참고용입니다.",
+ "tags": [
+  "통신판매업",
+  "온라인판매",
+  "스마트스토어",
+  "부업",
+  "사업자등록"
+ ],
+ "color": "#ffe6a3",
+ "ink": "#07343f",
+ "accent": "#0b5a73",
+ "thumb": [
+  "인스타 판매",
+  "신고해야 하나?"
+ ],
+ "sources": [
+  {
+   "value": "통신판매업 신고(전자상거래법 제12조)",
+   "source": "https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률",
+   "date": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "인스타로 팔면",
+    "신고해야 하나요?"
+   ],
+   "say": "인스타에서 물건을 팔면 신고해야 할까요?",
+   "do": [
+    "goto /mailorder/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>#or *{font-weight:700!important}#doc,#doc *{font-size:18px!important;font-weight:700!important}</style>\")",
+    "js (e=>{e.value=\"SNS\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(\"#f-pf\"))",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-ct\").getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "1년에 80번",
+    "신고가 필요합니다"
+   ],
+   "say": "일 년에 팔십 번 판 일반과세자라면, 신고가 필요합니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "30번이면",
+    "답이 바뀝니다"
+   ],
+   "say": "서른 번이라면 답이 달라집니다.",
+   "do": [
+    "js (e=>{e.value=\"30\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(\"#f-ct\"))",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "할 일이",
+    "순서대로 나옵니다"
+   ],
+   "say": "신고할 때 할 일도 순서대로 나옵니다.",
+   "do": [
+    "js (e=>{e.value=\"80\";e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(\"#f-ct\"))",
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"통신판매업 신고 순서\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-14));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "팔기 전에"
+   ],
+   "url": "gipax.kr/mailorder",
+   "say": "팔기 전에 무료로 골라 보세요. 지팍스 통신판매업 신고 길잡이."
+  }
+ ]
+}

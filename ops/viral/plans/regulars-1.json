@@ -1,0 +1,85 @@
+{
+ "id": "regulars-1",
+ "trim": 1,
+ "title": "단골에게 보낸 안부 문자, 이 말이 빠졌습니다",
+ "desc": "가게 이름과 혜택을 넣으면 (광고) 표시와 무료 수신 거부 안내까지 들어간 문자 세 가지를 만들어 줍니다. 광고 문자는 미리 동의한 손님에게만 보내고, 밤 9시부터 아침 8시까지는 따로 동의를 받아야 합니다(정보통신망법 제50조). 화면 속 가게와 번호는 예시입니다.",
+ "tags": [
+  "단골",
+  "문자마케팅",
+  "미용실",
+  "사장님",
+  "소상공인"
+ ],
+ "color": "#fde2ec",
+ "ink": "#3d0a29",
+ "accent": "#a3123f",
+ "thumb": [
+  "안부 문자",
+  "이 말 넣었나요?"
+ ],
+ "sources": [
+  {
+   "value": "광고성 정보 표시와 수신 거부(정보통신망법 제50조)",
+   "source": "https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률",
+   "date": "2026-12-28"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "단골 안부 문자",
+    "이 말 넣었나요?"
+   ],
+   "say": "단골에게 보내는 할인 문자, 이 말 넣으셨나요?",
+   "do": [
+    "goto /regulars/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>#or *{font-weight:700!important}#doc,#doc *{font-size:18px!important;font-weight:700!important}</style>\")",
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"[안부]\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-14));return}}throw \"글 없음\"})()"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "맨 앞에",
+    "(광고)"
+   ],
+   "say": "맨 앞에 광고라고 적어야 합니다.",
+   "do": [
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"(광고)\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-40));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "cap": [
+    "무료 수신 거부",
+    "방법도 함께"
+   ],
+   "say": "무료로 거부하는 방법도 함께 넣어야 합니다.",
+   "do": [
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"무료 수신 거부\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-60));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "cap": [
+    "가게 이름만",
+    "바꾸면 끝"
+   ],
+   "say": "가게 이름과 혜택만 바꾸면 문자 세 가지가 나옵니다.",
+   "do": [
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"[알림]\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-14));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "보내기 전에"
+   ],
+   "url": "gipax.kr/regulars",
+   "say": "보내기 전에 무료로 확인하세요. 지팍스 단골 다시 부르기."
+  }
+ ]
+}

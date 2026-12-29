@@ -1,0 +1,86 @@
+{
+ "id": "grantdue-1",
+ "trim": 1,
+ "title": "지원금 3,200만 원을 썼는데 영수증이 비었습니다",
+ "desc": "받은 지원금, 쓴 돈, 증빙을 모은 금액과 마감일을 넣으면 비어 있는 증빙과 거꾸로 계산한 준비 날짜를 보여 줍니다. 마감일과 쓸 수 있는 비용은 사업마다 다르니 협약서를 먼저 보세요. 화면 속 사업과 금액은 예시이며 참고용입니다.",
+ "tags": [
+  "정부지원금",
+  "정산",
+  "창업지원",
+  "스타트업",
+  "중소기업"
+ ],
+ "color": "#d8efdc",
+ "ink": "#10261f",
+ "accent": "#a3340a",
+ "thumb": [
+  "지원금 정산",
+  "영수증은요?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/grantdue 화면",
+   "date": "2026-12-26"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "지원금 3,200만 원",
+    "영수증은 다 있나요?"
+   ],
+   "say": "쓴 지원금 삼천이백만 원, 영수증은 다 있나요?",
+   "do": [
+    "goto /grantdue/",
+    "js document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,#fm h2+p{display:none!important}#doc{max-height:none!important;font-size:18px!important}#fm label{font-size:16px!important}#or *{font-size:17.5px!important}</style>\")",
+    "js document.querySelectorAll(\"input[type=date]\").forEach(e=>{var v=e.value.split(\"-\").map(Number);e.type=\"text\";e.value=v[0]+\". \"+v[1]+\". \"+v[2]+\".\"})",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>#or *{font-weight:700!important}#doc,#doc *{font-size:18px!important;font-weight:700!important}</style>\")",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#f-us\").getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    320
+   ]
+  },
+  {
+   "cap": [
+    "증빙이",
+    "500만 원 비었습니다"
+   ],
+   "say": "이 예시는 증빙이 오백만 원 비었습니다.",
+   "do": [
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.body.style.zoom=1;window.scrollTo(0,document.querySelector(\"#oh\").getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "마감에서 거꾸로",
+    "할 일을 적습니다"
+   ],
+   "say": "마감 날짜에서 거꾸로, 언제 무엇을 할지 적어 줍니다.",
+   "do": [
+    "js (()=>{const t=document.createTreeWalker(document.querySelector(\"#doc\"),4);let n;while(n=t.nextNode()){const i=n.data.indexOf(\"2027. 1. 17.\");if(i>=0){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+2);window.scrollTo(0,r.getBoundingClientRect().top+scrollY+(-14));return}}throw \"글 없음\"})()"
+   ]
+  },
+  {
+   "cap": [
+    "휴대폰 달력에도",
+    "넣을 수 있어요"
+   ],
+   "say": "달력 파일로 받아 휴대폰에 넣을 수도 있습니다.",
+   "do": [
+    "js [...document.querySelectorAll(\"button,a\")].find(e=>/달력에 넣기/.test(e.textContent)).scrollIntoView({block:\"center\"})"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "마감 전에"
+   ],
+   "url": "gipax.kr/grantdue",
+   "say": "마감 전에 무료로 확인하세요. 지팍스 지원금 정산 달력."
+  }
+ ]
+}
