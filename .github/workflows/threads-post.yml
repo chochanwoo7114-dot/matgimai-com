@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 앞 작업을 기다린 뒤 시작해도 그때의 최신 장부를 받음(예약된 때의 옛 장부로 같은 글이 두 번 나가던 것을 막음, 2026-12-30)
       - name: 글꼴·Pillow
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y fonts-noto-cjk >/dev/null
@@ -44,6 +46,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           BAD=0
           for n in 1 2 3 4 5; do
+            git pull --rebase -q origin main || { echo "최신 장부를 받지 못해 올리지 않고 멈춤(중복 게시 방지)"; exit 1; }
             python3 ops/threads/relay.py
             python3 ops/threads/post.py && R=0 || R=1
             [ "$R" = 1 ] && BAD=1
