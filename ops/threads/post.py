@@ -138,7 +138,15 @@ def telegram(text, media=()):
     elif len(media) > 1:                                 # 캐러셀: 사진 묶음(묶음에는 단추를 달 수 없어 주소는 글에 있음)
         body, _ = tail(text, "telegram", 1024)
         g = [{"type": "photo", "media": u, **({"caption": body} if i == 0 else {})} for i, u in enumerate(media[:10])]
-        r = post(f"{api}/sendMediaGroup", {"chat_id": chat, "media": json.dumps(g, ensure_ascii=False)})
+        for n in range(3):                               # 텔레그램이 그림을 못 읽으면(WEBPAGE_CURL_FAILED) 묶음 전체가 안 올라간 것이라 잠시 뒤 다시(2026-12-29, 12-30 아침 7시 연속 실패)
+            try:
+                r = post(f"{api}/sendMediaGroup", {"chat_id": chat, "media": json.dumps(g, ensure_ascii=False)})
+                break
+            except urllib.error.HTTPError as e:
+                w = why(e)
+                if n == 2 or "WEBPAGE_CURL_FAILED" not in w:
+                    raise ValueError(w)
+                time.sleep(20)
         return "게시 " + str((r.get("result") or [{}])[0].get("message_id"))
     else:
         r = post(f"{api}/sendMessage", {"chat_id": chat, "text": body, "reply_markup": kb})
