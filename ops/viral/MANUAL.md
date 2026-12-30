@@ -49,3 +49,10 @@
 - 결제가 열리기 전에는 값을 내세우지 않고 무료 도구를 알린다.
 - 2026-12-30: mailorder 8:30, subcontract 18:30 / 12-31: grantdue 8:30, entrust 18:30 / 2027-01-01: onboard 8:30, regulars 18:30 (week1230.py)
 - 이미 쓴 상품에 더함: subcontract, regulars, entrust, onboard, mailorder, grantdue
+
+## 다시 만드는 열여덟 편 (2026-12-30 23:15 대표 승인)
+- 12월에 메트리쿨 한도 때문에 못 올라간 카드형 10편과 슈퍼앱 8편은 소리가 없거나 같은 틀이라 그대로 올리지 않는다. redo18.py 로 실제 화면과 목소리로 다시 만든다.
+- 끝난 것: kbeauty, dub, hellawyer, unicorn(2027-01-11~14 08:37, 메트리쿨로 유튜브와 틱톡 함께).
+- 남은 것: content, creator, meditour, matgim, guard, webstudio / 슈퍼앱 day, money, card, voice, due, new12, sub, install. 1월 15일부터 하루 세 편 한도 안에서 이어서 넣는다. sub 는 값과 결제 상태를 먼저 확인한다.
+- 메트리쿨 무료 한도는 한 달 20건이고 매체마다 1건으로 센다. 1월은 16건을 썼다. 나머지 유튜브는 스튜디오에서 바로 예약하고, 틱톡은 2월 1일부터 메트리쿨로 예약한다.
+- D-30 1화 예고편은 유튜브에 이미 있으므로 다시 올리지 않는다.

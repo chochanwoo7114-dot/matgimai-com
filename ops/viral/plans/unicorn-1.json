@@ -1,0 +1,86 @@
+{
+ "id": "unicorn-1",
+ "trim": 1,
+ "title": "크게 자란 회사의 공통점, 우리는 몇 가지일까요?",
+ "desc": "열 가지 질문에 예와 아니오로 답하면 크게 자란 회사들의 공통점 가운데 몇 가지를 갖췄는지 보여 줍니다. 답은 저장하지 않습니다. 참고용 자가 점검이며 투자 유치나 지원 사업 선정을 뜻하지 않습니다.",
+ "tags": [
+  "스타트업",
+  "창업",
+  "사장님",
+  "중소기업",
+  "자가진단"
+ ],
+ "color": "#e6dcff",
+ "ink": "#1a1238",
+ "accent": "#5a1fb0",
+ "thumb": [
+  "우리 회사는",
+  "몇 가지일까?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/unicorn 화면",
+   "date": "2026-12-30"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "크게 자란 회사의",
+    "공통점, 몇 가지?"
+   ],
+   "say": "크게 자란 회사의 공통점, 우리는 몇 가지일까요?",
+   "do": [
+    "goto /unicorn/index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}#dxf *{font-size:18px!important}.res p{font-size:19px!important;font-weight:700!important}.sc{color:#ffd24a!important;-webkit-text-fill-color:#ffd24a!important;background:none!important}.res small,.res>div:first-child{font-size:16px!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`#dxf`).getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "예, 아니오만",
+    "누르면 됩니다"
+   ],
+   "say": "예, 아니오만 누르면 됩니다.",
+   "do": [
+    "js document.querySelector(`#dxf [name=q0][value=\"1\"]`).click();document.querySelector(`#dxf [name=q1][value=\"1\"]`).click();document.querySelector(`#dxf [name=q2][value=\"0\"]`).click()",
+    "js window.scrollTo(0,document.querySelector(`#dxf .q:nth-child(2)`).getBoundingClientRect().top+scrollY+(-8))"
+   ]
+  },
+  {
+   "cap": [
+    "매주 숫자를",
+    "보고 있나요?"
+   ],
+   "say": "마지막 질문은 매주 숫자를 보고 있느냐입니다.",
+   "do": [
+    "js document.querySelector(`#dxf [name=q3][value=\"0\"]`).click();document.querySelector(`#dxf [name=q4][value=\"0\"]`).click();document.querySelector(`#dxf [name=q5][value=\"1\"]`).click();document.querySelector(`#dxf [name=q6][value=\"1\"]`).click();document.querySelector(`#dxf [name=q7][value=\"0\"]`).click();document.querySelector(`#dxf [name=q8][value=\"0\"]`).click();document.querySelector(`#dxf [name=q9][value=\"1\"]`).click()",
+    "js window.scrollTo(0,document.querySelector(`#dxf .q:nth-child(9)`).getBoundingClientRect().top+scrollY+(-8))"
+   ]
+  },
+  {
+   "cap": [
+    "열 가지 중",
+    "다섯 가지"
+   ],
+   "say": "이 예시는 열 가지 가운데 다섯 가지를 갖췄습니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`.res`).getBoundingClientRect().top+scrollY+(-8))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "2분이면 됩니다"
+   ],
+   "url": "gipax.kr/unicorn",
+   "say": "무료로 이 분이면 됩니다. 지팍스 유니콘 준비 진단."
+  }
+ ]
+}

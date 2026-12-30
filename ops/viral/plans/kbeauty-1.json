@@ -1,0 +1,85 @@
+{
+ "id": "kbeauty-1",
+ "trim": 1,
+ "title": "22달러에 판 화장품, 내 손에 얼마 남을까요?",
+ "desc": "원가와 판매가, 무게를 넣으면 수수료와 배송비를 뺀 남는 돈을 어림합니다. 환율 1,400원, 판매 수수료 15%, 광고 10%, 반품 3%, 대행 수수료 10% 등 화면에 적힌 가정으로 셈한 예시이며 실제와 다를 수 있습니다.",
+ "tags": [
+  "화장품수출",
+  "K뷰티",
+  "아마존",
+  "온라인판매",
+  "중소기업"
+ ],
+ "color": "#fde4ee",
+ "ink": "#33101f",
+ "accent": "#a3124f",
+ "thumb": [
+  "22달러 팔면",
+  "얼마 남을까?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/kbeauty 화면",
+   "date": "2026-12-30"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "22달러에 팔면",
+    "얼마가 남을까요?"
+   ],
+   "say": "이십이 달러짜리 화장품, 얼마가 남을까요?",
+   "do": [
+    "goto /kbeauty.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}.tool *{font-size:18px!important}.tool .out b{font-size:26px!important}.tool h3{font-size:22px!important}.kick,.tool>p{display:none!important}.rc,.rc *{font:700 17.5px/1.85 sans-serif!important;white-space:nowrap;letter-spacing:-.07em}.rc div:first-child{display:none!important}.tool .out,.tool .out small{font-size:21.5px!important;line-height:1.6!important;font-weight:700!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`#t-rev`).getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "수수료, 광고비",
+    "배송비를 빼면"
+   ],
+   "say": "먼저 수수료와 배송비를 계산합니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#rc-o`).getBoundingClientRect().top+scrollY+(-8))"
+   ]
+  },
+  {
+   "cap": [
+    "남는 돈",
+    "4달러 15센트"
+   ],
+   "say": "이 예시에서 남는 돈은 사 달러 십오 센트입니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#rc-o .tot`).getBoundingClientRect().top+scrollY+(-250))"
+   ]
+  },
+  {
+   "cap": [
+    "값을 바꾸면",
+    "바로 다시 셉니다"
+   ],
+   "say": "삼십 달러로 바꾸면 결과도 바뀝니다.",
+   "do": [
+    "js (e=>{e.value=`30`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#rc-p`))",
+    "js window.scrollTo(0,document.querySelector(`#rc-o .tot`).getBoundingClientRect().top+scrollY+(-250))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "팔기 전에 계산"
+   ],
+   "url": "gipax.kr/kbeauty",
+   "say": "지금 무료로 계산해 보세요. 지팍스 뷰티수출관."
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "id": "dub-1",
+ "trim": 1,
+ "title": "외국어 자막, 너무 빨리 지나가지 않나요?",
+ "desc": "자막 문장과 화면에 떠 있는 시간을 넣으면 초당 몇 글자인지 세어 읽을 수 있는 속도인지 알려 줍니다. 기준은 바꿀 수 있는 참고값입니다. 화면 속 문장은 예시입니다.",
+ "tags": [
+  "자막",
+  "유튜브자막",
+  "영상편집",
+  "크리에이터",
+  "해외진출"
+ ],
+ "color": "#fff0b8",
+ "ink": "#14142b",
+ "accent": "#3a2fb0",
+ "thumb": [
+  "이 자막",
+  "읽을 수 있나?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/dub 화면",
+   "date": "2026-12-30"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "외국어 자막",
+    "너무 빠르지 않나요?"
+   ],
+   "say": "외국어 자막, 너무 빨리 지나가지 않나요?",
+   "do": [
+    "goto /dub.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}.tool *{font-size:18px!important}.tool .out b{font-size:26px!important}.tool h3{font-size:22px!important}.kick,.tool>p{display:none!important}.rc,.rc *{font:700 17.5px/1.85 sans-serif!important;white-space:nowrap;letter-spacing:-.07em}.rc div:first-child{display:none!important}.tool .out,.tool .out small{font-size:21.5px!important;line-height:1.6!important;font-weight:700!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`#d-cps`).getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "초당 20자",
+    "너무 빠릅니다"
+   ],
+   "say": "일 초에 스무 글자, 읽기에는 너무 빠릅니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#c-o`).getBoundingClientRect().top+scrollY+(-90))"
+   ]
+  },
+  {
+   "cap": [
+    "4초로 늘리면",
+    "읽을 만합니다"
+   ],
+   "say": "보여 주는 시간을 사 초로 늘리면 달라집니다.",
+   "do": [
+    "js (e=>{e.value=`4`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#c-s`))",
+    "js window.scrollTo(0,document.querySelector(`#c-o`).getBoundingClientRect().top+scrollY+(-90))"
+   ]
+  },
+  {
+   "cap": [
+    "더빙하면 안 되는",
+    "영상도 걸러 줍니다"
+   ],
+   "say": "더빙하면 안 되는 영상인지도 먼저 걸러 줍니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#d-no`).getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "올리기 전에"
+   ],
+   "url": "gipax.kr/dub",
+   "say": "올리기 전에 무료로 확인하세요. 지팍스 다국어 영상."
+  }
+ ]
+}

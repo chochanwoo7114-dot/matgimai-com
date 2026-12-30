@@ -1,0 +1,93 @@
+{
+ "id": "hellawyer-1",
+ "trim": 1,
+ "title": "빌려준 돈 돌려 달라는 글, 어떻게 쓰나요?",
+ "desc": "받는 사람, 있었던 일, 요청할 것을 적으면 내용증명 표준 양식의 빈칸이 채워집니다. 내 사정에 맞는지는 살펴 주지 않으니 중요한 문서는 변호사 확인을 받으세요. 상담은 대한법률구조공단 132. 화면 속 이름과 금액은 예시입니다.",
+ "tags": [
+  "내용증명",
+  "내용증명양식",
+  "빌려준돈",
+  "사장님",
+  "서식"
+ ],
+ "color": "#fbe9d6",
+ "ink": "#14213d",
+ "accent": "#a8380b",
+ "thumb": [
+  "돌려 달라는 글",
+  "어떻게 쓰지?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/hellawyer 화면",
+   "date": "2026-12-30"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "돌려 달라는 글",
+    "어떻게 쓰나요?"
+   ],
+   "say": "빌려준 돈 돌려 달라는 글, 어떻게 쓰나요?",
+   "do": [
+    "goto /hellawyer/index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}.doc,.doc *{font-size:17px!important;font-weight:600!important}.panel *{font-size:18px!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js (e=>{e.value=`김하늘`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#p-notice [name=from]`))",
+    "js (e=>{e.value=`박바다`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#p-notice [name=to]`))",
+    "js (e=>{e.value=`빌려준 돈 반환 요청`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#p-notice [name=title]`))",
+    "js (e=>{e.value=`2026. 3. 1. 귀하에게 300만 원을 빌려주었고, 갚기로 한 날은 2026. 9. 30.입니다.`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#p-notice [name=facts]`))",
+    "js (e=>{e.value=`300만 원을 아래 계좌로 돌려주시기 바랍니다.`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#p-notice [name=ask]`))",
+    "js window.scrollTo(0,document.querySelector(`#p-notice [name=title]`).getBoundingClientRect().top+scrollY+(-44))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "있었던 일을",
+    "날짜 순서로"
+   ],
+   "say": "있었던 일은 날짜 순서대로 사실만 적습니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#p-notice [name=facts]`).getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "cap": [
+    "요청할 것",
+    "한 문장으로"
+   ],
+   "say": "요청할 것은 한 문장이면 됩니다.",
+   "do": [
+    "js document.querySelectorAll(`#p-notice [type=date]`).forEach((e,i)=>{e.type=`text`;e.value=[`2027. 1. 20.`,`2027. 1. 4.`][i]})",
+    "js window.scrollTo(0,document.querySelector(`#p-notice [name=ask]`).getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "cap": [
+    "표준 양식에",
+    "채워집니다"
+   ],
+   "say": "누르면 표준 양식의 빈칸이 채워집니다.",
+   "do": [
+    "js document.querySelectorAll(`#p-notice [name=due],#p-notice [name=date]`).forEach((e,i)=>{e.type=`date`;e.value=[`2027-01-20`,`2027-01-04`][i]})",
+    "js document.querySelector(`#make`).click()",
+    "wait 300",
+    "js window.scrollTo(0,document.querySelector(`#out`).getBoundingClientRect().top+scrollY+(-10))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "먼저 써 보세요"
+   ],
+   "url": "gipax.kr/hellawyer",
+   "say": "중요한 일은 변호사 확인도 받으세요. 지팍스 헬로법."
+  }
+ ]
+}
