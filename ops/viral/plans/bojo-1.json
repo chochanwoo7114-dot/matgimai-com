@@ -1,0 +1,89 @@
+{
+ "id": "bojo-1",
+ "trim": 1,
+ "title": "우리 집이 받을 지원금, 몇 가지나 될까요?",
+ "desc": "가구원 수와 월 소득, 우리 집 상황을 고르면 살펴볼 만한 지원 제도를 모아 보여 줍니다. 입력한 내용은 저장하지 않습니다. 실제 선정과 금액은 각 기관이 심사해 정하니 신청 전에 공식 안내를 확인하세요. 화면 속 가구는 예시입니다.",
+ "tags": [
+  "정부지원금",
+  "지원금조회",
+  "육아",
+  "월세지원",
+  "생활정보"
+ ],
+ "color": "#dff1e3",
+ "ink": "#12281b",
+ "accent": "#17603a",
+ "thumb": [
+  "우리 집 지원금",
+  "몇 가지일까?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 진단",
+   "source": "bojo24.co.kr 화면",
+   "date": "2026-12-31"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "우리 집 지원금",
+    "몇 가지일까요?"
+   ],
+   "say": "우리 집이 받을 만한 지원금, 몇 가지일까요?",
+   "do": [
+    "goto /index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}#diag *{font-size:18px!important;font-weight:600}#diag h2{font-size:23px!important}#diag .sub{display:none!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`#hh`).getBoundingClientRect().top+scrollY+(-50))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "가족 수와 소득",
+    "두 칸이면 됩니다"
+   ],
+   "say": "가족 수와 한 달 소득, 두 칸이면 됩니다.",
+   "do": [
+    "js (e=>{e.value=`2400000`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#inc`))",
+    "js (e=>{e.value=`36`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#age`))",
+    "js window.scrollTo(0,document.querySelector(`#inc`).getBoundingClientRect().top+scrollY+(-50))"
+   ]
+  },
+  {
+   "cap": [
+    "우리 집 상황도",
+    "눌러 주세요"
+   ],
+   "say": "아이가 있는지, 월세인지도 눌러 주세요.",
+   "do": [
+    "js document.querySelector(`#c_kid9`).click();document.querySelector(`#c_rent`).click()",
+    "js window.scrollTo(0,document.querySelector(`#c_kid9`).getBoundingClientRect().top+scrollY+(-120))"
+   ]
+  },
+  {
+   "cap": [
+    "살펴볼 제도가",
+    "모여 나옵니다"
+   ],
+   "say": "살펴볼 만한 제도가 한꺼번에 나옵니다.",
+   "do": [
+    "js document.querySelector(`#run`).click()",
+    "wait 500",
+    "js window.scrollTo(0,document.querySelector(`#result`).getBoundingClientRect().top+scrollY+(-10))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "3분이면 됩니다"
+   ],
+   "url": "bojo24.co.kr",
+   "say": "무료로 삼 분이면 됩니다. 보조 이십사."
+  }
+ ]
+}

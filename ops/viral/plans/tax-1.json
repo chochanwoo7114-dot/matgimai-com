@@ -1,0 +1,89 @@
+{
+ "id": "tax-1",
+ "trim": 1,
+ "title": "1월 25일 부가세 신고, 카드 매출만 적으셨나요?",
+ "desc": "카드, 현금영수증, 세금계산서, 계좌로 받은 돈을 나눠 적고 장부 합계와 맞춰 빠진 돈이 있는지 찾습니다. 2기 확정 신고 기한은 1월 25일입니다. 세액은 계산하지 않으며 신고는 홈택스에서 직접 하세요. 화면 속 금액은 예시입니다.",
+ "tags": [
+  "부가세",
+  "부가가치세신고",
+  "개인사업자",
+  "사장님",
+  "홈택스"
+ ],
+ "color": "#fbe6c8",
+ "ink": "#13233a",
+ "accent": "#a3340a",
+ "thumb": [
+  "부가세 신고",
+  "빠진 돈 없나?"
+ ],
+ "sources": [
+  {
+   "value": "2기 확정 신고 기한 1월 25일(부가가치세법 제49조)",
+   "source": "https://www.law.go.kr/법령/부가가치세법",
+   "date": "2026-12-31"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "1월 25일 부가세",
+    "빠진 돈 없나요?"
+   ],
+   "say": "일월 이십오일 부가세 신고, 빠뜨린 돈은 없나요?",
+   "do": [
+    "goto /tax/index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}#t-vat *{font-size:18px!important;font-weight:700!important}#t-vat .d{display:none!important}#t-vat h3{font-size:22px!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`#t-vat`).getBoundingClientRect().top+scrollY+(-14))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "받은 돈을",
+    "나눠 적으면"
+   ],
+   "say": "카드와 현금영수증, 계산서를 나눠 적습니다.",
+   "do": [
+    "js (e=>{e.value=`12,000,000`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#va-card`))",
+    "js (e=>{e.value=`1,500,000`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#va-cash`))",
+    "js (e=>{e.value=`5,500,000`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#va-bill`))",
+    "js (e=>{e.value=`20,000,000`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#va-book`))",
+    "js window.scrollTo(0,document.querySelector(`#va-cash`).getBoundingClientRect().top+scrollY+(-120))"
+   ]
+  },
+  {
+   "cap": [
+    "장부와 견줘",
+    "차이를 찾습니다"
+   ],
+   "say": "장부 합계와 견주면 차이가 바로 보입니다.",
+   "do": [
+    "js document.querySelector(`#va-go`).click()",
+    "js window.scrollTo(0,document.querySelector(\"#va-out\").getBoundingClientRect().bottom+scrollY-318)"
+   ]
+  },
+  {
+   "cap": [
+    "계좌로 받은 돈도",
+    "신고 대상입니다"
+   ],
+   "say": "계좌로 받은 물건값도 신고할 매출입니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#va-etc`).getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "신고 전에 확인"
+   ],
+   "url": "gipax.kr/tax",
+   "say": "신고 전에 무료로 맞춰 보세요. 지팍스 세무도움."
+  }
+ ]
+}

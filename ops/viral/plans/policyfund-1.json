@@ -1,0 +1,86 @@
+{
+ "id": "policyfund-1",
+ "trim": 1,
+ "title": "정책자금, 우리 회사는 어느 쪽일까요?",
+ "desc": "업력, 업종, 지역, 자금 목적 네 가지를 고르면 먼저 살펴볼 자금 종류와 담당 기관을 알려 줍니다. 금리, 한도, 마감일은 해당 공고에서 확인하세요. 선정을 약속하지 않으며 대신 신청해 드리지 않습니다.",
+ "tags": [
+  "정책자금",
+  "중소기업",
+  "창업자금",
+  "운전자금",
+  "사장님"
+ ],
+ "color": "#e2defb",
+ "ink": "#14143a",
+ "accent": "#4527a0",
+ "thumb": [
+  "정책자금",
+  "우리는 어디로?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 진단",
+   "source": "policyfund.co.kr 화면",
+   "date": "2026-12-31"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "정책자금",
+    "어디로 가야 할까요?"
+   ],
+   "say": "정책자금, 우리 회사는 어디로 가야 할까요?",
+   "do": [
+    "goto /index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}#compass svg{display:none!important}#compass dl dd,#compass dl dt{font-size:19px!important;font-weight:700!important}#compass select{font-size:19px!important;font-weight:700!important}#compass label{font-size:19px!important;font-weight:700!important}#compass h3{font-size:30px!important}#compass .sub2,#compass .verdict .mono{font-size:20px!important;font-weight:700!important}.caveat,.sec-head{display:none!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`#cAge`).getBoundingClientRect().top+scrollY+(-46))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "네 가지만",
+    "고르면 됩니다"
+   ],
+   "say": "업력과 업종, 지역, 쓸 곳만 고르면 됩니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#cReg`).getBoundingClientRect().top+scrollY+(-46))"
+   ]
+  },
+  {
+   "cap": [
+    "운영비라면",
+    "운전자금 먼저"
+   ],
+   "say": "운영비가 급하면 운전자금부터 봅니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#vType`).getBoundingClientRect().top+scrollY+(-50))"
+   ]
+  },
+  {
+   "cap": [
+    "설비를 사면",
+    "방향이 바뀝니다"
+   ],
+   "say": "설비를 살 돈이라면 방향이 바뀝니다.",
+   "do": [
+    "js (e=>{e.value=`facility`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#cPur`))",
+    "wait 900",
+    "js window.scrollTo(0,document.querySelector(`#vType`).getBoundingClientRect().top+scrollY+(-50))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "방향부터 찾기"
+   ],
+   "url": "policyfund.co.kr",
+   "say": "무료로 방향부터 찾아보세요. 정책자금."
+  }
+ ]
+}

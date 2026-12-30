@@ -1,0 +1,87 @@
+{
+ "id": "jodal-1",
+ "trim": 1,
+ "title": "긴 입찰 공고문, 무엇부터 봐야 할까요?",
+ "desc": "공고문을 붙여 넣으면 마감일, 금액, 하한율, 참가 제한을 표로 뽑아 줍니다. 공고문은 화면에서만 읽고 저장하지 않습니다. 뽑은 내용은 원문과 꼭 견주세요. 낙찰을 약속하지 않습니다. 화면 속 공고는 지어낸 예시입니다.",
+ "tags": [
+  "나라장터",
+  "입찰",
+  "공공조달",
+  "중소기업",
+  "사장님"
+ ],
+ "color": "#dbe7fb",
+ "ink": "#0f1b33",
+ "accent": "#12448a",
+ "thumb": [
+  "입찰 공고문",
+  "뭐부터 보나?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "gipax.kr/jodal 화면",
+   "date": "2026-12-30"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "긴 입찰 공고문",
+    "뭐부터 볼까요?"
+   ],
+   "say": "긴 입찰 공고문, 무엇부터 봐야 할까요?",
+   "do": [
+    "goto /jodal/index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}.px-tabs{display:none!important}#z1 label{font-size:19px!important;font-weight:700!important}#an-o *{font-size:19px!important;font-weight:700!important}#an-in{font-size:19px!important;line-height:1.7!important;font-weight:700!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js (e=>{e.value=`입찰공고 제2027-15호\\n공고명: 2027년 시정 소식지 디자인 및 인쇄 용역\\n기초금액: 48,000,000원\\n추정가격: 43,636,364원\\n입찰서 제출 마감일시: 2027. 1. 22. 10:00\\n개찰일시: 2027. 1. 22. 11:00\\n낙찰하한율: 87.745%\\n지역제한: 경기도\\n입찰참가자격: 소기업 또는 소상공인\\n공동수급: 불허`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#an-in`))",
+    "js window.scrollTo(0,document.querySelector(`#an-in`).getBoundingClientRect().top+scrollY+(-50))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "붙여 넣고",
+    "한 번 누르면"
+   ],
+   "say": "그대로 붙여 넣고 한 번 누르면,",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#an-go`).getBoundingClientRect().top+scrollY+(-200))"
+   ]
+  },
+  {
+   "cap": [
+    "금액과 마감이",
+    "표로 나옵니다"
+   ],
+   "say": "금액과 마감 날짜가 표로 나옵니다.",
+   "do": [
+    "js document.querySelector(`#an-go`).click()",
+    "wait 300",
+    "js window.scrollTo(0,document.querySelector(`#an-o`).getBoundingClientRect().top+scrollY+(-14))"
+   ]
+  },
+  {
+   "cap": [
+    "우리가 들어갈",
+    "수 있는지도"
+   ],
+   "say": "지역과 회사 크기 제한도 함께 보여 줍니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#an-o`).getBoundingClientRect().top+scrollY+(400))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "공고부터 읽기"
+   ],
+   "url": "gipax.kr/jodal",
+   "say": "무료로 공고부터 읽어 보세요. 지팍스 조달도움."
+  }
+ ]
+}

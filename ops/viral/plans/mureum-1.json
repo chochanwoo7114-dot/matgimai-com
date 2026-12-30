@@ -1,0 +1,88 @@
+{
+ "id": "mureum-1",
+ "trim": 1,
+ "title": "보증금 못 받고 이사, 짐 빼기 전에 할 일은?",
+ "desc": "보증금을 돌려받지 못한 채 이사해야 할 때 무엇을 먼저 할지 문제로 풀어 봅니다. 임차권등기가 끝난 것을 확인하고 옮겨야 권리를 지킬 수 있습니다(주택임대차보호법 제3조의3). 일반 안내이며 내 사정은 대한법률구조공단 132에 확인하세요.",
+ "tags": [
+  "보증금",
+  "임차권등기",
+  "전세",
+  "월세",
+  "이사"
+ ],
+ "color": "#dcebee",
+ "ink": "#10232b",
+ "accent": "#0b5563",
+ "thumb": [
+  "보증금 못 받고",
+  "이사 간다면?"
+ ],
+ "sources": [
+  {
+   "value": "임차권등기명령(주택임대차보호법 제3조의3)",
+   "source": "https://www.law.go.kr/법령/주택임대차보호법",
+   "date": "2026-12-31"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "보증금 못 받고",
+    "이사 가도 되나요?"
+   ],
+   "say": "보증금을 못 받았는데, 그냥 이사 가도 될까요?",
+   "do": [
+    "goto /mureum/index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}.gpan *{font-size:18.5px!important}.gpan .gp-q{font-size:22px!important}.gp-pl{display:none!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js [...document.querySelectorAll(\"#pan .gp-pr button\")][2].click()",
+    "wait 300",
+    "js window.scrollTo(0,document.querySelector(`.gp-q`).getBoundingClientRect().top+scrollY+(-24))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "열쇠부터 줄까?",
+    "전입신고부터?"
+   ],
+   "say": "열쇠부터 줄까요, 전입신고부터 할까요?",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`.gp-ch`).getBoundingClientRect().top+scrollY+(-30))"
+   ]
+  },
+  {
+   "cap": [
+    "답은",
+    "임차권등기"
+   ],
+   "say": "답은 임차권등기를 먼저 마치는 것입니다.",
+   "do": [
+    "js [...document.querySelectorAll(\"#pan .gp-ch button\")].find(b=>b.textContent.includes(\"임차권등기\")).click()",
+    "wait 400",
+    "js window.scrollTo(0,document.querySelector(`.gp-ch`).getBoundingClientRect().top+scrollY+(-30))"
+   ]
+  },
+  {
+   "cap": [
+    "등기된 것을 보고",
+    "짐을 옮기세요"
+   ],
+   "say": "등기된 것을 확인한 다음 짐을 옮기세요.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`.gp-an`).getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "상황 열 가지"
+   ],
+   "url": "gipax.kr/mureum",
+   "say": "급한 상황 열 가지를 무료로 풀어 보세요. 지팍스 물음길."
+  }
+ ]
+}

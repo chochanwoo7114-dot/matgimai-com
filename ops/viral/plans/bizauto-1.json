@@ -1,0 +1,86 @@
+{
+ "id": "bizauto-1",
+ "trim": 1,
+ "title": "문의 하나 접수하는 데 23분, 어디서 새나요?",
+ "desc": "접수, 분류, 작성, 승인, 보고 가운데 하나를 누르면 손으로 할 때와 자동으로 할 때의 차이를 나란히 보여 줍니다. 모든 시간은 이해를 돕기 위한 예시 가정이며 실제 실적이 아닙니다.",
+ "tags": [
+  "업무자동화",
+  "사장님",
+  "중소기업",
+  "엑셀",
+  "일잘러"
+ ],
+ "color": "#dff3e4",
+ "ink": "#10261a",
+ "accent": "#176b3a",
+ "thumb": [
+  "접수 한 건에",
+  "23분?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 가정",
+   "source": "bizauto.co.kr 화면",
+   "date": "2026-12-31"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "접수 한 건",
+    "몇 분 걸리나요?"
+   ],
+   "say": "문의 하나 접수하는 데 몇 분이나 걸리나요?",
+   "do": [
+    "goto /index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}#pipeline *{font-size:17.5px!important}#pipeline .flow li:before,#pipeline .flow .t,#pipeline .who{color:#0b1220!important}#pipeline .flow li:before{font-size:18px!important;font-weight:700!important}#pipeline .flow li,#pipeline .flow span{font-weight:700!important}#pipeline .sec-head,#pipeline svg,#pipeline .mono{display:none!important}#pipeline .save-big{font-size:58px!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`.pipe-stages`).getBoundingClientRect().top+scrollY+(-8))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "옮겨 적고",
+    "또 확인하면"
+   ],
+   "say": "대장에 옮겨 적고 또 확인하면 예시로 이십삼 분.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#flowBefore`).getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "cap": [
+    "한 곳에 모으면",
+    "4분"
+   ],
+   "say": "한곳에 모아 자동으로 적으면 사 분입니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#flowAfter`).getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "cap": [
+    "다른 업무도",
+    "눌러 보세요"
+   ],
+   "say": "보고서 쓰는 일도 눌러서 견줘 보세요.",
+   "do": [
+    "js document.querySelector(\"[data-stage=\\\"4\\\"]\").click()",
+    "wait 300",
+    "js window.scrollTo(0,document.querySelector(`#flowBefore`).getBoundingClientRect().top+scrollY+(-60))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "어디서 새는지"
+   ],
+   "url": "bizauto.co.kr",
+   "say": "어디서 시간이 새는지 무료로 보세요. 비즈오토."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "kidsmoney-1",
+ "trim": 1,
+ "title": "아이 용돈, 어떻게 나누라고 알려 줄까요?",
+ "desc": "한 주 용돈을 쓰기, 모으기, 나누기 세 칸에 나누고 한 주씩 지나 보며 목표까지 가는 놀이입니다. 교육용이며 이자나 투자 수익을 계산하지 않습니다. 보호자와 함께 써 보세요. 화면 속 금액은 예시입니다.",
+ "tags": [
+  "용돈교육",
+  "어린이경제교육",
+  "육아",
+  "초등학생",
+  "저금통"
+ ],
+ "color": "#fff0c2",
+ "ink": "#2b1d0a",
+ "accent": "#9a4a00",
+ "thumb": [
+  "아이 첫 용돈",
+  "어떻게 나눌까?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 계산",
+   "source": "kidsmoneyai.com 화면",
+   "date": "2026-12-31"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "아이 첫 용돈",
+    "어떻게 나눌까요?"
+   ],
+   "say": "아이에게 처음 주는 용돈, 어떻게 나눌까요?",
+   "do": [
+    "goto /index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}#journey *{font-size:19.5px!important;font-weight:700!important}#journey .jar b{font-size:27px!important}#journey .jar span{font-size:18px!important;font-weight:700!important}#journey svg{display:none!important}#coach{font-weight:600}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`#allowSeg`).getBoundingClientRect().top+scrollY+(-60))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "쓰기, 모으기",
+    "나누기 세 칸"
+   ],
+   "say": "쓸 돈과 모을 돈, 나눌 돈으로 나눕니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#rSpend`).getBoundingClientRect().top+scrollY+(-120))"
+   ]
+  },
+  {
+   "cap": [
+    "한 주가 지나면",
+    "1,500원이 쌓여요"
+   ],
+   "say": "일주일 뒤에는 천오백 원이 모입니다.",
+   "do": [
+    "js document.querySelector(`#weekBtn`).click()",
+    "wait 900",
+    "js window.scrollTo(0,document.querySelector(`.jar.save`).getBoundingClientRect().top+scrollY+(-110))"
+   ]
+  },
+  {
+   "cap": [
+    "여섯 주면",
+    "줄넘기를 삽니다"
+   ],
+   "say": "여섯 주를 모으면 줄넘기를 살 수 있습니다.",
+   "do": [
+    "js document.querySelector(`#weekBtn`).click()",
+    "wait 700",
+    "js document.querySelector(`#weekBtn`).click()",
+    "wait 700",
+    "js document.querySelector(`#weekBtn`).click()",
+    "wait 700",
+    "js document.querySelector(`#weekBtn`).click()",
+    "wait 700",
+    "js document.querySelector(`#weekBtn`).click()",
+    "wait 900",
+    "js window.scrollTo(0,document.querySelector(`.jar.save`).getBoundingClientRect().top+scrollY+(-110))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "아이와 함께"
+   ],
+   "url": "kidsmoneyai.com",
+   "say": "아이와 함께 무료로 해 보세요. 용돈학교."
+  }
+ ]
+}

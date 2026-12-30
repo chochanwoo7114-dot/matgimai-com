@@ -6,14 +6,14 @@ C='js document.documentElement.style.scrollBehavior="auto";document.head.insertA
 at=lambda s,dy=-14:f'js window.scrollTo(0,document.querySelector(`{s}`).getBoundingClientRect().top+scrollY+({dy}))'
 def v(s,x):return f'js (e=>{{e.value=`{x}`;e.dispatchEvent(new Event("input",{{bubbles:true}}));e.dispatchEvent(new Event("change",{{bubbles:true}}))}})(document.querySelector(`{s}`))'
 ck=lambda *a:'js '+';'.join(f'document.querySelector(`{s}`).click()' for s in a)
-def P(id,home,css,title,desc,tags,col,th,sc,end,src,vw=(300,330)):
+def P(id,home,css,title,desc,tags,col,th,sc,end,src,vw=(300,330),url=None):
     S=[]
     for n,(cap,say,do,*rd) in enumerate(sc):
         d=dict(cap=cap,say=say,do=([f'goto /{home}',C%css] if n==0 else [])+do)
         if n==0:d['view']=list(vw)
         if rd:d['read']=rd[0]
         S.append(d)
-    S.append(dict(end=1,cap=end[0],url='gipax.kr/'+id.rsplit('-',1)[0],say=end[1]))
+    S.append(dict(end=1,cap=end[0],url=url or 'gipax.kr/'+id.rsplit('-',1)[0],say=end[1]))
     json.dump(dict(id=id,trim=1,title=title,desc=desc,tags=tags,color=col[0],ink=col[1],accent=col[2],thumb=th,sources=[src],scenes=S),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'plans/{id}.json'),'w'),ensure_ascii=False,indent=1)
 my=lambda h:dict(value='화면 속 예시 계산',source=f'gipax.kr/{h} 화면',date='2026-12-30')
 BIG='.tool *{font-size:18px!important}.tool .out b{font-size:26px!important}.tool h3{font-size:22px!important}.kick,.tool>p{display:none!important}.rc,.rc *{font:700 17.5px/1.85 sans-serif!important;white-space:nowrap;letter-spacing:-.07em}.rc div:first-child{display:none!important}.tool .out,.tool .out small{font-size:21.5px!important;line-height:1.6!important;font-weight:700!important}'

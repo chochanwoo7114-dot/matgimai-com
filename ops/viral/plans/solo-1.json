@@ -1,0 +1,88 @@
+{
+ "id": "solo-1",
+ "trim": 1,
+ "title": "혼자 창업해도 될까요? 열 가지만 답해 보세요",
+ "desc": "풀어 줄 문제, 버틸 생활비, 쓸 수 있는 시간 같은 열 가지를 답하면 준비 정도를 점수로 보여 줍니다. 참고용 자가 점검이며 창업의 성공이나 매출을 뜻하지 않습니다.",
+ "tags": [
+  "1인창업",
+  "1인기업",
+  "퇴사",
+  "부업",
+  "창업준비"
+ ],
+ "color": "#fcdcd6",
+ "ink": "#2b0d0a",
+ "accent": "#a3241a",
+ "thumb": [
+  "혼자 창업",
+  "해도 될까?"
+ ],
+ "sources": [
+  {
+   "value": "화면 속 예시 점수",
+   "source": "intelcore.kr/solo 화면",
+   "date": "2026-12-31"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "혼자 창업",
+    "해도 될까요?"
+   ],
+   "say": "회사 그만두고 혼자 창업, 해도 될까요?",
+   "do": [
+    "goto /solo/index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}#check *{font-size:18px!important}#check .sec-head{display:none!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js window.scrollTo(0,document.querySelector(`#chkForm fieldset:nth-of-type(1)`).getBoundingClientRect().top+scrollY+(-8))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "버틸 생활비",
+    "여섯 달 치 있나요?"
+   ],
+   "say": "먼저, 여섯 달을 버틸 생활비가 있나요?",
+   "do": [
+    "js document.querySelector(`#c0a`).click();document.querySelector(`#c1a`).click();document.querySelector(`#c2b`).click()",
+    "js window.scrollTo(0,document.querySelector(`#chkForm fieldset:nth-of-type(3)`).getBoundingClientRect().top+scrollY+(-8))"
+   ]
+  },
+  {
+   "cap": [
+    "첫 상품과 값을",
+    "정해 봤나요?"
+   ],
+   "say": "첫 상품과 값은 정해 봤나요?",
+   "do": [
+    "js document.querySelector(`#c3a`).click();document.querySelector(`#c4a`).click();document.querySelector(`#c5c`).click()",
+    "js window.scrollTo(0,document.querySelector(`#chkForm fieldset:nth-of-type(6)`).getBoundingClientRect().top+scrollY+(-8))"
+   ]
+  },
+  {
+   "cap": [
+    "열 가지를 답하면",
+    "점수가 나옵니다"
+   ],
+   "say": "열 가지를 답하면 준비 점수가 나옵니다.",
+   "do": [
+    "js document.querySelector(`#c6a`).click();document.querySelector(`#c7b`).click();document.querySelector(`#c8b`).click();document.querySelector(`#c9a`).click()",
+    "wait 400",
+    "js window.scrollTo(0,document.querySelector(\"#chkForm\").getBoundingClientRect().bottom+scrollY+4)"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "2분이면 됩니다"
+   ],
+   "url": "intelcore.kr/solo",
+   "say": "무료로 이 분이면 됩니다. 나홀로 사장."
+  }
+ ]
+}

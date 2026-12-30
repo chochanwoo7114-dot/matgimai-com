@@ -1,0 +1,90 @@
+{
+ "id": "baddon-1",
+ "trim": 1,
+ "title": "3년 지난 외상값, 못 받을 수도 있습니다",
+ "desc": "돈의 종류와 받기로 한 날을 고르면 받을 권리가 언제까지 이어지는지 세어 줍니다. 상인이 판 물건값의 소멸시효는 3년입니다(민법 제163조). 일부를 갚거나 빚을 인정하면 다시 셉니다. 사정에 따라 다르니 중요한 일은 전문가에게 확인하세요. 화면 속 날짜는 예시입니다.",
+ "tags": [
+  "외상값",
+  "미수금",
+  "소멸시효",
+  "사장님",
+  "거래처"
+ ],
+ "color": "#ffe2b0",
+ "ink": "#101c33",
+ "accent": "#a3340a",
+ "thumb": [
+  "그 외상값",
+  "아직 받을까?"
+ ],
+ "sources": [
+  {
+   "value": "상인이 판 물건값 3년, 음식값 1년(민법 제163조, 제164조)",
+   "source": "https://www.law.go.kr/법령/민법",
+   "date": "2026-12-31"
+  }
+ ],
+ "scenes": [
+  {
+   "cap": [
+    "밀린 외상값",
+    "아직 받을 수 있나?"
+   ],
+   "say": "오래 밀린 외상값, 아직 받을 수 있을까요?",
+   "do": [
+    "goto /baddon/index.html",
+    "js document.documentElement.style.scrollBehavior=\"auto\";document.head.insertAdjacentHTML(\"beforeend\",\"<style>header,nav,.fb,.skip{display:none!important}*{animation:none!important;transition:none!important}.clockbox *{font-size:18px!important}.clockbox .dday{font-size:64px!important}.clockbox .bar-l,.clockbox .bar{display:none!important}</style>\");document.querySelectorAll(\"body *\").forEach(e=>{if(getComputedStyle(e).position==\"fixed\")e.remove()})",
+    "js document.querySelectorAll(\"input[type=date]\").forEach(e=>{const a=e.value.split(\"-\").map(Number);if(a.length==3){e.type=\"text\";e.value=a[0]+\". \"+a[1]+\". \"+a[2]+\".\"}})",
+    "js window.scrollTo(0,document.querySelector(`.clockbox`).getBoundingClientRect().top+scrollY+(-6))"
+   ],
+   "view": [
+    300,
+    330
+   ]
+  },
+  {
+   "cap": [
+    "물건값은",
+    "3년입니다"
+   ],
+   "say": "상인이 판 물건값은 받을 권리가 삼 년입니다.",
+   "do": [
+    "js window.scrollTo(0,document.querySelector(`#c-d`).getBoundingClientRect().top+scrollY+(-40))"
+   ]
+  },
+  {
+   "cap": [
+    "밥값은",
+    "1년뿐입니다"
+   ],
+   "say": "음식값은 더 짧아서 일 년뿐입니다.",
+   "do": [
+    "js (e=>{e.type=\"date\";e.value=\"2026-04-30\"})(document.querySelector(\"#c-due\"))",
+    "js (e=>{e.value=`1`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#c-kind`))",
+    "js document.querySelectorAll(\"input[type=date]\").forEach(e=>{const a=e.value.split(\"-\").map(Number);if(a.length==3){e.type=\"text\";e.value=a[0]+\". \"+a[1]+\". \"+a[2]+\".\"}})",
+    "js window.scrollTo(0,document.querySelector(`#c-d`).getBoundingClientRect().top+scrollY+(-40))"
+   ]
+  },
+  {
+   "cap": [
+    "일부라도 갚으면",
+    "다시 셉니다"
+   ],
+   "say": "일부라도 갚거나 빚을 인정하면 다시 셉니다.",
+   "do": [
+    "js (e=>{e.type=\"date\";e.value=\"2024-10-31\"})(document.querySelector(\"#c-due\"))",
+    "js (e=>{e.value=`3`;e.dispatchEvent(new Event(\"input\",{bubbles:true}));e.dispatchEvent(new Event(\"change\",{bubbles:true}))})(document.querySelector(`#c-kind`))",
+    "js window.scrollTo(0,document.querySelector(`#c-tip`).getBoundingClientRect().top+scrollY+(-110))"
+   ]
+  },
+  {
+   "end": 1,
+   "cap": [
+    "무료로",
+    "날짜만 넣으세요"
+   ],
+   "url": "gipax.kr/baddon",
+   "say": "무료입니다. 날짜만 넣어 보세요. 지팍스 받을돈 지킴이."
+  }
+ ]
+}
