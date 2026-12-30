@@ -1,23 +1,23 @@
 {
- "at": "2026-12-30 10:59",
+ "at": "2026-12-30 18:37",
  "repo": "chochanwoo7114-dot/matgimai-com",
  "items": [
   {
    "name": "자동 복구 — 고장 난 화면을 마지막 정상본으로",
    "file": "gip-heal.yml",
-   "last": "12/30 09:39",
+   "last": "12/30 18:22",
    "state": "정상"
   },
   {
    "name": "정상 가동 100 — 날마다 두 번",
    "file": "gip-health.yml",
    "last": "12/30 10:55",
-   "state": "가동 중"
+   "state": "정상"
   },
   {
    "name": "indexnow",
    "file": "indexnow.yml",
-   "last": "12/29 18:38",
+   "last": "12/30 18:21",
    "state": "정상"
   },
   {
@@ -29,11 +29,23 @@
   {
    "name": "threads-post",
    "file": "threads-post.yml",
-   "last": "12/30 07:40",
-   "state": "멈춤 의심"
+   "last": "12/30 15:05",
+   "state": "실패",
+   "why": "접속이 잠깐 끊김",
+   "who": "자동",
+   "act": "다시 실행",
+   "step": "모으기, 게시, 장부 저장 (5시간 안에 올릴 글이 있으면 기다렸다 되풀이)",
+   "did": "다시 실행함"
   }
  ],
  "log": [
+  {
+   "at": "2026-12-30 18:37",
+   "name": "threads-post",
+   "state": "실패",
+   "why": "접속이 잠깐 끊김",
+   "did": "다시 실행함"
+  },
   {
    "at": "2026-12-30 10:59",
    "name": "threads-post",
