@@ -1868,5 +1868,17 @@ html.rn .rn-box .rn-panel>section,html.rn .rn-box .rn-panel>div>section{padding-
   }
   if (D.readyState === 'complete') setTimeout(run, 300); else window.addEventListener('load', function () { setTimeout(run, 300); });
 })();
-</script><meta name="robots" content="noindex"></body>
+</script><meta name="robots" content="noindex"><script id="gip-dock">(function(){if(window.__gdock)return;window.__gdock=1;var D=document,q=function(s){return D.querySelector(s)},t=0;
+function box(e){if(!e)return null;var s=getComputedStyle(e),r=e.getBoundingClientRect();return s.position==='fixed'&&s.display!=='none'&&s.visibility!=='hidden'&&r.width>4&&r.height>4?r:null}
+function put(e,k,v){v=Math.round(v)+'px';if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}
+function hit(a,b){return a&&b&&a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom}
+function run(){t=0;var H=innerHeight,W=D.documentElement.clientWidth,n=q('#gsn'),c=q('.gcart-fab'),f=q('.csd-fab'),m=q('#gip-qm'),R=q('#cx-rail,.cx-rail'),g=box(n),b=box(c),l=box(m),p=box(f);
+if(g&&b){put(c,'top',g.top-b.height-10);put(c,'bottom',H-(g.top-10));b=box(c)}
+if(p&&l){if(l.height>H/2){put(f,'right',W-l.left+12)}else{put(f,'bottom',H-l.top+10)}}
+if(R){R.style.removeProperty('display');if(W<1700)R.style.setProperty('display','none','important');else{var a=box(R);if(a&&b&&hit(a,b))R.style.setProperty('display','none','important')}}}
+var w=0;function go(){if(!t)t=requestAnimationFrame(run);clearTimeout(w);w=setTimeout(run,320)}
+['scroll','resize','load'].forEach(function(e){addEventListener(e,go,{passive:true})});
+[600,1600,3500,7000].forEach(function(x){setTimeout(go,x)});go();
+new MutationObserver(go).observe(D.body,{childList:true});var o=new MutationObserver(go);setTimeout(function(){var n=q('#gsn');if(n)o.observe(n,{attributes:true,subtree:true,attributeFilter:['hidden','class']})},900)})();</script>
+</body>
 </html>
