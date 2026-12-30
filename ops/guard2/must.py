@@ -22,10 +22,12 @@ q=A('meta[http-equiv]').find(e=>/refresh/i.test(e.httpEquiv)&&/url=/i.test(e.con
 q=H.find(h=>/^http/.test(h[0])&&!ok(h[0])&&/casino|카지노|토토|바카라|slot|viagra|porn|loan-?shark/i.test(h[0]+h[1]));F(107,!q,q?.[0]);F(108,!/formsubmit\.co/.test(inl+document.documentElement.innerHTML.slice(0,2e6)));
 q=(document.documentElement.outerHTML.match(/sk-[A-Za-z0-9_-]{24,}|ghp_[A-Za-z0-9]{30,}|live_sk_\w{10,}|test_sk_\w{10,}|-----BEGIN [A-Z ]*PRIVATE/)||[])[0];F(109,!q,'열쇠처럼 보이는 글');q=A('script[src^="http:"],img[src^="http:"],link[href^="http:"][rel=stylesheet],iframe[src^="http:"]')[0];F(110,!q,q?.outerHTML);
 q=H.find(h=>h[2].target=='_blank'&&!ok(h[0])&&!/noopener|noreferrer/.test(h[2].rel)&&/^http/.test(h[0]));F(111,!q,q?.[0]);F(112,document.querySelector('meta[http-equiv="Content-Security-Policy"]')||!/^\/(teum|relief|agency)\/./.test(location.pathname));return o}'''
+NOSW="Service worker is disabled because the context is sandboxed"   # 점검 도구가 가둔 미리보기 창(sandbox)에 끼워 넣은 코드에서 나는 오류. 손님 화면에는 없다
+SETTLE='()=>Promise.race([Promise.allSettled(document.getAnimations().filter(a=>a.effect&&a.effect.getComputedTiming().endTime<3000).map(a=>a.finished)),new Promise(r=>setTimeout(r,3000))]).then(()=>1)'
 XSS='<img src=x onerror="window.__xss=1"><b id=zz9>'
 FILL='''(v)=>{const E=[...document.querySelectorAll('input:not([type]),input[type=text],input[type=search],textarea')].filter(e=>e.offsetParent&&!e.readOnly&&!e.disabled).slice(0,14);for(const e of E){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}return E.length}'''
 async def one(c,u,M):
-    p=await c.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:90]));p.on('dialog',lambda d:asyncio.ensure_future(d.dismiss()))
+    p=await c.new_page();er=[];p.on('pageerror',lambda e:NOSW in str(e) or er.append(str(e)[:90]));p.on('dialog',lambda d:asyncio.ensure_future(d.dismiss()))
     async def rt(r):
         q=r.request.url;s=urlsplit(q);root=ROOT.get(s.netloc)
         if s.netloc=='www.googletagmanager.com':return await r.fulfill(body='',content_type='text/javascript')
@@ -35,7 +37,7 @@ async def one(c,u,M):
         t=mimetypes.guess_type(f)[0] or 'text/plain';await r.fulfill(body=open(f,'rb').read(),content_type=t+('; charset=utf-8' if re.search('html|script|json|css|text',t) else ''),headers={'access-control-allow-origin':'*'})
     await p.route('**/*',rt);R=[]
     try:
-        await p.goto(u,wait_until='load',timeout=25000);fast=re.search(r'/(teum|relief|agency)/.',u);await p.wait_for_timeout(420 if fast else 3000)
+        await p.goto(u,wait_until='load',timeout=25000);fast=re.search(r'/(teum|relief|agency)/.',u);await p.wait_for_timeout(420 if fast else 3000);await p.evaluate(SETTLE)
         R=await p.evaluate(JS,OKH.pattern)
         if u not in M and u.rstrip('/') not in M and 'noindex' not in (await p.content())[:4000]:R.append([15,''])
         if u not in HOMES:R=[x for x in R if x[0] not in(5,6,7,8,9,11,12,18,19,20)]

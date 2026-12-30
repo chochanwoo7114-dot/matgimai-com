@@ -23,7 +23,7 @@ const b=bg(e.closest('caption')?.closest('table')?.parentElement||e),c=px(s.colo
 F(15,!sm,sm);const big=Object.entries(sz).sort((a,b)=>b[1]-a[1])[0];const tot=Object.values(sz).reduce((a,b)=>a+b,0),ok=Object.entries(sz).filter(x=>+x[0]>=14.9).reduce((a,x)=>a+x[1],0);F(16,!tot||ok/tot>=.5,(ok/tot).toFixed(2));F(66,!lowT,lowT);F(67,!lowB,lowB);
 F(17,!A('h1,h2,h3').some(h=>vis(h)&&!h.innerText.trim()&&!h.querySelector('img,svg')));const h1=A('h1').filter(vis);F(18,h1.length==1,h1.length);const rp=Object.entries(sent).find(x=>x[1]>4);F(19,!rp,rp);
 F(23,/width=device-width/.test(m('viewport')));F(24,!/user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0*)?\s*(,|$)/.test(m('viewport')),m('viewport'));
-const B=A('button,[role=button],input[type=submit]').filter(vis);let q=B.find(b=>b.getBoundingClientRect().height<23.5);F(22,!q,q&&q.innerText+q.getBoundingClientRect().height);
+const B=A('button,[role=button],input[type=submit]').filter(vis);let q=B.find(b=>b.getBoundingClientRect().height<23.5);F(22,!q,q&&(q.innerText||q.textContent||q.getAttribute('href')||'').trim().slice(0,40)+' '+q.getBoundingClientRect().height);
 q=A('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]),textarea,select').filter(vis).find(i=>parseFloat(getComputedStyle(i).fontSize)<15.9);F(25,!q,q&&(q.id||q.name||q.placeholder)+getComputedStyle(q).fontSize);
 q=B.find(b=>getComputedStyle(b).overflow!='visible'&&b.scrollWidth>b.clientWidth+2&&getComputedStyle(b).textOverflow!='ellipsis'&&(b.innerText||'').trim());F(26,!q,q&&q.innerText);
 q=A('*').find(e=>getComputedStyle(e).position=='fixed'&&vis(e)&&(r=>r.width*r.height>innerWidth*innerHeight*.5)(e.getBoundingClientRect())&&getComputedStyle(e).pointerEvents!='none');F(27,!q,q&&(q.id||q.className));
@@ -44,6 +44,8 @@ q=hr.find(h=>/^tel:/.test(h)&&!/^tel:\+?[\d-]{3,15}$/.test(h));F(78,!q,q);q=hr.f
 q=A('input:not([type=checkbox]):not([type=radio])').find(i=>/주민(등록)?번호|카드 ?번호|계좌 ?비밀/.test((i.placeholder||'')+(i.labels?.[0]?.innerText||'')+nm(i)));F(82,!q,q?.outerHTML);q=A('form[action]').find(f=>/^http/.test(f.getAttribute('action'))&&f.getAttribute('action').length);F(83,!q,q?.action);
 F(84,/국회일보사|지팍스|GIPAX|GIP/.test(tx));F(85,/02-783-3114/.test(tx+hr.join(' '))||/tel:027833114|tel:\+8227833114/.test(hr.join(' ')));
 o.links=[...new Set(LK.map(a=>String(a.href?.baseVal??a.href).split('#')[0]).filter(h=>/^https:\/\/(www\.)?(gipax\.kr|baroapp\.kr|matgimai\.com)\//.test(h)))];o.og=m('og:image');o.T=T;o.mf=document.querySelector('link[rel~=manifest]')?.href||'';o.tc=m('theme-color');o.rb=m('robots')+m('googlebot');o.ld=A('script[type="application/ld+json"]').map(s=>s.textContent);o.tx=tx.slice(0,60000);o.anim=document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations==Infinity).length;return o}'''
+# 화면이 나타나는 짧은 효과(0.45초)가 끝난 뒤에 잰다. 끝나지 않는 효과는 기다리지 않는다
+from must import SETTLE,NOSW
 OVER='()=>document.documentElement.scrollWidth-innerWidth'
 HYPE=re.compile(r'업계 최초|국내 최초|세계 최초|국내 최고|업계 최고|세계 최고|국내 유일|업계 유일|(?:업계|국내|판매) ?1위|무조건 (?:성공|승인|합격)|100% (?:보장|성공|승인|환급|합격)|(?:합격|승인|수익|성공)(?:을|률)? ?보장(?!하지|되지|은 없|이 아|·투자 권유 같은|’|을 (?:약속|말)하지| ?(?:금지|아님|없))')
 INV=re.compile(r'지금 (?:사세요|매수)|매수하세요|추천 ?종목|종목 추천|몰빵');PRO=re.compile(r'수익(?:을)? ?보장(?!하지|은 없|이 아|되지|을 하지|,|·| 금지)|원금 ?보장(?!하지|되지|은 없|이 아|되는|형)')
@@ -56,7 +58,7 @@ def bad(p,t):
         if not NEG.search(t[max(0,m.start()-25):m.end()+45]):return m.group(0)
 async def one(ctx,u):
     R={};p=await ctx.new_page();err=[];con=[];nf=[];size=[0,0,0];big=[]
-    p.on('pageerror',lambda e:err.append((str(e)+' '+(e.stack or '')[-160:])[:260]))
+    p.on('pageerror',lambda e:NOSW in str(e) or err.append((str(e)+' '+(e.stack or '')[-160:])[:260]))
     p.on('console',lambda m:con.append(m.text[:90]) if m.type=='error' and not re.search('ERR_FAILED|Failed to load resource|net::',m.text) else None)
     p.on('dialog',lambda d:asyncio.ensure_future(d.dismiss()))
     async def rt(r):
@@ -75,7 +77,7 @@ async def one(ctx,u):
     F=lambda k,c,d='':R.__setitem__(k,str(d)[:90]) if not c else None
     try:
         await p.set_viewport_size({'width':390,'height':844});t0=time.time()
-        await p.goto(u,wait_until='load',timeout=20000);tl=time.time()-t0;await p.wait_for_timeout(250 if re.search('teum|relief',u) else 1000)
+        await p.goto(u,wait_until='load',timeout=20000);tl=time.time()-t0;await p.wait_for_timeout(250 if re.search('teum|relief',u) else 1000);await p.evaluate(SETTLE)
         o=await p.evaluate(INFO)
         if '66' in o or '67' in o:   # 글자 색을 저절로 맞추는 프로그램이 끝난 뒤의 색으로 다시 잰다
             await p.wait_for_timeout(2500);o=await p.evaluate(INFO)
