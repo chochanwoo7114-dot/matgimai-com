@@ -726,6 +726,16 @@
   "src": "캐러셀"
  },
  {
+  "id": "2027-01-01-mk-gipax-kr-kbeauty",
+  "date": "2027-01-01",
+  "text": "수출 가능 국가, 먼저 진단\n제품 종류를 고르면 먼저 알아볼 수출 국가 후보가 나옵니다. 인증은 국가별로 확인.\n👉 https://www.gipax.kr/kbeauty#tools\n(광고 · GIP 자사 안내)\n더 자세한 기사는 thedailymoney.com에서 확인",
+  "src": "아침 회의 · MK-20 뷰티수출관",
+  "at": "10:30",
+  "media": [
+   "https://matgimai.com/cards/2027-01-01-mk-gipax-kr-kbeauty.png"
+  ]
+ },
+ {
   "id": "2027-01-01-car2-askparents",
   "date": "2027-01-01",
   "at": "12:20",
@@ -743,6 +753,34 @@
    "https://www.gipax.kr/img/sns/car/2027-01-01-car2-askparents-10.jpg"
   ],
   "src": "캐러셀"
+ },
+ {
+  "id": "2027-01-01-mk-gipax-kr-kwave",
+  "date": "2027-01-01",
+  "text": "오늘의 한류 소식, 새해 첫 판\n오늘의 한류 소식을 짧게 모아 보세요. 출처와 날짜를 함께 적습니다.\n👉 https://www.gipax.kr/kwave/#today\n(광고 · GIP 자사 안내)\n더 자세한 기사는 thedailymoney.com에서 확인",
+  "src": "아침 회의 · MK-25 한류지금",
+  "at": "12:40",
+  "media": [
+   "https://matgimai.com/cards/2027-01-01-mk-gipax-kr-kwave.png"
+  ]
+ },
+ {
+  "id": "2027-01-01-promo-SAFERISK",
+  "date": "2027-01-01",
+  "at": "15:20",
+  "text": "위험성평가, 마지막으로 한 날이 언제입니까\n· 업종을 고르면 흔한 위험 예시가 채워집니다\n· 높음, 중간, 낮음 3단계로 골라도 됩니다\n· 결과는 직원과 나누고 3년 동안 보관하세요\n화면에서 바로 만들고 인쇄하는 무료 도구입니다. 안전관리를 대신해 드리지는 않습니다.\nhttps://www.gipax.kr/safety/\n광고(GIP 자사 안내)\n더 자세한 기사는 thedailymoney.com에서 확인\n더 자세한 내용은 지팍스로 이동 https://www.gipax.kr\n#위험성평가 #산업안전 #중소기업",
+  "media": [],
+  "src": "매일 홍보"
+ },
+ {
+  "id": "2027-01-01-mk-gipax-kr-meditour",
+  "date": "2027-01-01",
+  "text": "외국어 상담 예시, 먼저 보기\n외국인 환자 문의에 다국어 상담봇이 어떻게 답하는지 예시로 보세요. 진단은 의료진.\n👉 https://www.gipax.kr/meditour#bot\n(광고 · GIP 자사 안내)\n더 자세한 기사는 thedailymoney.com에서 확인",
+  "src": "아침 회의 · MK-18 K-메디투어",
+  "at": "17:30",
+  "media": [
+   "https://matgimai.com/cards/2027-01-01-mk-gipax-kr-meditour.png"
+  ]
  },
  {
   "id": "2027-01-01-shorts3-forms",
@@ -956,6 +994,25 @@
   "src": "캐러셀"
  },
  {
+  "id": "2027-01-04-car1-firsthire",
+  "date": "2027-01-04",
+  "at": "07:00",
+  "text": "첫 직원이 왔다면 14일 안에 할 신고\n· 4대 보험부터 14일 안에\n· 한 곳에서 한 번에\n· 아르바이트도 확인하기\n새해에 첫 직원을 맞는 사장님이 있다면 보내 주세요.\nhttps://www.gipax.kr/insa/\n※ 일반 정보 · 광고(GIP 자사 안내)\n더 자세한 기사는 thedailymoney.com에서 확인\n#첫직원 #4대보험 #원천세 #사장님",
+  "media": [
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-01.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-02.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-03.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-04.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-05.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-06.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-07.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-08.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-09.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car1-firsthire-10.jpg"
+  ],
+  "src": "캐러셀"
+ },
+ {
   "id": "adfilm-2027-01-04-shop-5",
   "date": "2027-01-04",
   "at": "10:20",
@@ -968,6 +1025,25 @@
   "src": "AD FILM"
  },
  {
+  "id": "2027-01-04-car2-registry",
+  "date": "2027-01-04",
+  "at": "12:20",
+  "text": "등기부등본, 세 칸만 알면 읽을 수 있어요\n· 언제 뗀 것인지부터\n· 표제부는 집 소개\n· 갑구는 주인 이름\n집을 구하는 자녀나 친구와 함께 한 칸씩 짚어 보세요.\nhttps://www.gipax.kr/jeonse/\n※ 일반 정보 · 광고(GIP 자사 안내)\n더 자세한 기사는 thedailymoney.com에서 확인\n#등기부등본 #전세 #월세 #집구하기",
+  "media": [
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-01.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-02.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-03.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-04.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-05.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-06.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-07.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-08.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-09.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car2-registry-10.jpg"
+  ],
+  "src": "캐러셀"
+ },
+ {
   "id": "2027-01-04-shorts3-book-emergency",
   "date": "2027-01-04",
   "at": "18:10",
@@ -976,6 +1052,25 @@
    "https://www.gipax.kr/img/sns/shorts3/book-emergency.mp4"
   ],
   "src": "쇼츠"
+ },
+ {
+  "id": "2027-01-04-car3-askai",
+  "date": "2027-01-04",
+  "at": "19:00",
+  "text": "AI 답이 엉뚱할 때, 무엇을 더 써야 할까\n· 첫째, 자료를 함께 주기\n· 둘째, 누구 일인지 쓰기\n· 셋째, 받을 모양 정하기\n내일 회사에서 빵집 자리에 우리 회사를 넣고 써 보세요.\nhttps://www.gipax.kr/aikit/\n※ 일반 정보 · 광고(GIP 자사 안내)\n더 자세한 기사는 thedailymoney.com에서 확인\n#AI활용 #챗GPT #직장인 #업무정리",
+  "media": [
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-01.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-02.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-03.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-04.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-05.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-06.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-07.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-08.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-09.jpg",
+   "https://www.gipax.kr/img/sns/car/2027-01-04-car3-askai-10.jpg"
+  ],
+  "src": "캐러셀"
  },
  {
   "id": "adfilm-2027-01-05-seller-6",
