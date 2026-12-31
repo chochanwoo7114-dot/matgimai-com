@@ -403,7 +403,7 @@ def checks(p):
     add(53, G, "쇼츠 제목·설명에 #shorts", False, lambda: (NA, "롱폼") if not short else b("#shorts" in (title + desc).lower(), ""))
     add(54, G, "설명 있음(50자 이상)", True, lambda: b(len(desc) >= 50, f"{len(desc)}자"))
     add(55, G, "설명 끝 문구 thedailymoney.com", True, lambda: b(END_LINE in desc, ""))
-    add(56, G, "'지팍스로 이동' 안내", False, lambda: b("지팍스" in desc, "", "설명에 지팍스 이동 안내 없음"))
+    add(56, G, "'지팍스 오르빗으로 이동' 안내", False, lambda: b("지팍스" in desc, "", "설명에 지팍스 이동 안내 없음"))
     add(57, G, "AI 사용 표시(음성·이미지)", True, lambda: b("AI" in desc or "인공지능" in desc, ""))
     add(58, G, "돈 주제면 '투자 권유 아님'", True,
         lambda: (NA, "돈 주제 아님") if not m.get("money_topic", True) else b("투자 권유 아님" in desc or "투자 권유가 아닌" in desc, ""))

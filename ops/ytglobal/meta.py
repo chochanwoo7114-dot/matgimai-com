@@ -1,5 +1,5 @@
 import json
-TAIL={'en':"Read more at thedailymoney.com (Korean): http://www.thedailymoney.com\nMore from GIPAX: https://www.gipax.kr\n\nFor information only. This is not investment advice, and investment decisions are your own responsibility.\nNarration is an AI voice in Korean. Subtitles were translated with AI and checked against the original.",
+TAIL={'en':"Read more at thedailymoney.com (Korean): http://www.thedailymoney.com\nMore from GIPAX ORBIT: https://www.gipax.kr\n\nFor information only. This is not investment advice, and investment decisions are your own responsibility.\nNarration is an AI voice in Korean. Subtitles were translated with AI and checked against the original.",
 'ja':"詳しい記事（韓国語）: http://www.thedailymoney.com\nGIPAX: https://www.gipax.kr\n\n情報提供が目的で、投資の勧めではありません。投資の判断と責任はご本人にあります。\nナレーションは韓国語のAI音声です。字幕はAIで翻訳し、原文と照合しました。",
 'id':"Baca selengkapnya (bahasa Korea): http://www.thedailymoney.com\nGIPAX: https://www.gipax.kr\n\nHanya untuk informasi, bukan saran investasi. Keputusan investasi adalah tanggung jawab Anda sendiri.\nNarasi memakai suara AI berbahasa Korea. Teks diterjemahkan dengan AI dan dicocokkan dengan aslinya."}
 MC="0:00 0:35 1:18 1:58 2:37 3:08 3:47 4:23 5:09 5:58 6:35 7:19 7:59 8:29 9:16 9:53 10:33".split()

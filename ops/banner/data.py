@@ -11,12 +11,12 @@ u='https://www.gipax.kr/'
 M,S,AI,K,L,LA,F,E=['돈·지원금','창업·성장','AI·업무 자동화','마케팅·판로·수출','법·세무·노무·안전','부동산·땅','시니어·가족','경제·책·배움']
 X=[(AI,'GIP-슈퍼 앱','SUPER HOME','앱과 안내를 한 집에 모은 곳','homes/','homes/icon-512.png'),
 (AI,'GIP 슈퍼앱','SUPER APP','필요한 지원을 한 앱에서 찾기','app/','app/mark-512.png'),
-(AI,'앱 인 지팍스','APP IN GIPAX','설치 없이 쓰는 생활 앱 모음','in/','in/icon-512.png'),
+(AI,'앱 인 지팍스 오르빗','APP IN GIPAX ORBIT','설치 없이 쓰는 생활 앱 모음','in/','in/icon-512.png'),
 (F,'우리 동네 앱','CITY APPS','동네를 고르면 열리는 주민 앱','city/','city/icon.svg'),
 (E,'도서관 앱 100','LIBRARY APPS','이용자 50개, 사서 50개','libapp/','libapp/icon.svg'),
 (E,'대학 앱','UNIV APPS','학생과 대학 행정이 쓰는 앱','univ/','univ/icon.svg'),
 (AI,'중소기업 앱','SME APPS','업종과 고민별 오늘 할 일','sme/','sme/icon.svg'),
-(K,'GIPAX 24개국','GIPAX 24','나라 말로 보는 상품과 파트너 모집','global/','global/mark.svg'),
+(K,'GIPAX ORBIT 24개국','GIPAX ORBIT 24','나라 말로 보는 상품과 파트너 모집','global/','global/mark.svg'),
 (E,'마침표','DONE CLASS','부서별 AI 실무 영상 강의 168강','doneclass/','doneclass/mark.svg'),
 (E,'AI 솔루션 체크','AI SOLUTION CHECK','AI가 준 답을 확인하는 교육','solutioncheck/','solutioncheck/mark.png'),
 (M,'답모아','DAPMOA','회원사가 묻는 지원금, 바로 보내는 답','dapmoa/','dapmoa/mark.png'),
@@ -63,7 +63,7 @@ C14=dict(supplier=L,staffguide=F,townguide=F,safepack=L,historybook=E,subpack=L,
 import sys;sys.path.insert(0,G+'ops/home14')
 import importlib.util as _u
 _s=_u.spec_from_file_location('h14',G+'ops/home14/data.py');_m=_u.module_from_spec(_s);_s.loader.exec_module(_m)
-Z=[(C14[h['s']],h['n'],h['e'],h['d'],h['s']+'/',h['s']+'/mark.svg') for h in _m.H]+[(AI,'지팍스 200홈','GIPAX 200','200곳을 한 화면에서 찾는 홈','200/','200/mark.svg')]
+Z=[(C14[h['s']],h['n'],h['e'],h['d'],h['s']+'/',h['s']+'/mark.svg') for h in _m.H]+[(AI,'지팍스 오르빗 200홈','GIPAX ORBIT 200','200곳을 한 화면에서 찾는 홈','200/','200/mark.svg')]
 for c,n,e,d,p,s in X+Z: A.append(dict(c=c,n=n,e=e,d=d,u=u+p,src=s if s.startswith('draw') else G+s,new=int((c,n,e,d,p,s) in Z)))
 for x in A:
     x['e']=x['e'].upper()

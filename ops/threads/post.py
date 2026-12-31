@@ -65,13 +65,13 @@ GIPAX = "https://www.gipax.kr/"
 
 
 def tail(text, source, n=10000):
-    """모든 글 끝 두 줄: 데일리머니 기사 확인 → 지팍스로 이동. 글자 수가 넘치면 짧은 꼴로 바꾸고 본문은 자르지 않음."""
+    """모든 글 끝 두 줄: 데일리머니 기사 확인 → 지팍스 오르빗으로 이동. 글자 수가 넘치면 짧은 꼴로 바꾸고 본문은 자르지 않음."""
     t = text.rstrip()
     if "thedailymoney" not in t:
         t += "\n" + NEWS
     m = re.search(r"https?://(?:www\.)?gipax\.kr[^\s]*", t)
     link = m.group(0) if m else GIPAX
-    for line in ([] if "지팍스로 이동" in t else [f"더 자세한 내용은 지팍스로 이동 ▶ {GIPAX}" if not m else "더 자세한 내용은 위 주소에서 지팍스로 이동", "지팍스로 이동 ▶ www.gipax.kr"]):
+    for line in ([] if "지팍스 오르빗으로 이동" in t else [f"더 자세한 내용은 지팍스 오르빗으로 이동 ▶ {GIPAX}" if not m else "더 자세한 내용은 위 주소에서 지팍스 오르빗으로 이동", "지팍스 오르빗으로 이동 ▶ www.gipax.kr"]):
         for full in (with_utm(t + "\n" + line, source), t + "\n" + line):
             if len(full) <= n:
                 return full, with_utm(link, source)
@@ -132,7 +132,7 @@ def telegram(text, media=()):
         return "연결 확인: " + str(c.get("title") or c.get("username"))
     body, link = tail(text, "telegram", 1024 if is_video(media) else 4096)
     kb = json.dumps({"inline_keyboard": [[{"text": "데일리머니 기사 확인", "url": "https://www.thedailymoney.com"}],
-                                         [{"text": "더 자세한 내용은 지팍스로 이동 ▶", "url": link}]]}, ensure_ascii=False)
+                                         [{"text": "더 자세한 내용은 지팍스 오르빗으로 이동 ▶", "url": link}]]}, ensure_ascii=False)
     if is_video(media):
         r = post(f"{api}/sendVideo", {"chat_id": chat, "video": media[0], "caption": body, "supports_streaming": "true", "reply_markup": kb})
     elif len(media) > 1:                                 # 캐러셀: 사진 묶음(묶음에는 단추를 달 수 없어 주소는 글에 있음)

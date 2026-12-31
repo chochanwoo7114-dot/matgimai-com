@@ -36,7 +36,7 @@ def add(mk,x):
     if dup:err.append(f'ideas: 지난 14일과 같은 아이디어 {dup}')
     H=x.get('orders',{});bad=[k for k,v in H.items() if not CODE.match(k) or len(v)!=2 or min(v)<0]
     if bad:err.append(f'orders: 홈 코드나 숫자 {bad[:5]}')
-    if sum(v[0] for v in H.values())!=D['sum']['orders'] or sum(v[1] for v in H.values())!=D['sum']['sales']:err.append('orders: 홈마다 더한 값이 sum.orders, sum.sales 와 다름(어느 홈인지 모르는 주문은 H06-023(지팍스 첫 화면)에 넣는다)')
+    if sum(v[0] for v in H.values())!=D['sum']['orders'] or sum(v[1] for v in H.values())!=D['sum']['sales']:err.append('orders: 홈마다 더한 값이 sum.orders, sum.sales 와 다름(어느 홈인지 모르는 주문은 H06-023(지팍스 오르빗 첫 화면)에 넣는다)')
     if [k for k in x.get('home',{}) if not CODE.match(k)]:err.append('home: 홈 코드')
     I=x.get('items',{});bad=[k for k,v in I.items() if not re.fullmatch(r'[A-Z0-9-]{3,40}',k) or len(v)!=2]
     if bad:err.append(f'items: 상품 코드와 [수량, 받은 돈] {bad[:5]}')
