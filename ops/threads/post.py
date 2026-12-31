@@ -29,6 +29,21 @@ def get(url, params):
         return json.load(r)
 
 
+def post_files(url, params, urls):
+    """그림을 여기서 먼저 받아 파일로 보냄. params 의 attach://p0, p1 … 이 urls 순서와 짝."""
+    b = "gip" + os.urandom(12).hex()
+    out = []
+    for k, v in params.items():
+        out.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    for i, u in enumerate(urls):
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 gip-sns"}), timeout=60) as r:
+            d = r.read()
+        out.append(f'--{b}\r\nContent-Disposition: form-data; name="p{i}"; filename="p{i}.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode() + d + b"\r\n")
+    req = urllib.request.Request(url, data=b"".join(out) + f"--{b}--\r\n".encode(), headers={"Content-Type": f"multipart/form-data; boundary={b}"}, method="POST")
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return json.load(r)
+
+
 def why(e):
     try:
         body = json.loads(e.read().decode() or "{}")
@@ -138,15 +153,17 @@ def telegram(text, media=()):
     elif len(media) > 1:                                 # 캐러셀: 사진 묶음(묶음에는 단추를 달 수 없어 주소는 글에 있음)
         body, _ = tail(text, "telegram", 1024)
         g = [{"type": "photo", "media": u, **({"caption": body} if i == 0 else {})} for i, u in enumerate(media[:10])]
-        for n in range(3):                               # 텔레그램이 그림을 못 읽으면(WEBPAGE_CURL_FAILED) 묶음 전체가 안 올라간 것이라 잠시 뒤 다시(2026-12-29, 12-30 아침 7시 연속 실패)
+        try:
+            r = post(f"{api}/sendMediaGroup", {"chat_id": chat, "media": json.dumps(g, ensure_ascii=False)})
+        except urllib.error.HTTPError as e:              # 텔레그램이 주소로 그림을 못 읽으면 묶음 전체가 안 올라간 것. 우리가 받아 파일로 보냄(기다렸다 다시 해도 12-31 에 또 실패해서 바꿈)
+            w = why(e)
+            if "WEBPAGE_" not in w:
+                raise ValueError(w)
+            f = [{**x, "media": f"attach://p{i}"} for i, x in enumerate(g)]
             try:
-                r = post(f"{api}/sendMediaGroup", {"chat_id": chat, "media": json.dumps(g, ensure_ascii=False)})
-                break
-            except urllib.error.HTTPError as e:
-                w = why(e)
-                if n == 2 or "WEBPAGE_CURL_FAILED" not in w:
-                    raise ValueError(w)
-                time.sleep(20)
+                r = post_files(f"{api}/sendMediaGroup", {"chat_id": chat, "media": json.dumps(f, ensure_ascii=False)}, media[:10])
+            except urllib.error.HTTPError as e2:
+                raise ValueError("파일로 보내기 " + why(e2))
         return "게시 " + str((r.get("result") or [{}])[0].get("message_id"))
     else:
         r = post(f"{api}/sendMessage", {"chat_id": chat, "text": body, "reply_markup": kb})
