@@ -19,7 +19,7 @@ async def test(U):
         async def w():
             c=await b.new_context(viewport={'width':1280,'height':900},locale='ko-KR',service_workers='block')
             while q:u=q.pop(0);out[u]=[x for x in await must.one(c,u,{u}) if x[0] in HARD]
-        await asyncio.gather(*[w() for _ in range(4)]);await b.close()
+        await asyncio.gather(*[w() for _ in range(8)]);await b.close()
     return {u:v for u,v in out.items() if v}
 T=lambda U:asyncio.run(test(U))
 good=bool(g('tag','-l','gip-good'));now=g('rev-parse','HEAD')
