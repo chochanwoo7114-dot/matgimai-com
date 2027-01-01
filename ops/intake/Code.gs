@@ -49,14 +49,23 @@ function doPost(e) {
     } finally { lock.releaseLock(); }
     var mailed = false;
     try {
-      var o = { name: 'GIP 상담 접수' }, m = tel.match(/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/);
+      var o = { name: 'GIP 상담 접수' }, m = (pick_(d, ['이메일', '메일', 'email']) || tel).match(/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/);
       if (m) o.replyTo = m[0];
       if (files.length) o.attachments = files;
       if (MailApp.getRemainingDailyQuota() > 0) { MailApp.sendEmail('chochanwoo7114@gmail.com', title, body, o); mailed = true; }
     } catch (x) { console.error('메일 실패'); }
+    try { if (o && o.replyTo) ack_(o.replyTo, id, c); } catch (x) { console.error('접수 확인 메일 실패'); }
     if (files.length && !mailed) return out_({ success: false, message: '서류를 보내지 못했습니다.' });
     return out_({ success: true, id: id, files: files.length });
   } catch (x) { console.error(String(x && x.message)); return out_({ success: false, message: '접수하지 못했습니다.' }); }
+}
+
+/* 신청한 분께 바로 가는 접수 확인. 손님이 적은 글은 넣지 않고(남의 주소로 글을 보내는 데 쓰이지 않게), 주소마다 하루 한 번, 하루 메일 한도가 40통 넘게 남았을 때만 보낸다. 광고는 넣지 않는다. */
+function ack_(to, id, c) {
+  var k = 'ack' + to.toLowerCase();
+  if (k.length > 200 || c.get(k) || MailApp.getRemainingDailyQuota() <= 40) return;
+  c.put(k, '1', 21600);
+  MailApp.sendEmail(to, '[접수 확인] ' + id.replace(/[^0-9A-Za-z가-힣-]/g, '').slice(0, 30) + ' 잘 받았습니다', '보내 주신 내용을 잘 받았습니다.\n\n영업일 하루 안에 담당자가 이 메일 주소로 답을 드립니다. 급하시면 02-783-3114로 전화해 주세요(평일 낮).\n\n더 알려 주실 것이 있으면 이 메일에 답장해 주세요. 주민등록번호와 계좌번호는 적지 말아 주세요.\n신청하신 적이 없다면 이 메일은 지우셔도 됩니다.\n\n국회일보사, 대표 조찬우\n서울 강남구 강남대로92길 31, 6층 6107호', { name: '국회일보사 고객센터', replyTo: 'news@dailypress.co.kr' });
 }
 
 /* 지역 본부장 서류: 정해진 형식 4개까지만 메일에 붙입니다. 파일 머리글이 형식과 다르면 받지 않습니다. */
