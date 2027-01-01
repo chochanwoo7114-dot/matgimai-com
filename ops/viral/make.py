@@ -116,7 +116,7 @@ for nm,(w,h) in dict(t9=(1080,1920),t16=(1280,720)).items():
         for k,x in enumerate(J['thumb']):ft=fit(d,x,190 if h>w else 130,w-120 if h>w else 660);d.text((60,y),x,font=ft,fill=(255,214,102) if k else (255,255,255));y+=int(ft.size*1.3)
     elif SH[0]:c=card(SH[0][-1]);k=1 if h>w else .62;c=c.resize((int(c.width*k),int(c.height*k)),Image.LANCZOS);im.paste(c,((w-c.width)//2 if h>w else w-c.width-50,y+50 if h>w else y-20),c)
     im.save(f'{O}/{nm}.jpg',quality=93)
-desc=J['desc']+f"\n\n{J['scenes'][-1]['url']}\n더 자세한 기사는 thedailymoney.com에서 확인\n더 자세한 내용은 지팍스 오르빗으로 이동 https://www.gipax.kr\n\n지팍스 자사 상품 안내입니다. "+("첫 사진과 음성은 AI로 만들었습니다." if HK else "음성은 AI가 읽었습니다.")+" #shorts"
+desc=J['desc']+f"\n\n{J['scenes'][-1]['url']}\n더 자세한 기사는 thedailymoney.com에서 확인\n더 자세한 내용은 지팍스 오르빗으로 이동 https://www.gipax.kr\n\n국회일보사 자사 상품 안내입니다. "+("첫 사진과 음성은 AI로 만들었습니다." if HK else "음성은 AI가 읽었습니다.")+" #shorts"
 import sherpa_onnx as so
 wd=os.environ.get('ASR','/home/claude/tts/sherpa-onnx-whisper-small')+'/';rc=so.OfflineRecognizer.from_whisper(encoder=wd+'small-encoder.int8.onnx',decoder=wd+'small-decoder.int8.onnx',tokens=wd+'small-tokens.txt',language='ko',num_threads=2);sp.run(['ffmpeg','-v','error','-y','-i',mp4,'-ac','1','-ar','16000',O+'/a.wav']);au,sr=sf.read(O+'/a.wav',dtype='float32');tr=[]
 for (a,b) in tm:x=rc.create_stream();x.accept_waveform(sr,au[int(a*sr):int(b*sr)]);rc.decode_stream(x);tr.append(x.result.text)
