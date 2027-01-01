@@ -22,6 +22,7 @@ function doPost(e) {
     var raw = e && e.postData && e.postData.contents || '';
     var big = raw.length > MAX * 3;
     if (!raw || raw.length > 15e6 || (big && raw.indexOf('"_files":[') < 0)) return out_({ success: false, message: '내용이 너무 깁니다.' });
+    if (e.parameter && e.parameter.k) return bank_({ key: e.parameter.k, text: raw }); // 휴대폰 입금 알림: 글을 그대로 보낸다
     var d = JSON.parse(raw);
     if (!d || typeof d !== 'object' || Array.isArray(d)) return out_({ success: false });
     var q = orderPost_(d); if (q) return q; // 계좌이체 주문: gipax-kr/ops/bank/Order.gs
