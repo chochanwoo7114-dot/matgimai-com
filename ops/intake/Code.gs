@@ -24,6 +24,7 @@ function doPost(e) {
     if (!raw || raw.length > 15e6 || (big && raw.indexOf('"_files":[') < 0)) return out_({ success: false, message: '내용이 너무 깁니다.' });
     var d = JSON.parse(raw);
     if (!d || typeof d !== 'object' || Array.isArray(d)) return out_({ success: false });
+    var q = orderPost_(d); if (q) return q; // 계좌이체 주문: gipax-kr/ops/bank/Order.gs
     if (d._honey) return out_({ success: true });
     var body = Object.keys(d).slice(0, 40).filter(function (k) { return k.charAt(0) !== '_'; })
       .map(function (k) { return txt_(k, 60) + ': ' + txt_(typeof d[k] === 'object' ? JSON.stringify(d[k]) : d[k], 3000); }).join('\n').slice(0, MAX);
