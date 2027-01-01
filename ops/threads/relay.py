@@ -130,7 +130,7 @@ def main():
     # 아침 회의 글: 하루 상한에서 남는 자리만큼(최대 3건), 아직 지나지 않은 시각에
     if now.hour >= 7 and not any("-mk-" in i and i.startswith(today) for i in ids):
         used = sum(q["date"] == today and q.get("src") != CAR for q in queue)
-        room = max(0, min(3, MAX_DAY - used))
+        room = max(0, min(3, 2 - used))      # 2027-01-01 대표 지시(마케팅 전면 수정): 글이 이미 2건 이상이면 회의 글은 더하지 않음
         slots = [t for t in TIMES.get(room, ()) if t > now.strftime("%H:%M")]
         for q in from_meeting(day):
             if not slots:
