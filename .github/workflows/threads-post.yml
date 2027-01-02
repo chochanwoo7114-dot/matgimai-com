@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main   # 앞 작업을 기다린 뒤 시작해도 그때의 최신 장부를 받음(예약된 때의 옛 장부로 같은 글이 두 번 나가던 것을 막음, 2026-12-30)
       - name: 글꼴·Pillow
